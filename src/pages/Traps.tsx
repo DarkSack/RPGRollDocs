@@ -62,7 +62,7 @@ export function Traps({ onNavigate }: { onNavigate: (slug: string) => void }) {
           iis: <code>ItemInstanceService</code>,
           material: <code>Material</code>,
           effect: <Kbd>EFFECT</Kbd>,
-          srp: <Kbd>/srp rebuild</Kbd>,
+          srp: <Kbd>/srp publish</Kbd>,
         })}
       </p>
 
@@ -409,6 +409,35 @@ export function Traps({ onNavigate }: { onNavigate: (slug: string) => void }) {
         })}
       </Callout>
 
+      <SectionHeading id="jugadores">{c.plTitle}</SectionHeading>
+      <p>{c.plIntro}</p>
+      <Table>
+        <Thead>
+          <Th>{c.thWhat2}</Th>
+          <Th>{c.thHow}</Th>
+        </Thead>
+        <tbody>
+          {c.plRows.map(([k, v]) => (
+            <Tr key={k}><Td>{k}</Td><Td>{v}</Td></Tr>
+          ))}
+        </tbody>
+      </Table>
+      <Callout tone="tip" title={c.plSpikesTitle}>{c.plSpikesBody}</Callout>
+      <p><strong>{c.plNewTitle}</strong></p>
+      <Table>
+        <Thead>
+          <Th>{c.thFile}</Th>
+          <Th>{c.thWhat}</Th>
+        </Thead>
+        <tbody>
+          {c.plNewRows.map(([k, v]) => (
+            <Tr key={k}><Td className="font-mono text-xs">{k}</Td><Td>{v}</Td></Tr>
+          ))}
+        </tbody>
+      </Table>
+      <p><strong>{c.plPerfTitle}</strong>. {c.plPerfBody}</p>
+      <Callout tone="warning" title={c.plUpdTitle}>{c.plUpdBody}</Callout>
+
       <SectionHeading id="ejemplos">{c.examplesTitle}</SectionHeading>
       <p>
         {fill(c.examplesBody, {
@@ -459,6 +488,7 @@ export function Traps({ onNavigate }: { onNavigate: (slug: string) => void }) {
           <Tr><Td className="font-mono text-xs">/trapadmin reload</Td><Td>{c.xReload}</Td></Tr>
           <Tr><Td className="font-mono text-xs">{"/trapadmin place <id> [zone]"}</Td><Td>{fill(c.xPlace, { zone: <code>zone</code> })}</Td></Tr>
           <Tr><Td className="font-mono text-xs">{"/trapadmin remove <placementId>"}</Td><Td>{c.xRemove}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">{"/trapadmin give <jugador> <trampa> [cantidad]"}</Td><Td>{c.xGive}</Td></Tr>
           <Tr><Td className="font-mono text-xs">/trapadmin list</Td><Td>{c.xList}</Td></Tr>
           <Tr><Td className="font-mono text-xs">{"/trapadmin info <placementId>"}</Td><Td>{c.xInfo}</Td></Tr>
           <Tr><Td className="font-mono text-xs">{"/trapadmin forcetrigger <placementId>"}</Td><Td>{c.xForce}</Td></Tr>

@@ -20,7 +20,7 @@ const es = {
 
     noPlayerTitle: "Sin comando de jugador",
     noPlayerBody:
-      "Todo el addon es admin-configurado vía {trapadmin} — no hay un comando {trap} de jugador en esta versión. Los jugadores solo interactúan con las trampas ya puestas en el mundo.",
+      "El motor se configura con {trapadmin}. Desde la 1.2.0 los jugadores también pueden tener sus propias trampas: ítem, receta, camuflaje y dueño (sección «Trampas de jugadores»). No hay comando {trap}; todo se hace con ítems y bloques.",
 
     triggersTitle: "Triggers",
     triggersBody:
@@ -162,10 +162,23 @@ const es = {
     camYamlTitle: "Lo que hace cámara a una torreta",
     camYaml: "{type} es lo que cuenta; el giro, el soporte y los límites van en el plugin. {spin} solo marca la velocidad del barrido. {block} es el bloque invisible que ocupa (en el monitor, igual) y {hover} deja el modelo dentro de él.",
     xTGive: "Da el ítem de una torreta, cámara o monitor. Con {portable} da el monitor de bolsillo.",
+    xGive: "Da el ítem de una trampa colocable (1-64 unidades, por defecto 1). Solo trampas con item.player-placeable. Si el inventario está lleno, lo que sobra cae al suelo.",
+
+    plTitle: "Trampas de jugadores (1.2.0)",
+    plIntro: "Una trampa con ítem se coloca como un bloque y queda a nombre de quien la puso. Un admin la sigue colocando con place y sin dueño, y esas se comportan igual que antes.",
+    plRows: [["Ítem", "Cada trampa con item.player-placeable tiene su ítem (nombre, lore y cargas). Se consigue con /trapadmin give <jugador> <trampa> [cantidad] o crafteándola. Ítems con las mismas cargas se apilan."], ["Recetas", "Van en el YAML de la trampa, en item.recipe (shape y keys con materiales vanilla). Se registran al arrancar y con /trapadmin reload; con players.recipes: false no se registra ninguna."], ["Colocar", "Se pone como cualquier bloque. Donde un plugin de protección no te deja construir, tampoco te dejan poner la trampa. Límite de 8 por jugador (players.max-traps-per-player); el permiso rpgrolltraps.limit.bypass lo salta."], ["Dueño y aliados", "El dueño y sus aliados (su equipo o su gremio de RPGRoll-Guilds; sin Guilds, solo el dueño) no la disparan ni reciben su efecto. Tampoco la disparan jugadores en creativo o espectador."], ["Quién la dispara", "Los demás jugadores, también sin PvP, pero con el PvP apagado las acciones que hacen daño se saltan a los jugadores (la alarma y el brillo siguen). Los mobs hostiles, si players.mobs-trigger es true. Los animales y las mascotas no."], ["Camuflaje", "Agáchate (Shift) y haz clic derecho sobre tu trampa con un bloque en la mano: la trampa pasa a verse como ese bloque y se gasta uno (el camuflaje anterior se te devuelve). Solo vale un bloque sólido y entero, sin datos ni inventario, que no caiga ni arda (nada de arena, TNT o cofres) ni el bloque de otra trampa (se rechaza). Sin Shift, el clic es el de siempre y puedes construir pegado a la trampa."], ["Recoger", "El dueño o un aliado la rompe y recibe el ítem con las cargas que le queden, más el bloque de camuflaje. No se dispara. Si la rompe otro, se dispara sobre él y no suelta nada."], ["Protección", "Con players.explosion-immune y players.piston-immune (activos por defecto), explosiones y pistones no la mueven ni la rompen. Una trampa con dueño nunca rompe bloques ni prende fuego al terreno."]],
+    plSpikesTitle: "Pinchos para granjas de mobs",
+    plSpikesBody: "Los pinchos dañan una vez por segundo a los mobs hostiles y a los jugadores que no son el dueño ni sus aliados (con PvP) que tengan los pies sobre el bloque, sin empujarlos, así que los mobs se quedan encima hasta morir. Los de hierro no dan experiencia ni botín de jugador. Los de oro hacen que el mob suelte su experiencia. Los de diamante golpean a nombre del dueño: experiencia y botín de jugador, y con el dueño desconectado se comportan como los de oro (experiencia, sin botín de jugador). Las demás trampas con dueño desconectado dañan sin causante y sin experiencia. Dependen de engine.tick-interval-ticks: 20 en config.yml; con otro valor el golpe no cae cada segundo.",
+    plNewTitle: "Trampas nuevas",
+    plNewRows: [["landmine", "Mina: explota al pisarla (con dueño no rompe bloques)."], ["bear_trap", "Cepo: daño y lentitud fuerte unos segundos; 3 cargas."], ["flame_vent", "Respiradero de llamas: columna de fuego al pisarlo; cargas infinitas."], ["frost_rune", "Runa de escarcha: congela y ralentiza a quien se acerca; 5 cargas."], ["tripwire_alarm", "Alarma de cuerda: sin daño; hace brillar al intruso y avisa al dueño y sus aliados conectados."], ["tesla_coil", "Bobina Tesla: rayo visual sin fuego y daño al acercarse; 4 cargas."], ["iron_spikes / gold_spikes / diamond_spikes", "Pinchos de hierro, oro y diamante, como se explica arriba."]],
+    plPerfTitle: "Rendimiento",
+    plPerfBody: "Las trampas se indexan por chunk: al moverse un jugador o un mob, el motor solo mira las del chunk donde está, y el tick periódico salta los chunks sin cargar (solo en las trampas de jugador). Los cambios de estado (cargas, rearme) se guardan agrupados en segundo plano cada storage.save-delay-seconds (5 por defecto); colocar y recoger guardan al instante, y al apagar el servidor se guarda todo.",
+    plUpdTitle: "Actualizar desde 1.1.x",
+    plUpdBody: "Los servidores que ya tienen traps/landmine.yml conservan su copia. Los archivos de ejemplo se copian solo al arrancar (/trapadmin reload no los copia): si landmine.yml no se editó, se actualiza solo al reiniciar; si se editó, la versión nueva queda en .rpgroll/actualizaciones/landmine.yml para comparar o pegar su sección item:, y hay que reiniciar. Hasta entonces la mina no se podrá colocar ni craftear. config.yml no se reescribe: sin las claves players.* y storage.save-delay-seconds el plugin usa los valores por defecto de esta página.",
 
     examplesTitle: "Ejemplos de archivo YAML",
     examplesBody:
-      "El addon incluye 5 trampas de ejemplo en {dir} (copiadas a disco al primer arranque): {landmine} (PRESSURE + EXPLOSION + EFFECT), {spike} (PROXIMITY + DAMAGE), {vault} (bloque protegido + llave + TOGGLE_BLOCKS), {arrow} (INTERACTION + PROJECTILE) y {gas} (TIMER + EFFECT).",
+      "El addon incluye trampas de ejemplo en {dir} (copiadas a disco al arrancar; las trampas de jugadores y los pinchos están en la sección «Trampas de jugadores (1.2.0)»). Las clásicas: {landmine} (PRESSURE + EXPLOSION + EFFECT), {spike} (PROXIMITY + DAMAGE), {vault} (bloque protegido + llave + TOGGLE_BLOCKS), {arrow} (INTERACTION + PROJECTILE) y {gas} (TIMER + EFFECT).",
 
     cmdTitle: "Comandos — /trapadmin",
     cmdIntro: "Único comando de v1, todo bajo el permiso {perm}.",
@@ -378,7 +391,7 @@ const en: AddonsFCopy = {
 
     noPlayerTitle: "No player command",
     noPlayerBody:
-      "The whole addon is admin-configured via {trapadmin} — there is no player-facing {trap} command in this version. Players only interact with traps already placed in the world.",
+      "The engine is configured with {trapadmin}. Since 1.2.0 players can also own traps: item, recipe, camouflage and an owner (see “Player traps”). There is still no {trap} command; everything works through items and blocks.",
 
     triggersTitle: "Triggers",
     triggersBody:
@@ -520,10 +533,23 @@ const en: AddonsFCopy = {
     camYamlTitle: "What makes a turret a camera",
     camYaml: "{type} is what counts; the arc, the mount and the limits live in the plugin. {spin} only sets the sweep speed. {block} is the invisible block it takes up (same for the monitor) and {hover} keeps the model inside it.",
     xTGive: "Gives the item of a turret, camera or monitor. With {portable} it gives the pocket monitor.",
+    xGive: "Gives the item of a placeable trap (1-64, default 1). Only traps with item.player-placeable. Whatever does not fit in the inventory drops on the ground.",
+
+    plTitle: "Player traps (1.2.0)",
+    plIntro: "A trap with an item is placed like a block and belongs to whoever placed it. Admins still place traps with place and no owner, and those behave exactly as before.",
+    plRows: [["Item", "Every trap with item.player-placeable has its own item (name, lore and charges). Get it with /trapadmin give <player> <trap> [amount] or by crafting it. Items with the same charges stack."], ["Recipes", "They live in the trap's YAML, under item.recipe (shape and keys, vanilla materials). They are registered on startup and on /trapadmin reload; players.recipes: false registers none."], ["Placing", "Placed like any block. Where a protection plugin does not let you build, you cannot place the trap either. Limit of 8 per player (players.max-traps-per-player); the rpgrolltraps.limit.bypass permission skips it."], ["Owner and allies", "The owner and their allies (their team or their RPGRoll-Guilds guild; without Guilds, only the owner) neither trigger it nor receive its effect. Players in creative or spectator do not trigger it either."], ["Who triggers it", "Other players, also without PvP, but with PvP off the harmful actions skip players (the alarm and glow still work). Hostile mobs, if players.mobs-trigger is true. Animals and pets do not."], ["Camouflage", "Sneak (Shift) and right-click your trap with a block in hand: the trap now looks like that block and one is consumed (the previous camouflage is returned). Only a solid, full block with no data and no inventory that does not fall or burn works (no sand, TNT or chests), nor another trap's block (it is rejected). Without Shift the click is the usual one and you can build against the trap."], ["Pickup", "The owner or an ally breaks it and gets the item back with its remaining charges, plus the camouflage block. It does not trigger. If someone else breaks it, it triggers on them and drops nothing."], ["Protection", "With players.explosion-immune and players.piston-immune (on by default), explosions and pistons cannot move or break it. A trap with an owner never breaks blocks or sets terrain on fire."]],
+    plSpikesTitle: "Spikes for mob farms",
+    plSpikesBody: "Spikes hurt hostile mobs and players who are not the owner's allies (with PvP) standing on the block once per second, without knockback, so mobs stay on top until they die. Iron spikes give no experience or player loot. Gold spikes make the mob drop its experience. Diamond spikes hit on behalf of the owner: experience and player loot, and with the owner offline they behave like gold ones (experience, no player loot). Other traps with the owner offline hurt with no attributed cause and no experience. They rely on engine.tick-interval-ticks: 20 in config.yml; with another value the hit does not land every second.",
+    plNewTitle: "New traps",
+    plNewRows: [["landmine", "Mine: explodes when stepped on (with an owner it breaks no blocks)."], ["bear_trap", "Bear trap: damage and heavy slowness for a few seconds; 3 charges."], ["flame_vent", "Flame vent: a column of fire when stepped on; infinite charges."], ["frost_rune", "Frost rune: freezes and slows whoever comes close; 5 charges."], ["tripwire_alarm", "Tripwire alarm: no damage; makes the intruder glow and alerts the owner and online allies."], ["tesla_coil", "Tesla coil: a visual lightning bolt with no fire, plus damage when approached; 4 charges."], ["iron_spikes / gold_spikes / diamond_spikes", "Iron, gold and diamond spikes, as described above."]],
+    plPerfTitle: "Performance",
+    plPerfBody: "Traps are indexed per chunk: when a player or mob moves, the engine only looks at the traps in its own chunk, and the periodic tick skips unloaded chunks (player traps only). State changes (charges, rearm) are saved in batches in the background every storage.save-delay-seconds (5 by default); placing and picking up save immediately, and everything is saved on shutdown.",
+    plUpdTitle: "Updating from 1.1.x",
+    plUpdBody: "Servers that already have traps/landmine.yml keep their copy. Example files are copied only on startup (/trapadmin reload does not copy them): an unedited landmine.yml updates itself on restart; an edited one is left alone and the new version is saved to .rpgroll/actualizaciones/landmine.yml to compare or to paste its item: section from, then restart. Until then the mine cannot be placed or crafted. config.yml is not rewritten: without the players.* and storage.save-delay-seconds keys the plugin uses the defaults listed on this page.",
 
     examplesTitle: "YAML file examples",
     examplesBody:
-      "The addon ships 5 example traps in {dir} (copied to disk on first startup): {landmine} (PRESSURE + EXPLOSION + EFFECT), {spike} (PROXIMITY + DAMAGE), {vault} (protected block + key + TOGGLE_BLOCKS), {arrow} (INTERACTION + PROJECTILE) and {gas} (TIMER + EFFECT).",
+      "The addon ships example traps in {dir} (copied to disk on startup; the player traps and spikes are in the “Player traps (1.2.0)” section). The classic ones: {landmine} (PRESSURE + EXPLOSION + EFFECT), {spike} (PROXIMITY + DAMAGE), {vault} (protected block + key + TOGGLE_BLOCKS), {arrow} (INTERACTION + PROJECTILE) and {gas} (TIMER + EFFECT).",
 
     cmdTitle: "Commands — /trapadmin",
     cmdIntro: "The only command in v1, all of it under the {perm} permission.",
@@ -734,7 +760,7 @@ const pt: AddonsFCopy = {
 
     noPlayerTitle: "Sem comando de jogador",
     noPlayerBody:
-      "Todo o addon é configurado por admin via {trapadmin} — não há um comando {trap} de jogador nesta versão. Os jogadores só interagem com as armadilhas já colocadas no mundo.",
+      "O motor é configurado com {trapadmin}. Desde a 1.2.0 os jogadores também podem ter armadilhas próprias: item, receita, camuflagem e dono (veja «Armadilhas de jogadores»). Não existe comando {trap}; tudo funciona com itens e blocos.",
 
     triggersTitle: "Triggers",
     triggersBody:
@@ -876,10 +902,23 @@ const pt: AddonsFCopy = {
     camYamlTitle: "O que faz de uma torre uma câmera",
     camYaml: "{type} é o que conta; o giro, o suporte e os limites ficam no plugin. {spin} só marca a velocidade da varredura. {block} é o bloco invisível que ocupa (no monitor, igual) e {hover} deixa o modelo dentro dele.",
     xTGive: "Dá o item de uma torre, câmera ou monitor. Com {portable} dá o monitor de bolso.",
+    xGive: "Dá o item de uma armadilha colocável (1-64, padrão 1). Só armadilhas com item.player-placeable. O que não couber no inventário cai no chão.",
+
+    plTitle: "Armadilhas de jogadores (1.2.0)",
+    plIntro: "Uma armadilha com item é colocada como um bloco e fica em nome de quem a colocou. O admin continua colocando com place e sem dono, e essas se comportam como antes.",
+    plRows: [["Item", "Toda armadilha com item.player-placeable tem seu item (nome, lore e cargas). Obtém-se com /trapadmin give <jogador> <armadilha> [quantidade] ou craftando. Itens com as mesmas cargas empilham."], ["Receitas", "Ficam no YAML da armadilha, em item.recipe (shape e keys com materiais vanilla). São registradas ao iniciar e no /trapadmin reload; com players.recipes: false nenhuma é registrada."], ["Colocar", "Coloca-se como qualquer bloco. Onde um plugin de proteção não deixa construir, também não deixam colocar a armadilha. Limite de 8 por jogador (players.max-traps-per-player); a permissão rpgrolltraps.limit.bypass ignora o limite."], ["Dono e aliados", "O dono e seus aliados (seu time ou sua guilda do RPGRoll-Guilds; sem Guilds, só o dono) não a disparam nem recebem o efeito. Jogadores em criativo ou espectador também não a disparam."], ["Quem a dispara", "Os outros jogadores, também sem PvP, mas com o PvP desligado as ações que causam dano ignoram jogadores (o alarme e o brilho continuam). Os mobs hostis, se players.mobs-trigger for true. Animais e pets não."], ["Camuflagem", "Agache (Shift) e clique com o botão direito na sua armadilha com um bloco na mão: ela passa a parecer esse bloco e um é gasto (a camuflagem anterior é devolvida). Só vale um bloco sólido e inteiro, sem dados nem inventário, que não caia nem pegue fogo (nada de areia, TNT ou baús), nem o bloco de outra armadilha (é recusado). Sem Shift o clique é o de sempre e dá para construir encostado na armadilha."], ["Recolher", "O dono ou um aliado a quebra e recebe o item com as cargas restantes, mais o bloco de camuflagem. Não dispara. Se outra pessoa a quebra, ela dispara contra ela e não solta nada."], ["Proteção", "Com players.explosion-immune e players.piston-immune (ativos por padrão), explosões e pistões não a movem nem a quebram. Uma armadilha com dono nunca quebra blocos nem põe fogo no terreno."]],
+    plSpikesTitle: "Espetos para fazendas de mobs",
+    plSpikesBody: "Os espetos ferem uma vez por segundo mobs hostis e jogadores que não sejam aliados do dono (com PvP) com os pés sobre o bloco, sem empurrar, então os mobs ficam em cima até morrer. Os de ferro não dão experiência nem loot de jogador. Os de ouro fazem o mob soltar sua experiência. Os de diamante ferem em nome do dono: experiência e loot de jogador, e com o dono offline se comportam como os de ouro (experiência, sem loot de jogador). As demais armadilhas com o dono offline ferem sem causador e sem experiência. Dependem de engine.tick-interval-ticks: 20 no config.yml; com outro valor o golpe não cai a cada segundo.",
+    plNewTitle: "Armadilhas novas",
+    plNewRows: [["landmine", "Mina: explode ao ser pisada (com dono não quebra blocos)."], ["bear_trap", "Armadilha de urso: dano e lentidão forte por alguns segundos; 3 cargas."], ["flame_vent", "Respiradouro de chamas: coluna de fogo ao pisar; cargas infinitas."], ["frost_rune", "Runa de gelo: congela e atrasa quem se aproxima; 5 cargas."], ["tripwire_alarm", "Alarme de corda: sem dano; faz o intruso brilhar e avisa o dono e os aliados online."], ["tesla_coil", "Bobina Tesla: raio visual sem fogo e dano ao se aproximar; 4 cargas."], ["iron_spikes / gold_spikes / diamond_spikes", "Espetos de ferro, ouro e diamante, como explicado acima."]],
+    plPerfTitle: "Desempenho",
+    plPerfBody: "As armadilhas são indexadas por chunk: quando um jogador ou mob se move, o motor só olha as do chunk onde ele está, e o tick periódico pula chunks não carregados (só nas armadilhas de jogador). As mudanças de estado (cargas, rearme) são salvas em lote, em segundo plano, a cada storage.save-delay-seconds (5 por padrão); colocar e recolher salvam na hora, e tudo é salvo ao desligar.",
+    plUpdTitle: "Atualizar da 1.1.x",
+    plUpdBody: "Servidores que já têm traps/landmine.yml mantêm sua cópia. Os arquivos de exemplo são copiados só ao iniciar (/trapadmin reload não os copia): um landmine.yml sem edição se atualiza sozinho ao reiniciar; se foi editado, a versão nova fica em .rpgroll/actualizaciones/landmine.yml para comparar ou colar a seção item: dela, e é preciso reiniciar. Até lá a mina não poderá ser colocada nem craftada. O config.yml não é reescrito: sem as chaves players.* e storage.save-delay-seconds o plugin usa os padrões listados nesta página.",
 
     examplesTitle: "Exemplos de arquivo YAML",
     examplesBody:
-      "O addon inclui 5 armadilhas de exemplo em {dir} (copiadas para o disco no primeiro arranque): {landmine} (PRESSURE + EXPLOSION + EFFECT), {spike} (PROXIMITY + DAMAGE), {vault} (bloco protegido + chave + TOGGLE_BLOCKS), {arrow} (INTERACTION + PROJECTILE) e {gas} (TIMER + EFFECT).",
+      "O addon inclui armadilhas de exemplo em {dir} (copiadas para o disco ao iniciar; as armadilhas de jogadores e os espetos estão na seção «Armadilhas de jogadores (1.2.0)»). As clássicas: {landmine} (PRESSURE + EXPLOSION + EFFECT), {spike} (PROXIMITY + DAMAGE), {vault} (bloco protegido + chave + TOGGLE_BLOCKS), {arrow} (INTERACTION + PROJECTILE) e {gas} (TIMER + EFFECT).",
 
     cmdTitle: "Comandos — /trapadmin",
     cmdIntro: "Único comando da v1, tudo sob a permissão {perm}.",
