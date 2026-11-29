@@ -289,7 +289,7 @@ export function SackResourcePack({
         {fill(c.extFmmBody, {
           softdepend: <code>softdepend: [FreeMinecraftModels]</code>,
           fmmReload: <Kbd>/fmm reload</Kbd>,
-          srpRebuild: <Kbd>/srp rebuild</Kbd>,
+          srpPublish: <Kbd>/srp publish</Kbd>,
         })}
       </p>
 

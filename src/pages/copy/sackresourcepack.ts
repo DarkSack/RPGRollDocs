@@ -107,7 +107,7 @@ const es = {
   extBody:
     "Algunos plugins generan su propio resource pack en su carpeta (FreeMinecraftModels, por ejemplo, convierte sus modelos de Blockbench). En vez de copiarlo a mano a {content}, {externalPacks} lo lee en su sitio en cada build y lo suma como un módulo más, con su prioridad. La ruta es relativa a {plugins} y tiene que tener un {assets} dentro; si todavía no existe (el otro plugin no ha generado nada), se salta sin error. {exclude} deja fuera rutas de dentro de su {assets2}.",
   extFmmBody:
-    "SackResourcePack declara {softdepend}, así que arranca después y el pack de FMM ya está generado para el primer build. Tras un {fmmReload}, un {srpRebuild} lo vuelve a empaquetar.",
+    "SackResourcePack declara {softdepend}, así que arranca después y el pack de FMM ya está generado para el primer build. Tras ejecutar {fmmReload}, usa {srpPublish} para aplicar el pack actualizado.",
 
   devTitle: "Modo desarrollo",
   devBody:
@@ -258,7 +258,7 @@ const en: SackResourcePackCopy = {
   extBody:
     "Some plugins generate their own resource pack in their folder (FreeMinecraftModels, for example, converts its Blockbench models). Instead of copying it into {content} by hand, {externalPacks} reads it where it is on every build and adds it as one more module, with its priority. The path is relative to {plugins} and has to have an {assets} inside; if it does not exist yet (the other plugin has generated nothing), it is skipped without an error. {exclude} leaves out paths inside its {assets2}.",
   extFmmBody:
-    "SackResourcePack declares {softdepend}, so it starts afterwards and FMM's pack is already generated for the first build. After an {fmmReload}, an {srpRebuild} packages it again.",
+    "SackResourcePack declares {softdepend}, so it starts afterwards and FMM's pack is already generated for the first build. After running {fmmReload}, use {srpPublish} to apply the updated pack.",
 
   devTitle: "Development mode",
   devBody:
@@ -407,7 +407,7 @@ const pt: SackResourcePackCopy = {
   extBody:
     "Alguns plugins geram o seu próprio resource pack na sua pasta (FreeMinecraftModels, por exemplo, converte os seus modelos do Blockbench). Em vez de copiá-lo à mão para {content}, {externalPacks} o lê no lugar em cada build e o soma como um módulo a mais, com a sua prioridade. O caminho é relativo a {plugins} e tem que ter um {assets} dentro; se ainda não existe (o outro plugin não gerou nada), é pulado sem erro. {exclude} deixa de fora caminhos de dentro do seu {assets2}.",
   extFmmBody:
-    "O SackResourcePack declara {softdepend}, então inicia depois e o pack do FMM já está gerado para o primeiro build. Depois de um {fmmReload}, um {srpRebuild} o empacota de novo.",
+    "O SackResourcePack declara {softdepend}, então inicia depois e o pack do FMM já está gerado para o primeiro build. Depois de executar {fmmReload}, use {srpPublish} para aplicar o pack atualizado.",
 
   devTitle: "Modo desenvolvimento",
   devBody:

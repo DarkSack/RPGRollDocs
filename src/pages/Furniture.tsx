@@ -288,7 +288,7 @@ export function Furniture({ onNavigate }: { onNavigate: (slug: string) => void }
       <SectionHeading id="resource-pack">{c.packTitle}</SectionHeading>
       <p>
         {fill(c.packBody, {
-          cmd: <Kbd>/srp rebuild</Kbd>,
+          cmd: <Kbd>/srp publish</Kbd>,
           model: <code>rpgroll_furniture:&lt;mueble&gt;/&lt;versión&gt;</code>,
           key: <code>model:</code>,
         })}
