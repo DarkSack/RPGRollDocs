@@ -11,6 +11,7 @@ import {
   Kbd,
   Badge,
   PrevNext,
+  Screenshot,
   YamlBuilder,
   type YamlField,
 } from "../components/ui";
@@ -448,6 +449,11 @@ export function Traps({ onNavigate }: { onNavigate: (slug: string) => void }) {
           ))}
         </tbody>
       </Table>
+      <div className="grid max-w-3xl gap-x-6 sm:grid-cols-2">
+        {c.plShots.map(([file, text]) => (
+          <Screenshot key={file} src={`/capturas/traps/${file}.webp`} alt={text} caption={text} />
+        ))}
+      </div>
       <p><strong>{c.plPerfTitle}</strong>. {c.plPerfBody}</p>
       <Callout tone="warning" title={c.plUpdTitle}>{c.plUpdBody}</Callout>
 
