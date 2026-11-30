@@ -133,6 +133,11 @@ const es = {
     tHealing: "Cura en vez de dañar ({heal}) — {flag}, apuntada solo a jugadores.",
     tAlchemist:
       "Pociones arrojadizas reales ({cp} + {ptype}) que no dañan al impactar, solo ralentizan y debilitan.",
+    ammoBody:
+      "Una torreta solo dispara con munición: clic derecho sobre ella abre su menú y ahí se mete (Mayús + clic la pasa del inventario). Cada munición trae su propio {impact}, que manda sobre el de la torreta; cada disparo gasta una. La cámara y el monitor no gastan munición.",
+    thAmmo: "Munición",
+    thAmmoFor: "Para",
+    ammoRows: [["ammo/basic_bolt.yml", "Virote básico: flecha.", "Torreta de vigilancia"], ["ammo/incendiary_bolt.yml", "Virote incendiario: bola de fuego pequeña.", "Torreta de vigilancia"], ["ammo/mending_vial.yml", "Vial de sanación: cura en vez de dañar.", "Torreta de curación"], ["ammo/resonant_charge.yml", "Carga resonante: estallido sónico.", "Torreta del guardián"], ["ammo/alchemist_flask.yml", "Frasco alquímico: poción arrojadiza que ralentiza y debilita sin dañar (desde 1.2.0).", "Torreta alquimista"]] as [string, string, string][],
     aimTitle: "Estado de apuntado no persistido",
     aimBody:
       "El objetivo actual y el cooldown de disparo de una torreta viven en memoria (no en {yml}) — al reiniciar el server simplemente vuelve a adquirir objetivo en el próximo tick. El {display} visual sí es una entidad real y persiste solo, como cualquier entidad del mundo.",
@@ -504,6 +509,11 @@ const en: AddonsFCopy = {
     tHealing: "Heals instead of damaging ({heal}) — {flag}, aimed only at players.",
     tAlchemist:
       "Real thrown potions ({cp} + {ptype}) that do no impact damage, they only slow and weaken.",
+    ammoBody:
+      "A turret only fires with ammo: right-click it to open its menu and put the ammo there (Shift + click moves it from your inventory). Each ammo brings its own {impact}, which overrides the turret's; every shot uses one. The camera and the monitor use no ammo.",
+    thAmmo: "Ammo",
+    thAmmoFor: "For",
+    ammoRows: [["ammo/basic_bolt.yml", "Basic bolt: an arrow.", "Sentry turret"], ["ammo/incendiary_bolt.yml", "Incendiary bolt: a small fireball.", "Sentry turret"], ["ammo/mending_vial.yml", "Mending vial: heals instead of hurting.", "Healing turret"], ["ammo/resonant_charge.yml", "Resonant charge: a sonic boom.", "Warden turret"], ["ammo/alchemist_flask.yml", "Alchemical flask: a splash potion that slows and weakens without hurting (since 1.2.0).", "Alchemist turret"]] as [string, string, string][],
     aimTitle: "Aiming state is not persisted",
     aimBody:
       "A turret's current target and firing cooldown live in memory (not in {yml}) — on a server restart it simply re-acquires a target on the next tick. The visual {display} is a real entity and does persist on its own, like any world entity.",
@@ -873,6 +883,11 @@ const pt: AddonsFCopy = {
     tHealing: "Cura em vez de causar dano ({heal}) — {flag}, apontada só para jogadores.",
     tAlchemist:
       "Poções arremessáveis reais ({cp} + {ptype}) que não causam dano ao impactar, só desaceleram e enfraquecem.",
+    ammoBody:
+      "Uma torreta só dispara com munição: clique direito nela abre o menu e é ali que ela entra (Shift + clique passa do inventário). Cada munição traz o próprio {impact}, que vale no lugar do da torreta; cada disparo gasta uma. A câmera e o monitor não gastam munição.",
+    thAmmo: "Munição",
+    thAmmoFor: "Para",
+    ammoRows: [["ammo/basic_bolt.yml", "Virote básico: uma flecha.", "Torreta de vigilância"], ["ammo/incendiary_bolt.yml", "Virote incendiário: uma bola de fogo pequena.", "Torreta de vigilância"], ["ammo/mending_vial.yml", "Frasco de cura: cura em vez de ferir.", "Torreta de cura"], ["ammo/resonant_charge.yml", "Carga ressonante: um estrondo sônico.", "Torreta do guardião"], ["ammo/alchemist_flask.yml", "Frasco alquímico: poção arremessável que deixa lento e fraco sem ferir (desde a 1.2.0).", "Torreta alquimista"]] as [string, string, string][],
     aimTitle: "Estado de mira não persistido",
     aimBody:
       "O alvo atual e o cooldown de disparo de uma torre vivem na memória (não em {yml}) — ao reiniciar o servidor ela simplesmente volta a adquirir alvo no próximo tick. O {display} visual é uma entidade real e persiste sozinho, como qualquer entidade do mundo.",

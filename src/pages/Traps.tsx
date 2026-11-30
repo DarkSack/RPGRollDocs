@@ -337,6 +337,19 @@ export function Traps({ onNavigate }: { onNavigate: (slug: string) => void }) {
           <Tr><Td className="font-mono text-xs">turrets/alchemist_turret.yml</Td><Td>{fill(c.tAlchemist, { cp: <code>CUSTOM_PROJECTILE</code>, ptype: <code>projectile-type: POTION</code> })}</Td></Tr>
         </tbody>
       </Table>
+      <p>{fill(c.ammoBody, { impact: <code>impact</code> })}</p>
+      <Table>
+        <Thead>
+          <Th>{c.thFile}</Th>
+          <Th>{c.thAmmo}</Th>
+          <Th>{c.thAmmoFor}</Th>
+        </Thead>
+        <tbody>
+          {c.ammoRows.map(([file, what, turret]) => (
+            <Tr key={file}><Td className="font-mono text-xs">{file}</Td><Td>{what}</Td><Td>{turret}</Td></Tr>
+          ))}
+        </tbody>
+      </Table>
       <Callout tone="info" title={c.aimTitle}>
         {fill(c.aimBody, {
           yml: <code>turret-locations.yml</code>,
