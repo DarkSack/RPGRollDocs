@@ -364,6 +364,9 @@ export function Structures({ onNavigate }: { onNavigate: (slug: string) => void 
         })}
       </p>
       <CodeBlock language="yaml" filename="storage.yml" code={STORAGE_YAML} />
+      <Callout tone="warning" title={c.updateTitle}>
+        {fill(c.updateBody, { backups: <code>backups/</code> })}
+      </Callout>
 
       <SectionHeading id="editor">{c.adminTitle}</SectionHeading>
       <p>{fill(c.adminLead, { perm: <code>rpgrollstructures.admin.create</code> })}</p>

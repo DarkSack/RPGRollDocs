@@ -106,6 +106,9 @@ const es = {
   storageTitle: "Dónde se guardan las mesas",
   storageBody:
     "En una base de datos propia del plugin, {sqlite} por defecto (un archivo, {file}, sin configurar nada) o MySQL/MariaDB si rellenas la sección {mysql} y pones {type}. Se guarda el dueño, el sitio, el nivel, la serie y los jugadores de confianza. Si una mesa está en un mundo que aún no cargó, se indexa cuando cargue. No comparte base con el resto de RPGRoll.",
+  updateTitle: "Antes de actualizar Minecraft",
+  updateBody:
+    "Instala la 1.3.3 o posterior y arranca el servidor una vez con tu versión actual de Minecraft; actualiza Minecraft después. En ese arranque se actualiza la base de datos. Con SQLite se guarda antes una copia en {backups}; con MySQL/MariaDB no hay copia automática: hazla tú antes de instalarla. Si actualizas Minecraft sin ese arranque, las obras a medias pueden pasar a error y es posible que no puedas reparar ni mejorar las construcciones terminadas.",
 
   modelTitle: "Aspecto: bloque o modelo",
   modelBody:
@@ -341,6 +344,9 @@ const en: StructuresCopy = {
   storageTitle: "Where tables are stored",
   storageBody:
     "In the plugin's own database: {sqlite} by default (one file, {file}, nothing to set up) or MySQL/MariaDB if you fill in the {mysql} section and set {type}. It stores the owner, the location, the level, the serial and the trusted players. If a table is in a world that has not loaded yet, it is indexed when it loads. It does not share a database with the rest of RPGRoll.",
+  updateTitle: "Before updating Minecraft",
+  updateBody:
+    "Install 1.3.3 or later and start the server once on your current Minecraft version; update Minecraft afterwards. That start updates the database. With SQLite, a copy is saved to {backups} first; with MySQL/MariaDB there is no automatic copy: make one yourself before installing it. If you update Minecraft without that start, unfinished builds may switch to an error state and you may not be able to repair or upgrade finished ones.",
 
   modelTitle: "Look: block or model",
   modelBody:
@@ -574,6 +580,9 @@ const pt: StructuresCopy = {
   storageTitle: "Onde as mesas são guardadas",
   storageBody:
     "Num banco de dados próprio do plugin, {sqlite} por padrão (um arquivo, {file}, sem configurar nada) ou MySQL/MariaDB se preencher a seção {mysql} e definir {type}. Guarda o dono, o lugar, o nível, a série e os jogadores de confiança. Se uma mesa estiver num mundo que ainda não carregou, é indexada quando carregar. Não compartilha banco com o resto do RPGRoll.",
+  updateTitle: "Antes de atualizar o Minecraft",
+  updateBody:
+    "Instale a 1.3.3 ou posterior e inicie o servidor uma vez com a sua versão atual do Minecraft; atualize o Minecraft depois. Nesse início, o banco de dados é atualizado. Com SQLite, uma cópia é salva antes em {backups}; com MySQL/MariaDB não há cópia automática: faça uma antes de instalar. Se atualizar o Minecraft sem esse início, as obras incompletas podem passar para erro e talvez não seja possível reparar nem melhorar as construções prontas.",
 
   modelTitle: "Aparência: bloco ou modelo",
   modelBody:
