@@ -15,14 +15,14 @@ const es = {
 
   roomsTitle: "Una mazmorra es una lista de salas",
   roomsBody:
-    "Cada {room} tiene un {type} ({types}), un punto de entrada, y según el tipo: {objectives} (salas normales/puzzle), {waves} de mobs (salas de combate), o un {boss} (id de {mobDef} de RPGRoll-Mobs, solo en salas {bossType}). Cada sala puede además disparar {events} propios ({eventTypes}).",
+    "Cada {room} tiene un {type} ({types}), un punto de entrada, y según el tipo: {objectives} (salas normales/puzzle), {waves} de mobs (salas de combate), o un {boss} (id de {mobDef} de RPGRoll-Mobs, solo en salas {bossType}). Cada sala puede además disparar {events} propios ({eventTypes}). Una sala sin oleadas, jefe ni objetivos no se salta: dura 5 s la entrada, 10 s historia y cinemática, y 20 s descanso y tesoro.",
   thObjective: "Tipo de objetivo",
   thUse: "Uso típico",
   oDirect: "Progreso directo, mismo estilo que RPGRoll-Quests.",
-  oSurvive: "Aguantar sin morir/ser derrotado un tiempo.",
+  oSurvive: "Aguantar sin morir/ser derrotado los segundos que diga {seconds}.",
   oDefend: "Proteger un punto o un NPC/mob aliado.",
   oPuzzle:
-    "Salas de puzzle — la lógica real del mecanismo la implementa otro addon/plugin, esto solo trackea el flag.",
+    "Salas de puzzle — la lógica real del mecanismo la implementa otro addon/plugin, esto solo trackea el flag. Sin coordenadas, {mechanism} solo cuenta bloques que se accionan (palancas, botones, placas).",
   oEscape: "Llegar a un punto de salida antes de que se acabe el tiempo.",
 
   diffTitle: "Dificultades",
@@ -33,7 +33,7 @@ const es = {
 
   cpTitle: "Checkpoints y revivir",
   cpBody:
-    "{cpMode} decide qué pasa al morir todo el grupo: volver al último checkpoint ({reviveCp}, default), reiniciar la sala ({restartRoom}), o la mazmorra entera ({restartDungeon}). {reviveMode} decide cómo revive un jugador caído mientras el resto sigue vivo: nunca ({none}, default), automático, por un compañero, con un ítem, o esperando un timer.",
+    "{cpMode} decide qué pasa al morir todo el grupo: volver al último checkpoint ({reviveCp}, default), reiniciar la sala ({restartRoom}), o la mazmorra entera ({restartDungeon}). {reviveMode} decide cómo revive un jugador caído mientras el resto sigue vivo: nunca ({none}, default), al momento ({auto}), por un compañero con /dungeon revive ({teammate}), igual pero gastando un ítem ({withItem}), o al acabar un timer ({timer}). Nadie puede revivirse a sí mismo.",
 
   libTitle: "Estructuras físicas: la Biblioteca",
   libBody:
@@ -112,8 +112,8 @@ const es = {
   pInvite: "Arma el grupo antes de entrar.",
   pLeaveParty: "Sale del grupo previo a entrar.",
   pEnter: "Entra a la mazmorra con tu grupo actual.",
-  pLeave: "Abandona la mazmorra en curso.",
-  pRevive: "Intenta revivir a ese jugador según la política de revive de la mazmorra actual.",
+  pLeave: "Te saca a ti de la mazmorra en curso; el resto del grupo sigue.",
+  pRevive: "Revive a un compañero caído. Solo en mazmorras con revive BY_TEAMMATE o WITH_ITEM (este gasta el ítem).",
   pRanking: "Mejores tiempos registrados para esa mazmorra (por defecto: global).",
 
   adminCmdTitle: "Comandos de administrador — /dungeonadmin",
@@ -121,7 +121,8 @@ const es = {
   aForceStop: "Termina a la fuerza una instancia activa.",
   aBrowser: "Abre el navegador gráfico.",
   aEditor: "Abre el editor gráfico directo.",
-  aReload: "Recarga todas las definiciones (mazmorras y estructuras) desde disco.",
+  aReload: "Recarga config.yml, los textos y todas las definiciones (mazmorras y estructuras) desde disco.",
+  aValidate: "Revisa todas las mazmorras (o una) y lista lo que falla: jefes o criaturas que no existen, mundos sin cargar, salas fuera de los límites, recompensas que no existen. Las que no se pueden jugar no dejan entrar.",
   aStructList: "Lista todas las estructuras de la Biblioteca.",
   aStructInfo: "Detalle: fuente, tamaño real, descripción.",
   aStructPaste: "Pega una estructura — sin coordenadas, en tu posición actual.",
@@ -161,6 +162,8 @@ const es = {
   dfLobby: "Punto de lobby",
   dfWorld: "Mundo",
   dfBounds: "Límites (bounds)",
+  protectNote:
+    "Durante una corrida nadie puede romper ni colocar bloques, salvo los que pida un objetivo ({destroy}, {collect}); en creativo no se aplica. Se apaga con {flag} en {config}. Los {bounds} se aplican si todas las salas caen dentro: quien sale vuelve a la entrada de su sala.",
 };
 
 export type DungeonsCopy = typeof es;
@@ -178,14 +181,14 @@ const en: DungeonsCopy = {
 
   roomsTitle: "A dungeon is a list of rooms",
   roomsBody:
-    "Each {room} has a {type} ({types}), an entry point, and depending on the type: {objectives} (normal/puzzle rooms), mob {waves} (combat rooms), or a {boss} (an RPGRoll-Mobs {mobDef} id, only in {bossType} rooms). Each room can also fire its own {events} ({eventTypes}).",
+    "Each {room} has a {type} ({types}), an entry point, and depending on the type: {objectives} (normal/puzzle rooms), mob {waves} (combat rooms), or a {boss} (an RPGRoll-Mobs {mobDef} id, only in {bossType} rooms). Each room can also fire its own {events} ({eventTypes}). A room with no waves, boss or objectives is not skipped: the entrance lasts 5 s, story and cinematic rooms 10 s, and rest and treasure rooms 20 s.",
   thObjective: "Objective type",
   thUse: "Typical use",
   oDirect: "Direct progress, same style as RPGRoll-Quests.",
-  oSurvive: "Hold out without dying/being defeated for a while.",
+  oSurvive: "Hold out without dying/being defeated for the number of seconds in {seconds}.",
   oDefend: "Protect a point or a friendly NPC/mob.",
   oPuzzle:
-    "Puzzle rooms — the mechanism's real logic is implemented by another addon/plugin, this only tracks the flag.",
+    "Puzzle rooms — the mechanism's real logic is implemented by another addon/plugin, this only tracks the flag. Without coordinates, {mechanism} only counts blocks that can be activated (levers, buttons, plates).",
   oEscape: "Reach an exit point before time runs out.",
 
   diffTitle: "Difficulties",
@@ -196,7 +199,7 @@ const en: DungeonsCopy = {
 
   cpTitle: "Checkpoints and reviving",
   cpBody:
-    "{cpMode} decides what happens when the whole party dies: return to the last checkpoint ({reviveCp}, default), restart the room ({restartRoom}), or the whole dungeon ({restartDungeon}). {reviveMode} decides how a downed player revives while the rest are still alive: never ({none}, default), automatically, by a teammate, with an item, or by waiting out a timer.",
+    "{cpMode} decides what happens when the whole party dies: return to the last checkpoint ({reviveCp}, default), restart the room ({restartRoom}), or the whole dungeon ({restartDungeon}). {reviveMode} decides how a downed player revives while the rest are still alive: never ({none}, default), instantly ({auto}), by a teammate with /dungeon revive ({teammate}), the same but spending an item ({withItem}), or when a timer runs out ({timer}). Nobody can revive themselves.",
 
   libTitle: "Physical structures: the Library",
   libBody:
@@ -274,8 +277,8 @@ const en: DungeonsCopy = {
   pInvite: "Builds the party before entering.",
   pLeaveParty: "Leaves the pre-entry party.",
   pEnter: "Enters the dungeon with your current party.",
-  pLeave: "Abandons the dungeon in progress.",
-  pRevive: "Tries to revive that player according to the current dungeon's revive policy.",
+  pLeave: "Takes you out of the dungeon in progress; the rest of the party carries on.",
+  pRevive: "Revives a downed teammate. Only in dungeons whose revive mode is BY_TEAMMATE or WITH_ITEM (which spends the item).",
   pRanking: "Best recorded times for that dungeon (default: global).",
 
   adminCmdTitle: "Admin commands — /dungeonadmin",
@@ -283,7 +286,8 @@ const en: DungeonsCopy = {
   aForceStop: "Force-ends an active instance.",
   aBrowser: "Opens the graphical browser.",
   aEditor: "Opens the graphical editor directly.",
-  aReload: "Reloads every definition (dungeons and structures) from disk.",
+  aReload: "Reloads config.yml, the messages and every definition (dungeons and structures) from disk.",
+  aValidate: "Checks every dungeon (or one) and lists what is wrong: bosses or mobs that do not exist, unloaded worlds, rooms outside the bounds, rewards that do not exist. Dungeons that cannot be played do not let anyone in.",
   aStructList: "Lists every structure in the Library.",
   aStructInfo: "Detail: source, real size, description.",
   aStructPaste: "Pastes a structure — with no coordinates, at your current position.",
@@ -323,6 +327,8 @@ const en: DungeonsCopy = {
   dfLobby: "Lobby point",
   dfWorld: "World",
   dfBounds: "Bounds",
+  protectNote:
+    "During a run nobody can break or place blocks, except the ones an objective asks for ({destroy}, {collect}); it does not apply in creative. Turn it off with {flag} in {config}. {bounds} apply when every room is inside them: whoever walks out goes back to their room's entrance.",
 };
 
 const pt: DungeonsCopy = {
@@ -338,14 +344,14 @@ const pt: DungeonsCopy = {
 
   roomsTitle: "Uma dungeon é uma lista de salas",
   roomsBody:
-    "Cada {room} tem um {type} ({types}), um ponto de entrada, e conforme o tipo: {objectives} (salas normais/puzzle), {waves} de mobs (salas de combate), ou um {boss} (id de {mobDef} do RPGRoll-Mobs, só em salas {bossType}). Cada sala pode também disparar {events} próprios ({eventTypes}).",
+    "Cada {room} tem um {type} ({types}), um ponto de entrada, e conforme o tipo: {objectives} (salas normais/puzzle), {waves} de mobs (salas de combate), ou um {boss} (id de {mobDef} do RPGRoll-Mobs, só em salas {bossType}). Cada sala pode também disparar {events} próprios ({eventTypes}). Uma sala sem ondas, chefe nem objetivos não é pulada: a entrada dura 5 s, história e cinemática 10 s, e descanso e tesouro 20 s.",
   thObjective: "Tipo de objetivo",
   thUse: "Uso típico",
   oDirect: "Progresso direto, mesmo estilo do RPGRoll-Quests.",
-  oSurvive: "Aguentar sem morrer/ser derrotado por um tempo.",
+  oSurvive: "Aguentar sem morrer/ser derrotado os segundos indicados em {seconds}.",
   oDefend: "Proteger um ponto ou um NPC/mob aliado.",
   oPuzzle:
-    "Salas de puzzle — a lógica real do mecanismo é implementada por outro addon/plugin, isto só rastreia a flag.",
+    "Salas de puzzle — a lógica real do mecanismo é implementada por outro addon/plugin, isto só rastreia a flag. Sem coordenadas, {mechanism} só conta blocos que se acionam (alavancas, botões, placas).",
   oEscape: "Chegar a um ponto de saída antes de o tempo acabar.",
 
   diffTitle: "Dificuldades",
@@ -356,7 +362,7 @@ const pt: DungeonsCopy = {
 
   cpTitle: "Checkpoints e reviver",
   cpBody:
-    "{cpMode} decide o que acontece quando todo o grupo morre: voltar ao último checkpoint ({reviveCp}, padrão), reiniciar a sala ({restartRoom}), ou a dungeon inteira ({restartDungeon}). {reviveMode} decide como um jogador caído revive enquanto o resto segue vivo: nunca ({none}, padrão), automático, por um companheiro, com um item, ou esperando um timer.",
+    "{cpMode} decide o que acontece quando todo o grupo morre: voltar ao último checkpoint ({reviveCp}, padrão), reiniciar a sala ({restartRoom}), ou a dungeon inteira ({restartDungeon}). {reviveMode} decide como um jogador caído revive enquanto o resto segue vivo: nunca ({none}, padrão), na hora ({auto}), por um companheiro com /dungeon revive ({teammate}), igual mas gastando um item ({withItem}), ou quando um timer acaba ({timer}). Ninguém pode reviver a si mesmo.",
 
   libTitle: "Estruturas físicas: a Biblioteca",
   libBody:
@@ -434,8 +440,8 @@ const pt: DungeonsCopy = {
   pInvite: "Monta o grupo antes de entrar.",
   pLeaveParty: "Sai do grupo antes de entrar.",
   pEnter: "Entra na dungeon com o seu grupo atual.",
-  pLeave: "Abandona a dungeon em curso.",
-  pRevive: "Tenta reviver esse jogador conforme a política de revive da dungeon atual.",
+  pLeave: "Tira você da dungeon em curso; o resto do grupo continua.",
+  pRevive: "Revive um companheiro caído. Só em dungeons com revive BY_TEAMMATE ou WITH_ITEM (este gasta o item).",
   pRanking: "Melhores tempos registrados para essa dungeon (por padrão: global).",
 
   adminCmdTitle: "Comandos de administrador — /dungeonadmin",
@@ -443,7 +449,8 @@ const pt: DungeonsCopy = {
   aForceStop: "Encerra à força uma instância ativa.",
   aBrowser: "Abre o navegador gráfico.",
   aEditor: "Abre o editor gráfico direto.",
-  aReload: "Recarrega todas as definições (dungeons e estruturas) do disco.",
+  aReload: "Recarrega o config.yml, os textos e todas as definições (dungeons e estruturas) do disco.",
+  aValidate: "Revisa todas as dungeons (ou uma) e lista o que falha: chefes ou mobs que não existem, mundos não carregados, salas fora dos limites, recompensas que não existem. As que não podem ser jogadas não deixam entrar.",
   aStructList: "Lista todas as estruturas da Biblioteca.",
   aStructInfo: "Detalhe: fonte, tamanho real, descrição.",
   aStructPaste: "Cola uma estrutura — sem coordenadas, na sua posição atual.",
@@ -483,6 +490,8 @@ const pt: DungeonsCopy = {
   dfLobby: "Ponto de lobby",
   dfWorld: "Mundo",
   dfBounds: "Limites (bounds)",
+  protectNote:
+    "Durante uma corrida ninguém pode quebrar nem colocar blocos, exceto os que um objetivo pede ({destroy}, {collect}); no criativo não se aplica. Desliga com {flag} no {config}. Os {bounds} se aplicam se todas as salas estão dentro: quem sai volta à entrada da sua sala.",
 };
 
 export const DUNGEONS_COPY: Record<Locale, DungeonsCopy> = { es, en, pt };

@@ -116,12 +116,21 @@ export function Dungeons({ onNavigate }: { onNavigate: (slug: string) => void })
         </Thead>
         <tbody>
           <Tr><Td className="font-mono text-xs">KILL_ENTITY / DESTROY_BLOCK / COLLECT_ITEM</Td><Td>{c.oDirect}</Td></Tr>
-          <Tr><Td className="font-mono text-xs">SURVIVE_TIME / RESIST_TIME</Td><Td>{c.oSurvive}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">SURVIVE_TIME / RESIST_TIME</Td><Td>{fill(c.oSurvive, { seconds: <code>seconds</code> })}</Td></Tr>
           <Tr><Td className="font-mono text-xs">DEFEND / ESCORT</Td><Td>{c.oDefend}</Td></Tr>
-          <Tr><Td className="font-mono text-xs">SOLVE_PUZZLE / ACTIVATE_MECHANISM</Td><Td>{c.oPuzzle}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">SOLVE_PUZZLE / ACTIVATE_MECHANISM</Td><Td>{fill(c.oPuzzle, { mechanism: <code>ACTIVATE_MECHANISM</code> })}</Td></Tr>
           <Tr><Td className="font-mono text-xs">ESCAPE</Td><Td>{c.oEscape}</Td></Tr>
         </tbody>
       </Table>
+      <Callout tone="tip">
+        {fill(c.protectNote, {
+          destroy: <code>DESTROY_BLOCK</code>,
+          collect: <code>COLLECT_ITEM</code>,
+          flag: <code>protect-blocks: false</code>,
+          config: <code>config.yml</code>,
+          bounds: <code>bounds</code>,
+        })}
+      </Callout>
 
       <SectionHeading id="dificultades">{c.diffTitle}</SectionHeading>
       <p>
@@ -149,6 +158,10 @@ export function Dungeons({ onNavigate }: { onNavigate: (slug: string) => void })
           restartDungeon: <code>RESTART_DUNGEON</code>,
           reviveMode: <code>revive.mode</code>,
           none: <code>NONE</code>,
+          auto: <code>AUTO</code>,
+          teammate: <code>BY_TEAMMATE</code>,
+          withItem: <code>WITH_ITEM</code>,
+          timer: <code>AFTER_TIMER</code>,
         })}
       </p>
 
@@ -463,6 +476,7 @@ export function Dungeons({ onNavigate }: { onNavigate: (slug: string) => void })
           <Tr><Td className="font-mono text-xs">/dungeonadmin browser</Td><Td>{c.aBrowser}</Td></Tr>
           <Tr><Td className="font-mono text-xs">{"/dungeonadmin editor <id>"}</Td><Td>{c.aEditor}</Td></Tr>
           <Tr><Td className="font-mono text-xs">/dungeonadmin reload</Td><Td>{c.aReload}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">{"/dungeonadmin validate [id]"}</Td><Td>{c.aValidate}</Td></Tr>
           <Tr><Td className="font-mono text-xs">/dungeonadmin structure list</Td><Td>{c.aStructList}</Td></Tr>
           <Tr><Td className="font-mono text-xs">{"/dungeonadmin structure info <id>"}</Td><Td>{c.aStructInfo}</Td></Tr>
           <Tr><Td className="font-mono text-xs">{"/dungeonadmin structure paste <id> [mundo x y z] [rotación]"}</Td><Td>{c.aStructPaste}</Td></Tr>
