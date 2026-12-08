@@ -195,6 +195,8 @@ export const searchIndex: SearchEntry[] = [
   h("dungeons", "Importar un Structure Block", "importar-structure-block"),
   h("dungeons", "Formato CUSTOM: paleta + capas", "formato-custom"),
   h("dungeons", "Pegar una estructura", "pegar-estructura"),
+  h("dungeons", "Ruinas naturales", "ruinas-naturales"),
+  h("dungeons", "Ruinas naturales: guardianes y cofres", "ruinas-guardianes"),
   h("dungeons", "Ejemplos de archivo YAML", "formato-yaml"),
   h("dungeons", "GUI: navegador y editor con pantallas dedicadas", "gui"),
   h("dungeons", "Comandos de jugador — /dungeon", "comandos-jugador"),

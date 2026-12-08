@@ -77,9 +77,9 @@ const es = {
   customFile: "structures/stone_entrance.yml (fragmento)",
   anchorBody:
     "{anchor} es el punto de la grilla que coincide con donde pegas — poner el centro ahí (como en el ejemplo) es justamente lo que permite “párate donde quieres el centro de la sala y pega”, en vez de tener que calcular esquinas. Las capas se pegan de abajo hacia arriba (y=0 primero), así que un bloque que necesite apoyo (como una antorcha en pie) ya tiene su soporte puesto cuando le toca su turno.",
-  noBlockDataTitle: "Sin BlockData — evita materiales con orientación",
-  noBlockDataBody:
-    "El pegado CUSTOM hace {setType} plano, sin facing/hinge/half. Puertas, escaleras, antorchas de pared y camas van a quedar con una orientación por defecto, no la que “debería” tener. Los 4 ejemplos de este addon solo usan materiales sin orientación (ladrillos, antorchas de pie, cofres, glowstone) a propósito, para no depender de eso.",
+  blockStateTitle: "Estados de bloque en la paleta",
+  blockStateBody:
+    "La paleta acepta un material ({material}) o un estado de bloque completo ({state}), así escaleras, puertas, antorchas de pared y cofres quedan orientados. Al pegar con rotación o espejo, el estado gira con la estructura.",
 
   pasteTitle: "Pegar una estructura",
   pasteBody:
@@ -121,8 +121,8 @@ const es = {
   aForceStop: "Termina a la fuerza una instancia activa.",
   aBrowser: "Abre el navegador gráfico.",
   aEditor: "Abre el editor gráfico directo.",
-  aReload: "Recarga config.yml, los textos y todas las definiciones (mazmorras y estructuras) desde disco.",
-  aValidate: "Revisa todas las mazmorras (o una) y lista lo que falla: jefes o criaturas que no existen, mundos sin cargar, salas fuera de los límites, recompensas que no existen. Las que no se pueden jugar no dejan entrar.",
+  aReload: "Recarga config.yml, los textos y todas las definiciones (mazmorras, estructuras y ruinas naturales) desde disco. Si cambia una ruina natural, además hay que reiniciar.",
+  aValidate: "Revisa todas las mazmorras (o una) y lista lo que falla: jefes o criaturas que no existen, mundos sin cargar, salas fuera de los límites, recompensas que no existen. Las que no se pueden jugar no dejan entrar. También revisa las ruinas naturales: estructura, biomas, rareza, altura, criaturas, tabla de botín y si falta reiniciar.",
   aStructList: "Lista todas las estructuras de la Biblioteca.",
   aStructInfo: "Detalle: fuente, tamaño real, descripción.",
   aStructPaste: "Pega una estructura — sin coordenadas, en tu posición actual.",
@@ -162,6 +162,58 @@ const es = {
   dfLobby: "Punto de lobby",
   dfWorld: "Mundo",
   dfBounds: "Límites (bounds)",
+  natTitle:
+    "Ruinas naturales",
+  natBody:
+    "Una ruina natural es una estructura de la Biblioteca que Minecraft coloca sola al generar el mundo, como un templo o una aldea. Cada {file} apunta a una estructura {native} o {custom}; una {schem} no vale (pégala con WorldEdit e impórtala a {nbt}). Con ellas Dungeons escribe un datapack en {dir}.",
+  natRestartTitle:
+    "Dos reinicios",
+  natRestartBody:
+    "Minecraft solo lee los datapacks al arrancar. En el primer arranque Dungeons escribe el datapack y lo avisa en la consola; las ruinas salen a partir del segundo. Pasa lo mismo cada vez que cambias algo en {dir} o en la estructura de una ruina: {reload} lo recarga y avisa a los admins de que falta reiniciar.",
+  natFile:
+    "naturals/forgotten_crypt.yml (la que trae el plugin)",
+  natFieldsIntro:
+    "Todos los campos, comentados, están en {ref}.",
+  thField:
+    "Campo",
+  fStructure:
+    "Id de una estructura de structures/.",
+  fBiomes:
+    "Biomas, o etiquetas con #. También deciden la dimensión: un bioma del Nether la saca en el Nether. Uno que no existe se ignora y validate lo avisa.",
+  fRarity:
+    "Rareza, en chunks: el mundo se divide en casillas de spacing × spacing y en cada una puede salir una. separation es la distancia mínima entre dos y tiene que ser menor que spacing. Por defecto, 32 y la mitad.",
+  fSalt:
+    "Con la misma semilla de mundo, el mismo salt pone las ruinas en los mismos sitios. 0 = uno derivado del id.",
+  fPlacement:
+    "surface: sobre el terreno, hundida sink bloques. fixed-height: empieza a una altura entre min-y y max-y.",
+  fTerrain:
+    "Cómo se asienta: none, beard_thin (rellena por debajo), beard_box, bury (la entierra entera) o encapsulate. Por defecto, beard_thin en superficie y bury a altura fija.",
+  fAvoid:
+    "Opcional: no salir a menos de chunks (1 a 16) de otro conjunto de estructuras, como minecraft:villages.",
+  fGuardians:
+    "Las criaturas que despiertan: entity (vanilla) o mob de RPGRoll-Mobs con fallback. Sin guardianes no hay cofres cerrados.",
+  fLoot:
+    "Tabla de botín para los cofres y barriles vacíos de la ruina. Cada cofre recibe el suyo.",
+  fRespawn:
+    "never: despejada para siempre. Una duración (12h, 7d): pasado ese tiempo vuelve a armarse.",
+  fEnabled:
+    "false: deja de salir y las que ya existen no despiertan. naturals.enabled: false en config.yml las apaga todas.",
+  natWakeTitle:
+    "Guardianes y cofres",
+  natWakeBody:
+    "Cuando un jugador en supervivencia o aventura entra en una ruina, aparecen sus guardianes dentro y los cofres reciben el botín. Mientras vivan, los cofres no se abren ni se rompen, las tolvas no los vacían y las explosiones no los vuelan; el resto de la ruina se rompe como cualquier estructura. Al morir el último, la ruina queda despejada. Si todos se alejan durante un minuto, los guardianes se retiran y la ruina vuelve a dormir sin despejarse.",
+  natCryptTitle:
+    "La Cripta olvidada",
+  natCryptBody:
+    "Viene activada: una sala bajo tierra con tres nichos, un cofre en cada uno, y 3 esqueletos y 2 zombis de guardia. Sale en bosques, taiga, llanuras y prados, lejos de aldeas. Si no la quieres, pon {disabled} en {file} antes del segundo arranque.",
+  natWarnTitle:
+    "Solo en chunks nuevos",
+  natWarnBody:
+    "Las ruinas solo salen en terreno que aún no se ha generado: lo ya explorado no cambia nunca. No borres la carpeta del datapack: los chunks que ya tienen una ruina darían avisos de «estructura desconocida». Para dejar de generarlas, usa {disabled}.",
+  aNatList:
+    "Cada ruina natural con su estado (activa, pendiente de reinicio o desactivada) y cuántas hay despejadas.",
+  aNatLocate:
+    "La ruina más cercana, con un clic para ir. Como /locate, da x ~ z: Minecraft no sabe la altura de una ruina sin generar.",
   protectNote:
     "Durante una corrida nadie puede romper ni colocar bloques, salvo los que pida un objetivo ({destroy}, {collect}); en creativo no se aplica. Se apaga con {flag} en {config}. Los {bounds} se aplican si todas las salas caen dentro: quien sale vuelve a la entrada de su sala.",
 };
@@ -242,9 +294,9 @@ const en: DungeonsCopy = {
   customFile: "structures/stone_entrance.yml (excerpt)",
   anchorBody:
     "{anchor} is the grid point that lines up with where you paste — putting the center there (as in the example) is exactly what enables “stand where you want the room's center and paste”, instead of having to compute corners. Layers are pasted bottom-up (y=0 first), so a block that needs support (like a standing torch) already has its support in place by the time its turn comes.",
-  noBlockDataTitle: "No BlockData — avoid materials with an orientation",
-  noBlockDataBody:
-    "CUSTOM pasting does a flat {setType}, with no facing/hinge/half. Doors, stairs, wall torches and beds will end up with a default orientation, not the one they “should” have. This addon's 4 examples deliberately use only orientation-free materials (bricks, standing torches, chests, glowstone) so as not to depend on that.",
+  blockStateTitle: "Block states in the palette",
+  blockStateBody:
+    "The palette takes a material ({material}) or a full block state ({state}), so stairs, doors, wall torches and chests keep their orientation. When pasting with a rotation or mirror, the state turns with the structure.",
 
   pasteTitle: "Pasting a structure",
   pasteBody:
@@ -286,8 +338,8 @@ const en: DungeonsCopy = {
   aForceStop: "Force-ends an active instance.",
   aBrowser: "Opens the graphical browser.",
   aEditor: "Opens the graphical editor directly.",
-  aReload: "Reloads config.yml, the messages and every definition (dungeons and structures) from disk.",
-  aValidate: "Checks every dungeon (or one) and lists what is wrong: bosses or mobs that do not exist, unloaded worlds, rooms outside the bounds, rewards that do not exist. Dungeons that cannot be played do not let anyone in.",
+  aReload: "Reloads config.yml, the messages and every definition (dungeons, structures and natural ruins) from disk. A changed natural ruin also needs a restart.",
+  aValidate: "Checks every dungeon (or one) and lists what is wrong: bosses or mobs that do not exist, unloaded worlds, rooms outside the bounds, rewards that do not exist. Dungeons that cannot be played do not let anyone in. It also checks natural ruins: structure, biomes, rarity, height, mobs, loot table and whether a restart is pending.",
   aStructList: "Lists every structure in the Library.",
   aStructInfo: "Detail: source, real size, description.",
   aStructPaste: "Pastes a structure — with no coordinates, at your current position.",
@@ -327,6 +379,58 @@ const en: DungeonsCopy = {
   dfLobby: "Lobby point",
   dfWorld: "World",
   dfBounds: "Bounds",
+  natTitle:
+    "Natural ruins",
+  natBody:
+    "A natural ruin is a Library structure that Minecraft places on its own while generating the world, like a temple or a village. Each {file} points to a {native} or {custom} structure; a {schem} does not work (paste it with WorldEdit and import it to {nbt}). Dungeons writes a datapack with them in {dir}.",
+  natRestartTitle:
+    "Two restarts",
+  natRestartBody:
+    "Minecraft only reads datapacks at startup. On the first start Dungeons writes the datapack and says so in the console; ruins appear from the second start on. The same happens whenever you change something in {dir} or in a ruin's structure: {reload} reloads it and tells admins a restart is still needed.",
+  natFile:
+    "naturals/forgotten_crypt.yml (the one the plugin ships)",
+  natFieldsIntro:
+    "Every field, with comments, is in {ref}.",
+  thField:
+    "Field",
+  fStructure:
+    "Id of a structure in structures/.",
+  fBiomes:
+    "Biomes, or tags with #. They also decide the dimension: a Nether biome puts it in the Nether. One that does not exist is ignored and validate warns about it.",
+  fRarity:
+    "Rarity, in chunks: the world is split into spacing × spacing cells and one can appear in each. separation is the minimum distance between two and must be lower than spacing. Defaults: 32 and half of it.",
+  fSalt:
+    "With the same world seed, the same salt puts the ruins in the same places. 0 = one derived from the id.",
+  fPlacement:
+    "surface: on the terrain, sunk by sink blocks. fixed-height: starts at a height between min-y and max-y.",
+  fTerrain:
+    "How it sits in the terrain: none, beard_thin (fills below), beard_box, bury (covers it completely) or encapsulate. Defaults: beard_thin on the surface and bury at a fixed height.",
+  fAvoid:
+    "Optional: do not appear within chunks (1 to 16) of another structure set, like minecraft:villages.",
+  fGuardians:
+    "The mobs that wake up: entity (vanilla) or a RPGRoll-Mobs mob with a fallback. Without guardians there are no locked chests.",
+  fLoot:
+    "Loot table for the ruin's empty chests and barrels. Each chest gets its own loot.",
+  fRespawn:
+    "never: cleared for good. A duration (12h, 7d): after that time it arms itself again.",
+  fEnabled:
+    "false: it stops appearing and the existing ones do not wake up. naturals.enabled: false in config.yml turns them all off.",
+  natWakeTitle:
+    "Guardians and chests",
+  natWakeBody:
+    "When a player in survival or adventure walks into a ruin, its guardians spawn inside and the chests get their loot. While they live, the chests cannot be opened or broken, hoppers do not empty them and explosions do not blow them up; the rest of the ruin breaks like any structure. When the last one dies, the ruin is cleared. If everyone stays away for a minute, the guardians leave and the ruin goes back to sleep without being cleared.",
+  natCryptTitle:
+    "The Forgotten Crypt",
+  natCryptBody:
+    "It comes enabled: an underground room with three niches, a chest in each, and 3 skeletons and 2 zombies on guard. It appears in forests, taiga, plains and meadows, away from villages. If you do not want it, set {disabled} in {file} before the second start.",
+  natWarnTitle:
+    "Only in new chunks",
+  natWarnBody:
+    "Ruins only appear in terrain that has not been generated yet: what is already explored never changes. Do not delete the datapack folder: chunks that already have a ruin would log “unknown structure” warnings. To stop generating them, use {disabled}.",
+  aNatList:
+    "Every natural ruin with its status (active, restart pending or disabled) and how many are cleared.",
+  aNatLocate:
+    "The nearest ruin, with a click to go there. Like /locate, it gives x ~ z: Minecraft does not know the height of a ruin that is not generated yet.",
   protectNote:
     "During a run nobody can break or place blocks, except the ones an objective asks for ({destroy}, {collect}); it does not apply in creative. Turn it off with {flag} in {config}. {bounds} apply when every room is inside them: whoever walks out goes back to their room's entrance.",
 };
@@ -405,9 +509,9 @@ const pt: DungeonsCopy = {
   customFile: "structures/stone_entrance.yml (fragmento)",
   anchorBody:
     "{anchor} é o ponto da grade que coincide com onde você cola — colocar o centro ali (como no exemplo) é justamente o que permite “fique onde você quer o centro da sala e cole”, em vez de ter que calcular cantos. As camadas são coladas de baixo para cima (y=0 primeiro), então um bloco que precise de apoio (como uma tocha em pé) já tem o seu suporte posto quando chega a sua vez.",
-  noBlockDataTitle: "Sem BlockData — evite materiais com orientação",
-  noBlockDataBody:
-    "A colagem CUSTOM faz {setType} plano, sem facing/hinge/half. Portas, escadas, tochas de parede e camas vão ficar com uma orientação padrão, não a que “deveria” ter. Os 4 exemplos deste addon usam só materiais sem orientação (tijolos, tochas em pé, baús, glowstone) de propósito, para não depender disso.",
+  blockStateTitle: "Estados de bloco na paleta",
+  blockStateBody:
+    "A paleta aceita um material ({material}) ou um estado de bloco completo ({state}), assim escadas, portas, tochas de parede e baús ficam orientados. Ao colar com rotação ou espelho, o estado gira com a estrutura.",
 
   pasteTitle: "Colar uma estrutura",
   pasteBody:
@@ -449,8 +553,8 @@ const pt: DungeonsCopy = {
   aForceStop: "Encerra à força uma instância ativa.",
   aBrowser: "Abre o navegador gráfico.",
   aEditor: "Abre o editor gráfico direto.",
-  aReload: "Recarrega o config.yml, os textos e todas as definições (dungeons e estruturas) do disco.",
-  aValidate: "Revisa todas as dungeons (ou uma) e lista o que falha: chefes ou mobs que não existem, mundos não carregados, salas fora dos limites, recompensas que não existem. As que não podem ser jogadas não deixam entrar.",
+  aReload: "Recarrega o config.yml, os textos e todas as definições (dungeons, estruturas e ruínas naturais) do disco. Se uma ruína natural mudar, também é preciso reiniciar.",
+  aValidate: "Revisa todas as dungeons (ou uma) e lista o que falha: chefes ou mobs que não existem, mundos não carregados, salas fora dos limites, recompensas que não existem. As que não podem ser jogadas não deixam entrar. Também revisa as ruínas naturais: estrutura, biomas, raridade, altura, mobs, tabela de loot e se falta reiniciar.",
   aStructList: "Lista todas as estruturas da Biblioteca.",
   aStructInfo: "Detalhe: fonte, tamanho real, descrição.",
   aStructPaste: "Cola uma estrutura — sem coordenadas, na sua posição atual.",
@@ -490,6 +594,58 @@ const pt: DungeonsCopy = {
   dfLobby: "Ponto de lobby",
   dfWorld: "Mundo",
   dfBounds: "Limites (bounds)",
+  natTitle:
+    "Ruínas naturais",
+  natBody:
+    "Uma ruína natural é uma estrutura da Biblioteca que o Minecraft coloca sozinho ao gerar o mundo, como um templo ou uma vila. Cada {file} aponta para uma estrutura {native} ou {custom}; um {schem} não serve (cole com o WorldEdit e importe para {nbt}). Com elas o Dungeons escreve um datapack em {dir}.",
+  natRestartTitle:
+    "Dois reinícios",
+  natRestartBody:
+    "O Minecraft só lê os datapacks ao iniciar. Na primeira inicialização o Dungeons escreve o datapack e avisa no console; as ruínas aparecem a partir da segunda. O mesmo acontece sempre que você muda algo em {dir} ou na estrutura de uma ruína: {reload} recarrega e avisa os admins de que falta reiniciar.",
+  natFile:
+    "naturals/forgotten_crypt.yml (a que vem com o plugin)",
+  natFieldsIntro:
+    "Todos os campos, comentados, estão em {ref}.",
+  thField:
+    "Campo",
+  fStructure:
+    "Id de uma estrutura de structures/.",
+  fBiomes:
+    "Biomas, ou tags com #. Também decidem a dimensão: um bioma do Nether a coloca no Nether. Um que não existe é ignorado e o validate avisa.",
+  fRarity:
+    "Raridade, em chunks: o mundo se divide em casas de spacing × spacing e em cada uma pode aparecer uma. separation é a distância mínima entre duas e tem que ser menor que spacing. Padrão: 32 e a metade.",
+  fSalt:
+    "Com a mesma semente de mundo, o mesmo salt coloca as ruínas nos mesmos lugares. 0 = um derivado do id.",
+  fPlacement:
+    "surface: sobre o terreno, afundada sink blocos. fixed-height: começa numa altura entre min-y e max-y.",
+  fTerrain:
+    "Como se assenta: none, beard_thin (preenche por baixo), beard_box, bury (enterra inteira) ou encapsulate. Padrão: beard_thin na superfície e bury em altura fixa.",
+  fAvoid:
+    "Opcional: não aparecer a menos de chunks (1 a 16) de outro conjunto de estruturas, como minecraft:villages.",
+  fGuardians:
+    "Os mobs que despertam: entity (vanilla) ou mob do RPGRoll-Mobs com fallback. Sem guardiões não há baús trancados.",
+  fLoot:
+    "Tabela de loot para os baús e barris vazios da ruína. Cada baú recebe o seu.",
+  fRespawn:
+    "never: limpa para sempre. Uma duração (12h, 7d): depois desse tempo volta a se armar.",
+  fEnabled:
+    "false: deixa de aparecer e as que já existem não despertam. naturals.enabled: false no config.yml desliga todas.",
+  natWakeTitle:
+    "Guardiões e baús",
+  natWakeBody:
+    "Quando um jogador em sobrevivência ou aventura entra numa ruína, os guardiões aparecem dentro e os baús recebem o loot. Enquanto eles viverem, os baús não abrem nem quebram, funis não os esvaziam e explosões não os destroem; o resto da ruína quebra como qualquer estrutura. Quando o último morre, a ruína fica limpa. Se todos se afastarem por um minuto, os guardiões se retiram e a ruína volta a dormir sem ficar limpa.",
+  natCryptTitle:
+    "A Cripta Esquecida",
+  natCryptBody:
+    "Vem ativada: uma sala subterrânea com três nichos, um baú em cada, e 3 esqueletos e 2 zumbis de guarda. Aparece em florestas, taiga, planícies e prados, longe de vilas. Se não a quiser, coloque {disabled} em {file} antes da segunda inicialização.",
+  natWarnTitle:
+    "Só em chunks novos",
+  natWarnBody:
+    "As ruínas só aparecem em terreno que ainda não foi gerado: o que já foi explorado nunca muda. Não apague a pasta do datapack: os chunks que já têm uma ruína dariam avisos de “estrutura desconhecida”. Para parar de gerá-las, use {disabled}.",
+  aNatList:
+    "Cada ruína natural com seu estado (ativa, reinício pendente ou desativada) e quantas estão limpas.",
+  aNatLocate:
+    "A ruína mais próxima, com um clique para ir. Como o /locate, dá x ~ z: o Minecraft não sabe a altura de uma ruína ainda não gerada.",
   protectNote:
     "Durante uma corrida ninguém pode quebrar nem colocar blocos, exceto os que um objetivo pede ({destroy}, {collect}); no criativo não se aplica. Desliga com {flag} no {config}. Os {bounds} se aplicam se todas as salas estão dentro: quem sai volta à entrada da sua sala.",
 };

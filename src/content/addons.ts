@@ -57,7 +57,7 @@ export const addons: AddonMeta[] = [
   { slug: "chat", icon: ChatIcon, blurb: "Canales, idiomas, roles de chat y emotes.", tone: "blue" },
   { slug: "guilds", icon: ShieldIcon, blurb: "Guilds y teams con roles, permisos y misiones grupales.", tone: "blue" },
   { slug: "crates", icon: BoxesIcon, blurb: "Cajas con recompensas ponderadas y ruleta animada.", tone: "amber" },
-  { slug: "dungeons", icon: CompassIcon, blurb: "Mazmorras por salas, dificultades y checkpoints.", tone: "red" },
+  { slug: "dungeons", icon: CompassIcon, blurb: "Mazmorras por salas, dificultades, checkpoints y ruinas naturales.", tone: "red" },
   { slug: "rpgroll-particles", icon: SparklesIcon, blurb: "Librería de partículas y sonido reusable por otros addons.", tone: "violet" },
   { slug: "rpgroll-effects", icon: HeartPulseIcon, blurb: "Motor de efectos de estado: stacking, inmunidades y componentes.", tone: "red" },
   { slug: "magic", icon: WandIcon, blurb: "Hechizos por pipeline de componentes, runas y grimorios.", tone: "violet" },

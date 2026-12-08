@@ -272,8 +272,11 @@ export function Dungeons({ onNavigate }: { onNavigate: (slug: string) => void })
         }
       />
       <p>{fill(c.anchorBody, { anchor: <code>anchor</code> })}</p>
-      <Callout tone="warning" title={c.noBlockDataTitle}>
-        {fill(c.noBlockDataBody, { setType: <code>setType()</code> })}
+      <Callout tone="tip" title={c.blockStateTitle}>
+        {fill(c.blockStateBody, {
+          material: <code>STONE_BRICKS</code>,
+          state: <code>"minecraft:stone_brick_stairs[facing=north,half=bottom]"</code>,
+        })}
       </Callout>
 
       <SectionHeading id="pegar-estructura" level={3}>{c.pasteTitle}</SectionHeading>
@@ -288,6 +291,84 @@ export function Dungeons({ onNavigate }: { onNavigate: (slug: string) => void })
         folder="structures"
         fields={structureFields(c)}
       />
+
+      <SectionHeading id="ruinas-naturales">{c.natTitle}</SectionHeading>
+      <p>
+        {fill(c.natBody, {
+          file: <code>naturals/&lt;id&gt;.yml</code>,
+          native: <code>NATIVE</code>,
+          custom: <code>CUSTOM</code>,
+          schem: <code>.schem</code>,
+          nbt: <code>.nbt</code>,
+          dir: <code>&lt;mundo&gt;/datapacks/rpgroll-dungeons/</code>,
+        })}
+      </p>
+      <Callout tone="warning" title={c.natRestartTitle}>
+        {fill(c.natRestartBody, { dir: <code>naturals/</code>, reload: <Kbd>/dungeonadmin reload</Kbd> })}
+      </Callout>
+      <CodeBlock
+        language="yaml"
+        filename={c.natFile}
+        code={
+          "id: forgotten_crypt\n" +
+          "enabled: true\n" +
+          "display-name: \"&7Cripta olvidada\"\n" +
+          "structure: forgotten_crypt\n" +
+          "biomes:\n" +
+          "  - \"#minecraft:is_forest\"\n" +
+          "  - \"#minecraft:is_taiga\"\n" +
+          "  - minecraft:plains\n" +
+          "  - minecraft:meadow\n" +
+          "spacing: 40\n" +
+          "separation: 16\n" +
+          "placement:\n" +
+          "  type: surface\n" +
+          "  sink: 6\n" +
+          "terrain: beard_thin\n" +
+          "avoid:\n" +
+          "  structure-set: minecraft:villages\n" +
+          "  chunks: 6\n" +
+          "guardians:\n" +
+          "  - entity: SKELETON\n" +
+          "    amount: 3\n" +
+          "  - entity: ZOMBIE\n" +
+          "    amount: 2\n" +
+          "loot-table: minecraft:chests/simple_dungeon\n" +
+          "respawn: never\n"
+        }
+      />
+      <p>{fill(c.natFieldsIntro, { ref: <code>naturals/_reference_full.yml</code> })}</p>
+      <Table>
+        <Thead>
+          <Th>{c.thField}</Th>
+          <Th>{c.thWhat}</Th>
+        </Thead>
+        <tbody>
+          <Tr><Td className="font-mono text-xs">structure</Td><Td>{c.fStructure}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">biomes</Td><Td>{c.fBiomes}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">spacing / separation</Td><Td>{c.fRarity}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">salt</Td><Td>{c.fSalt}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">placement</Td><Td>{c.fPlacement}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">terrain</Td><Td>{c.fTerrain}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">avoid</Td><Td>{c.fAvoid}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">guardians</Td><Td>{c.fGuardians}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">loot-table</Td><Td>{c.fLoot}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">respawn</Td><Td>{c.fRespawn}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">enabled</Td><Td>{c.fEnabled}</Td></Tr>
+        </tbody>
+      </Table>
+
+      <SectionHeading id="ruinas-guardianes" level={3}>{c.natWakeTitle}</SectionHeading>
+      <p>{c.natWakeBody}</p>
+      <Callout tone="tip" title={c.natCryptTitle}>
+        {fill(c.natCryptBody, {
+          disabled: <code>enabled: false</code>,
+          file: <code>naturals/forgotten_crypt.yml</code>,
+        })}
+      </Callout>
+      <Callout tone="warning" title={c.natWarnTitle}>
+        {fill(c.natWarnBody, { disabled: <code>enabled: false</code> })}
+      </Callout>
 
       <SectionHeading id="formato-yaml">{c.yamlTitle}</SectionHeading>
       <CodeBlock
@@ -477,6 +558,8 @@ export function Dungeons({ onNavigate }: { onNavigate: (slug: string) => void })
           <Tr><Td className="font-mono text-xs">{"/dungeonadmin editor <id>"}</Td><Td>{c.aEditor}</Td></Tr>
           <Tr><Td className="font-mono text-xs">/dungeonadmin reload</Td><Td>{c.aReload}</Td></Tr>
           <Tr><Td className="font-mono text-xs">{"/dungeonadmin validate [id]"}</Td><Td>{c.aValidate}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">/dungeonadmin natural list</Td><Td>{c.aNatList}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">{"/dungeonadmin natural locate <id>"}</Td><Td>{c.aNatLocate}</Td></Tr>
           <Tr><Td className="font-mono text-xs">/dungeonadmin structure list</Td><Td>{c.aStructList}</Td></Tr>
           <Tr><Td className="font-mono text-xs">{"/dungeonadmin structure info <id>"}</Td><Td>{c.aStructInfo}</Td></Tr>
           <Tr><Td className="font-mono text-xs">{"/dungeonadmin structure paste <id> [mundo x y z] [rotación]"}</Td><Td>{c.aStructPaste}</Td></Tr>
