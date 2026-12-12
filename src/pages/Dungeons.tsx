@@ -370,6 +370,99 @@ export function Dungeons({ onNavigate }: { onNavigate: (slug: string) => void })
         {fill(c.natWarnBody, { disabled: <code>enabled: false</code> })}
       </Callout>
 
+      <SectionHeading id="mazmorras-instanciadas">{c.instTitle}</SectionHeading>
+      <p>
+        {fill(c.instBody, {
+          mode: <code>mode: instanced</code>,
+          world: <code>rpgroll_instances</code>,
+          template: <code>instances/templates/&lt;id&gt;.nbt</code>,
+        })}
+      </p>
+      <p>{fill(c.instCoordsBody, { bounds: <code>bounds</code> })}</p>
+      <SectionHeading id="instancias-pasar" level={3}>{c.instStepsTitle}</SectionHeading>
+      <ol className="list-decimal pl-6 space-y-1">
+        <li>{fill(c.instStep1, { bounds: <code>bounds</code> })}</li>
+        <li>
+          {fill(c.instStep2, {
+            capture: <Kbd>{"/dungeonadmin instance capture <id>"}</Kbd>,
+            confirm: <Kbd>{"/dungeonadmin instance capture <id> confirm"}</Kbd>,
+            file: <code>instances/templates/&lt;id&gt;.nbt</code>,
+          })}
+        </li>
+        <li>{fill(c.instStep3, { mode: <code>mode: instanced</code>, reload: <Kbd>/dungeonadmin reload</Kbd> })}</li>
+        <li>{fill(c.instStep4, { validate: <Kbd>{"/dungeonadmin validate <id>"}</Kbd> })}</li>
+      </ol>
+      <Callout tone="warning" title={c.instRestartTitle}>
+        {c.instRestartNote}
+      </Callout>
+      <CodeBlock
+        language="yaml"
+        filename="dungeons/trial_of_ash.yml"
+        code={
+          "id: trial_of_ash\n" +
+          "mode: instanced\n" +
+          "time-limit: 15m\n" +
+          "max-instances: 3\n" +
+          "# template: trial_of_ash.nbt   (por defecto, instances/templates/<id>.nbt)\n" +
+          "bounds:\n" +
+          "  world: world\n" +
+          "  # ...el resto, como en una mazmorra de sitio fijo\n"
+        }
+      />
+      <p>{c.instFieldsIntro}</p>
+      <Table>
+        <Thead>
+          <Th>{c.thField}</Th>
+          <Th>{c.thWhat}</Th>
+        </Thead>
+        <tbody>
+          <Tr><Td className="font-mono text-xs">mode</Td><Td>{fill(c.fMode, { instanced: <code>instanced</code> })}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">template</Td><Td>{fill(c.fTemplate, { dir: <code>instances/templates/</code>, def: <code>&lt;id&gt;.nbt</code> })}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">time-limit</Td><Td>{c.fTimeLimit}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">max-instances</Td><Td>{c.fMaxInstances}</Td></Tr>
+        </tbody>
+      </Table>
+      <p>{fill(c.instConfigIntro, { file: <code>instances.yml</code> })}</p>
+      <Table>
+        <Thead>
+          <Th>{c.thField}</Th>
+          <Th>{c.thWhat}</Th>
+        </Thead>
+        <tbody>
+          <Tr><Td className="font-mono text-xs">world: rpgroll_instances</Td><Td>{c.cfgWorld}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">plot-spacing: 1024</Td><Td>{c.cfgPlotSpacing}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">max-instances: 8</Td><Td>{c.cfgMaxInstances}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">blocks-per-tick: 20000</Td><Td>{c.cfgBlocksPerTick}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">reconnect-seconds: 300</Td><Td>{c.cfgReconnect}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">resume-minutes: 30</Td><Td>{c.cfgResume}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">keep-inventory: true</Td><Td>{c.cfgKeepInv}</Td></Tr>
+        </tbody>
+      </Table>
+
+      <SectionHeading id="instancias-corridas" level={3}>{c.instRunTitle}</SectionHeading>
+      <p>{c.instRunBody}</p>
+      <p>{fill(c.instReconnectBody, { seconds: <code>reconnect-seconds</code> })}</p>
+      <p>{fill(c.instResumeBody, { minutes: <code>resume-minutes</code> })}</p>
+
+      <SectionHeading id="portales-npc" level={3}>{c.instAccessTitle}</SectionHeading>
+      <p>
+        {fill(c.instAccessBody, {
+          wand: <Kbd>/dungeonadmin portal wand</Kbd>,
+          set: <Kbd>{"/dungeonadmin portal set <id> <mazmorra>"}</Kbd>,
+          npc: <Kbd>{"/dungeonadmin npc create <mazmorra>"}</Kbd>,
+        })}
+      </p>
+      <Callout tone="tip" title={c.instWorldTitle}>
+        {fill(c.instWorldBody, { perm: <code>rpgrolldungeons.admin.*</code> })}
+      </Callout>
+      <Callout tone="warning" title={c.instUpdateTitle}>
+        {fill(c.instUpdateBody, {
+          trial: <code>trial_of_ash</code>,
+          world: <code>rpgroll_instances</code>,
+          file: <code>dungeons/trial_of_ash.yml</code>,
+        })}
+      </Callout>
+
       <SectionHeading id="formato-yaml">{c.yamlTitle}</SectionHeading>
       <CodeBlock
         language="yaml"
@@ -542,6 +635,8 @@ export function Dungeons({ onNavigate }: { onNavigate: (slug: string) => void })
           <Tr><Td className="font-mono text-xs">/dungeon leave</Td><Td>{c.pLeave}</Td></Tr>
           <Tr><Td className="font-mono text-xs">{"/dungeon revive <jugador>"}</Td><Td>{c.pRevive}</Td></Tr>
           <Tr><Td className="font-mono text-xs">{"/dungeon ranking <id> [daily|weekly|monthly|global]"}</Td><Td>{c.pRanking}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">/dungeon restart</Td><Td>{c.pRestart}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">/rpgdungeons</Td><Td>{c.pAlias}</Td></Tr>
         </tbody>
       </Table>
 
@@ -560,6 +655,15 @@ export function Dungeons({ onNavigate }: { onNavigate: (slug: string) => void })
           <Tr><Td className="font-mono text-xs">{"/dungeonadmin validate [id]"}</Td><Td>{c.aValidate}</Td></Tr>
           <Tr><Td className="font-mono text-xs">/dungeonadmin natural list</Td><Td>{c.aNatList}</Td></Tr>
           <Tr><Td className="font-mono text-xs">{"/dungeonadmin natural locate <id>"}</Td><Td>{c.aNatLocate}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">{"/dungeonadmin instance capture <id> [confirm]"}</Td><Td>{c.aInstCapture}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">/dungeonadmin instance list</Td><Td>{c.aInstList}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">{"/dungeonadmin instance reset <id-de-corrida|mazmorra|all>"}</Td><Td>{c.aInstReset}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">/dungeonadmin portal wand</Td><Td>{c.aPortalWand}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">{"/dungeonadmin portal set <id> <mazmorra>"}</Td><Td>{c.aPortalSet}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">{"/dungeonadmin portal remove <id>"}</Td><Td>{c.aPortalRemove}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">/dungeonadmin portal list</Td><Td>{c.aPortalList}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">{"/dungeonadmin npc create <mazmorra>"}</Td><Td>{c.aNpcCreate}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">/dungeonadmin npc remove</Td><Td>{c.aNpcRemove}</Td></Tr>
           <Tr><Td className="font-mono text-xs">/dungeonadmin structure list</Td><Td>{c.aStructList}</Td></Tr>
           <Tr><Td className="font-mono text-xs">{"/dungeonadmin structure info <id>"}</Td><Td>{c.aStructInfo}</Td></Tr>
           <Tr><Td className="font-mono text-xs">{"/dungeonadmin structure paste <id> [mundo x y z] [rotación]"}</Td><Td>{c.aStructPaste}</Td></Tr>

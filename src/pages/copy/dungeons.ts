@@ -118,11 +118,11 @@ const es = {
 
   adminCmdTitle: "Comandos de administrador — /dungeonadmin",
   aCreate: "Crea una mazmorra base y abre el editor directo.",
-  aForceStop: "Termina a la fuerza una instancia activa.",
+  aForceStop: "Termina a la fuerza las corridas de esa mazmorra (todas, si es instanciada).",
   aBrowser: "Abre el navegador gráfico.",
   aEditor: "Abre el editor gráfico directo.",
   aReload: "Recarga config.yml, los textos y todas las definiciones (mazmorras, estructuras y ruinas naturales) desde disco. Si cambia una ruina natural, además hay que reiniciar.",
-  aValidate: "Revisa todas las mazmorras (o una) y lista lo que falla: jefes o criaturas que no existen, mundos sin cargar, salas fuera de los límites, recompensas que no existen. Las que no se pueden jugar no dejan entrar. También revisa las ruinas naturales: estructura, biomas, rareza, altura, criaturas, tabla de botín y si falta reiniciar.",
+  aValidate: "Revisa todas las mazmorras (o una) y lista lo que falla: jefes o criaturas que no existen, mundos sin cargar, salas fuera de los límites, recompensas que no existen. Las que no se pueden jugar no dejan entrar. También revisa las ruinas naturales: estructura, biomas, rareza, altura, criaturas, tabla de botín y si falta reiniciar. Y en las instanciadas, la plantilla y bounds.",
   aStructList: "Lista todas las estructuras de la Biblioteca.",
   aStructInfo: "Detalle: fuente, tamaño real, descripción.",
   aStructPaste: "Pega una estructura — sin coordenadas, en tu posición actual.",
@@ -214,6 +214,59 @@ const es = {
     "Cada ruina natural con su estado (activa, pendiente de reinicio o desactivada) y cuántas hay despejadas.",
   aNatLocate:
     "La ruina más cercana, con un clic para ir. Como /locate, da x ~ z: Minecraft no sabe la altura de una ruina sin generar.",
+  instTitle: "Mazmorras instanciadas",
+  instBody:
+    "Con {mode} en su YAML, una mazmorra se juega en una copia propia para cada grupo: una parcela del mundo vacío {world}, construida desde la plantilla {template}. Así varios grupos juegan la misma mazmorra a la vez. Sin esa línea, la mazmorra sigue siendo un sitio fijo del mundo: un grupo cada vez y cola para los demás.",
+  instCoordsBody:
+    "Las coordenadas de salas, mecanismos y jefes se siguen escribiendo en la construcción original: la esquina mínima de {bounds} es el origen de la plantilla. Por eso una mazmorra que ya funciona pasa a instanciada sin reescribir nada.",
+  instStepsTitle: "Pasar una mazmorra a instanciada",
+  instStep1: "Comprueba que {bounds} abarca toda la construcción.",
+  instStep2: "{capture} y después {confirm}: guarda la región en {file}, con cofres y decoración. El servidor puede trabarse un momento.",
+  instStep3: "Pon {mode} en su YAML y usa {reload}.",
+  instStep4: "{validate} avisa si falta la plantilla, si no mide lo mismo que bounds, si no cabe en la parcela o si una sala queda fuera.",
+  instRestartTitle: "La primera vez, reinicia",
+  instRestartNote:
+    "Si es la primera mazmorra instanciada del servidor, reinicia: el mundo de instancias solo se crea al arrancar, y solo si alguna mazmorra está instanciada.",
+  instFieldsIntro: "Campos nuevos en el YAML de la mazmorra:",
+  fMode: "{instanced} para jugarla en parcelas. Sin poner, sitio fijo.",
+  fTemplate: "Plantilla en {dir}. Por defecto, {def}.",
+  fTimeLimit: "La corrida acaba en derrota al vencer (ej. 15m), con el tiempo restante en una barra. No corre en pausa ni se reinicia con /dungeon restart.",
+  fMaxInstances: "Corridas a la vez de esta mazmorra.",
+  instConfigIntro: "Y en {file}, para todo el servidor:",
+  cfgWorld: "Nombre del mundo de instancias.",
+  cfgPlotSpacing: "Bloques entre parcelas. La plantilla más 32 de margen tiene que caber.",
+  cfgMaxInstances: "Corridas instanciadas a la vez en todo el servidor; si no quedan parcelas, el grupo hace cola.",
+  cfgBlocksPerTick: "Bloques que se escriben por tick al construir una parcela o pegar una estructura. Más alto construye antes y pesa más.",
+  cfgReconnect: "Segundos para volver tras desconectarse sin perder el sitio. Vale para todas las mazmorras.",
+  cfgResume: "Minutos para retomar una corrida en pausa.",
+  cfgKeepInv: "Morir en el mundo de instancias no suelta el inventario ni la experiencia.",
+  instRunTitle: "Entrar, desconectarse y retomar",
+  instRunBody:
+    "Al entrar, el grupo ve «Preparando la mazmorra» en una barra mientras se construye su parcela, y después aparece en la primera sala. Al terminar, cada uno vuelve a donde estaba y la parcela se limpia para el siguiente grupo.",
+  instReconnectBody:
+    "Quien se desconecta conserva su sitio durante {seconds} y vuelve a la sala en la que va el grupo; mientras falta, no cuenta para la derrota. Esto vale también para las mazmorras de sitio fijo.",
+  instResumeBody:
+    "Si se va todo el grupo, o el servidor se reinicia o se cae con un grupo dentro, la corrida queda en pausa. Cuando vuelve un miembro antes de {minutes}, se reconstruye la parcela y la corrida sigue en la sala del último checkpoint. Pasado el plazo, se da por abandonada, sin recompensa.",
+  instAccessTitle: "Portales y NPC",
+  instAccessBody:
+    "{wand} da la vara: clic izquierdo marca una esquina y clic derecho la otra. {set} guarda esa región como portal: al pisarla, el líder ve el menú de entrada (dificultad y entrar) y los demás, a quién esperar. {npc} pone un maniquí que abre el mismo menú con clic derecho. Valen también para mazmorras de sitio fijo.",
+  instWorldTitle: "El mundo de instancias no es para jugar",
+  instWorldBody:
+    "Quien entra sin corrida (por /tp, una cama o un portal) vuelve fuera, salvo con {perm}. Allí las criaturas no aparecen solas.",
+  instUpdateTitle: "Al actualizar desde la 1.2.0",
+  instUpdateBody:
+    "{trial} se actualiza sola a instanciada si nunca editaste su YAML, y entonces se crea el mundo {world} al arrancar. Si no lo quieres, cambia cualquier cosa en {file} antes de poner el jar nuevo (una línea de comentario basta): un archivo editado no se toca.",
+  pRestart: "El líder reconstruye la parcela y vuelve a empezar desde la primera sala, sin gastar reintentos. Solo en instanciadas.",
+  pAlias: "Otro nombre de /dungeon.",
+  aInstCapture: "Guarda la región bounds de la mazmorra en instances/templates/<id>.nbt. Pide confirm.",
+  aInstList: "Las parcelas con su estado, el grupo que la usa y su sala.",
+  aInstReset: "Cierra corridas (una, las de una mazmorra o todas), también las que están en pausa, y devuelve a los jugadores.",
+  aPortalWand: "Da la vara para marcar las dos esquinas de un portal.",
+  aPortalSet: "Guarda la región marcada como portal hacia esa mazmorra.",
+  aPortalRemove: "Quita un portal.",
+  aPortalList: "Lista los portales.",
+  aNpcCreate: "Pone en tu posición un maniquí que abre el menú de entrada.",
+  aNpcRemove: "Quita el maniquí que estás mirando.",
   protectNote:
     "Durante una corrida nadie puede romper ni colocar bloques, salvo los que pida un objetivo ({destroy}, {collect}); en creativo no se aplica. Se apaga con {flag} en {config}. Los {bounds} se aplican si todas las salas caen dentro: quien sale vuelve a la entrada de su sala.",
 };
@@ -335,11 +388,11 @@ const en: DungeonsCopy = {
 
   adminCmdTitle: "Admin commands — /dungeonadmin",
   aCreate: "Creates a base dungeon and opens the editor directly.",
-  aForceStop: "Force-ends an active instance.",
+  aForceStop: "Force-ends that dungeon's runs (all of them, if it is instanced).",
   aBrowser: "Opens the graphical browser.",
   aEditor: "Opens the graphical editor directly.",
   aReload: "Reloads config.yml, the messages and every definition (dungeons, structures and natural ruins) from disk. A changed natural ruin also needs a restart.",
-  aValidate: "Checks every dungeon (or one) and lists what is wrong: bosses or mobs that do not exist, unloaded worlds, rooms outside the bounds, rewards that do not exist. Dungeons that cannot be played do not let anyone in. It also checks natural ruins: structure, biomes, rarity, height, mobs, loot table and whether a restart is pending.",
+  aValidate: "Checks every dungeon (or one) and lists what is wrong: bosses or mobs that do not exist, unloaded worlds, rooms outside the bounds, rewards that do not exist. Dungeons that cannot be played do not let anyone in. It also checks natural ruins: structure, biomes, rarity, height, mobs, loot table and whether a restart is pending. And for instanced ones, the template and bounds.",
   aStructList: "Lists every structure in the Library.",
   aStructInfo: "Detail: source, real size, description.",
   aStructPaste: "Pastes a structure — with no coordinates, at your current position.",
@@ -431,6 +484,59 @@ const en: DungeonsCopy = {
     "Every natural ruin with its status (active, restart pending or disabled) and how many are cleared.",
   aNatLocate:
     "The nearest ruin, with a click to go there. Like /locate, it gives x ~ z: Minecraft does not know the height of a ruin that is not generated yet.",
+  instTitle: "Instanced dungeons",
+  instBody:
+    "With {mode} in its YAML, a dungeon is played in its own copy for each party: a plot in the empty world {world}, built from the template {template}. That way several parties play the same dungeon at once. Without that line, the dungeon stays a fixed site in the world: one party at a time and a queue for the rest.",
+  instCoordsBody:
+    "Room, mechanism and boss coordinates are still written in the original build: the minimum corner of {bounds} is the origin of the template. So a dungeon that already works becomes instanced without rewriting anything.",
+  instStepsTitle: "Turning a dungeon into an instanced one",
+  instStep1: "Check that {bounds} covers the whole build.",
+  instStep2: "{capture} and then {confirm}: it saves the region to {file}, with chests and decoration. The server may hang for a moment.",
+  instStep3: "Add {mode} to its YAML and run {reload}.",
+  instStep4: "{validate} warns if the template is missing, if it is not the same size as bounds, if it does not fit in a plot or if a room is outside.",
+  instRestartTitle: "The first time, restart",
+  instRestartNote:
+    "If it is the first instanced dungeon on the server, restart: the instance world is only created at startup, and only if some dungeon is instanced.",
+  instFieldsIntro: "New fields in the dungeon YAML:",
+  fMode: "{instanced} to play it in plots. If unset, fixed site.",
+  fTemplate: "Template in {dir}. Default: {def}.",
+  fTimeLimit: "The run ends in defeat when it runs out (e.g. 15m), with the time left on a bar. It does not run while paused and /dungeon restart does not reset it.",
+  fMaxInstances: "Runs of this dungeon at once.",
+  instConfigIntro: "And in {file}, for the whole server:",
+  cfgWorld: "Name of the instance world.",
+  cfgPlotSpacing: "Blocks between plots. The template plus a 32-block margin must fit.",
+  cfgMaxInstances: "Instanced runs at once on the whole server; if no plot is left, the party queues.",
+  cfgBlocksPerTick: "Blocks written per tick when building a plot or pasting a structure. Higher builds sooner and weighs more.",
+  cfgReconnect: "Seconds to come back after disconnecting without losing your place. Applies to every dungeon.",
+  cfgResume: "Minutes to resume a paused run.",
+  cfgKeepInv: "Dying in the instance world drops neither inventory nor experience.",
+  instRunTitle: "Entering, disconnecting and resuming",
+  instRunBody:
+    "On entering, the party sees “Preparing the dungeon” on a bar while its plot is built, and then appears in the first room. When the run ends, everyone goes back to where they were and the plot is cleaned for the next party.",
+  instReconnectBody:
+    "Whoever disconnects keeps their place for {seconds} and comes back to the room the party is in; while away, they do not count for the party's defeat. This also applies to fixed-site dungeons.",
+  instResumeBody:
+    "If the whole party leaves, or the server restarts or crashes with a party inside, the run is paused. When a member comes back before {minutes}, the plot is rebuilt and the run goes on in the room of the last checkpoint. After that, it counts as abandoned, with no reward.",
+  instAccessTitle: "Portals and NPCs",
+  instAccessBody:
+    "{wand} gives the wand: left click marks one corner and right click the other. {set} saves that region as a portal: stepping in, the leader sees the entry menu (difficulty and enter) and the others see who they are waiting for. {npc} places a mannequin that opens the same menu on right click. They also work for fixed-site dungeons.",
+  instWorldTitle: "The instance world is not for playing",
+  instWorldBody:
+    "Whoever gets in without a run (by /tp, a bed or a portal) is sent back out, unless they have {perm}. Mobs do not spawn there on their own.",
+  instUpdateTitle: "When updating from 1.2.0",
+  instUpdateBody:
+    "{trial} updates itself to instanced if you never edited its YAML, and then the world {world} is created at startup. If you do not want it, change anything in {file} before installing the new jar (a comment line is enough): an edited file is left alone.",
+  pRestart: "The leader rebuilds the plot and starts again from the first room, without using up retries. Instanced only.",
+  pAlias: "Another name for /dungeon.",
+  aInstCapture: "Saves the dungeon's bounds region to instances/templates/<id>.nbt. Asks for confirm.",
+  aInstList: "Plots with their state, the party using each one and its room.",
+  aInstReset: "Closes runs (one, all of a dungeon or all), paused ones too, and sends the players back.",
+  aPortalWand: "Gives the wand to mark the two corners of a portal.",
+  aPortalSet: "Saves the marked region as a portal to that dungeon.",
+  aPortalRemove: "Removes a portal.",
+  aPortalList: "Lists the portals.",
+  aNpcCreate: "Places a mannequin at your position that opens the entry menu.",
+  aNpcRemove: "Removes the mannequin you are looking at.",
   protectNote:
     "During a run nobody can break or place blocks, except the ones an objective asks for ({destroy}, {collect}); it does not apply in creative. Turn it off with {flag} in {config}. {bounds} apply when every room is inside them: whoever walks out goes back to their room's entrance.",
 };
@@ -550,11 +656,11 @@ const pt: DungeonsCopy = {
 
   adminCmdTitle: "Comandos de administrador — /dungeonadmin",
   aCreate: "Cria uma dungeon base e abre o editor direto.",
-  aForceStop: "Encerra à força uma instância ativa.",
+  aForceStop: "Encerra à força as corridas dessa dungeon (todas, se for instanciada).",
   aBrowser: "Abre o navegador gráfico.",
   aEditor: "Abre o editor gráfico direto.",
   aReload: "Recarrega o config.yml, os textos e todas as definições (dungeons, estruturas e ruínas naturais) do disco. Se uma ruína natural mudar, também é preciso reiniciar.",
-  aValidate: "Revisa todas as dungeons (ou uma) e lista o que falha: chefes ou mobs que não existem, mundos não carregados, salas fora dos limites, recompensas que não existem. As que não podem ser jogadas não deixam entrar. Também revisa as ruínas naturais: estrutura, biomas, raridade, altura, mobs, tabela de loot e se falta reiniciar.",
+  aValidate: "Revisa todas as dungeons (ou uma) e lista o que falha: chefes ou mobs que não existem, mundos não carregados, salas fora dos limites, recompensas que não existem. As que não podem ser jogadas não deixam entrar. Também revisa as ruínas naturais: estrutura, biomas, raridade, altura, mobs, tabela de loot e se falta reiniciar. E nas instanciadas, o modelo e bounds.",
   aStructList: "Lista todas as estruturas da Biblioteca.",
   aStructInfo: "Detalhe: fonte, tamanho real, descrição.",
   aStructPaste: "Cola uma estrutura — sem coordenadas, na sua posição atual.",
@@ -646,6 +752,59 @@ const pt: DungeonsCopy = {
     "Cada ruína natural com seu estado (ativa, reinício pendente ou desativada) e quantas estão limpas.",
   aNatLocate:
     "A ruína mais próxima, com um clique para ir. Como o /locate, dá x ~ z: o Minecraft não sabe a altura de uma ruína ainda não gerada.",
+  instTitle: "Dungeons instanciadas",
+  instBody:
+    "Com {mode} no YAML, uma dungeon é jogada numa cópia própria para cada grupo: um lote do mundo vazio {world}, construído a partir do modelo {template}. Assim vários grupos jogam a mesma dungeon ao mesmo tempo. Sem essa linha, a dungeon continua sendo um local fixo do mundo: um grupo por vez e fila para os demais.",
+  instCoordsBody:
+    "As coordenadas de salas, mecanismos e chefes continuam escritas na construção original: o canto mínimo de {bounds} é a origem do modelo. Por isso uma dungeon que já funciona passa a instanciada sem reescrever nada.",
+  instStepsTitle: "Passar uma dungeon para instanciada",
+  instStep1: "Confira se {bounds} cobre toda a construção.",
+  instStep2: "{capture} e depois {confirm}: salva a região em {file}, com baús e decoração. O servidor pode travar por um momento.",
+  instStep3: "Coloque {mode} no YAML e use {reload}.",
+  instStep4: "{validate} avisa se falta o modelo, se ele não mede o mesmo que bounds, se não cabe no lote ou se uma sala fica fora.",
+  instRestartTitle: "Na primeira vez, reinicie",
+  instRestartNote:
+    "Se for a primeira dungeon instanciada do servidor, reinicie: o mundo de instâncias só é criado na inicialização, e só se alguma dungeon for instanciada.",
+  instFieldsIntro: "Campos novos no YAML da dungeon:",
+  fMode: "{instanced} para jogá-la em lotes. Sem definir, local fixo.",
+  fTemplate: "Modelo em {dir}. Por padrão, {def}.",
+  fTimeLimit: "A corrida acaba em derrota ao vencer (ex. 15m), com o tempo restante numa barra. Não corre em pausa nem reinicia com /dungeon restart.",
+  fMaxInstances: "Corridas desta dungeon ao mesmo tempo.",
+  instConfigIntro: "E em {file}, para todo o servidor:",
+  cfgWorld: "Nome do mundo de instâncias.",
+  cfgPlotSpacing: "Blocos entre lotes. O modelo mais 32 de margem precisa caber.",
+  cfgMaxInstances: "Corridas instanciadas ao mesmo tempo em todo o servidor; se não sobra lote, o grupo entra na fila.",
+  cfgBlocksPerTick: "Blocos escritos por tick ao construir um lote ou colar uma estrutura. Mais alto constrói antes e pesa mais.",
+  cfgReconnect: "Segundos para voltar depois de desconectar sem perder o lugar. Vale para todas as dungeons.",
+  cfgResume: "Minutos para retomar uma corrida em pausa.",
+  cfgKeepInv: "Morrer no mundo de instâncias não deixa cair inventário nem experiência.",
+  instRunTitle: "Entrar, desconectar e retomar",
+  instRunBody:
+    "Ao entrar, o grupo vê “Preparando a dungeon” numa barra enquanto o lote é construído, e depois aparece na primeira sala. Ao terminar, cada um volta para onde estava e o lote é limpo para o próximo grupo.",
+  instReconnectBody:
+    "Quem desconecta mantém o lugar por {seconds} e volta à sala em que o grupo está; enquanto falta, não conta para a derrota. Isso vale também para as dungeons de local fixo.",
+  instResumeBody:
+    "Se o grupo todo sai, ou o servidor reinicia ou cai com um grupo dentro, a corrida fica em pausa. Quando um membro volta antes de {minutes}, o lote é reconstruído e a corrida segue na sala do último checkpoint. Depois do prazo, conta como abandonada, sem recompensa.",
+  instAccessTitle: "Portais e NPC",
+  instAccessBody:
+    "{wand} dá a varinha: clique esquerdo marca um canto e clique direito o outro. {set} salva essa região como portal: ao pisar nela, o líder vê o menu de entrada (dificuldade e entrar) e os demais, quem esperar. {npc} coloca um manequim que abre o mesmo menu com clique direito. Valem também para dungeons de local fixo.",
+  instWorldTitle: "O mundo de instâncias não é para jogar",
+  instWorldBody:
+    "Quem entra sem corrida (por /tp, uma cama ou um portal) volta para fora, a menos que tenha {perm}. Lá os mobs não aparecem sozinhos.",
+  instUpdateTitle: "Ao atualizar da 1.2.0",
+  instUpdateBody:
+    "{trial} se atualiza sozinha para instanciada se você nunca editou o YAML dela, e então o mundo {world} é criado na inicialização. Se não quiser, mude qualquer coisa em {file} antes de colocar o jar novo (uma linha de comentário basta): um arquivo editado não é tocado.",
+  pRestart: "O líder reconstrói o lote e recomeça da primeira sala, sem gastar tentativas. Só em instanciadas.",
+  pAlias: "Outro nome do /dungeon.",
+  aInstCapture: "Salva a região bounds da dungeon em instances/templates/<id>.nbt. Pede confirm.",
+  aInstList: "Os lotes com seu estado, o grupo que usa cada um e a sala.",
+  aInstReset: "Fecha corridas (uma, as de uma dungeon ou todas), também as em pausa, e devolve os jogadores.",
+  aPortalWand: "Dá a varinha para marcar os dois cantos de um portal.",
+  aPortalSet: "Salva a região marcada como portal para essa dungeon.",
+  aPortalRemove: "Remove um portal.",
+  aPortalList: "Lista os portais.",
+  aNpcCreate: "Coloca na sua posição um manequim que abre o menu de entrada.",
+  aNpcRemove: "Remove o manequim que você está olhando.",
   protectNote:
     "Durante uma corrida ninguém pode quebrar nem colocar blocos, exceto os que um objetivo pede ({destroy}, {collect}); no criativo não se aplica. Desliga com {flag} no {config}. Os {bounds} se aplicam se todas as salas estão dentro: quem sai volta à entrada da sua sala.",
 };
