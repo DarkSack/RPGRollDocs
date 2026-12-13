@@ -253,6 +253,9 @@ const es = {
   instWorldTitle: "El mundo de instancias no es para jugar",
   instWorldBody:
     "Quien entra sin corrida (por /tp, una cama o un portal) vuelve fuera, salvo con {perm}. Allí las criaturas no aparecen solas.",
+  instInvTitle: "Con Multiverse-Inventories",
+  instInvBody:
+    "Añade el mundo de instancias al grupo de tu mundo de juego con {cmd} (cambia {group} por tu grupo). Si no, dentro de una mazmorra instanciada los jugadores no llevan su inventario y la experiencia del premio se queda en ese mundo. Lo mismo con cualquier plugin que separe el inventario por mundo.",
   instUpdateTitle: "Al actualizar desde la 1.2.0",
   instUpdateBody:
     "{trial} se actualiza sola a instanciada si nunca editaste su YAML, y entonces se crea el mundo {world} al arrancar. Si no lo quieres, cambia cualquier cosa en {file} antes de poner el jar nuevo (una línea de comentario basta): un archivo editado no se toca.",
@@ -523,6 +526,9 @@ const en: DungeonsCopy = {
   instWorldTitle: "The instance world is not for playing",
   instWorldBody:
     "Whoever gets in without a run (by /tp, a bed or a portal) is sent back out, unless they have {perm}. Mobs do not spawn there on their own.",
+  instInvTitle: "With Multiverse-Inventories",
+  instInvBody:
+    "Add the instance world to your play world's group with {cmd} (replace {group} with your group). Otherwise, inside an instanced dungeon players do not carry their inventory, and the reward experience stays in that world. The same goes for any plugin that keeps a separate inventory per world.",
   instUpdateTitle: "When updating from 1.2.0",
   instUpdateBody:
     "{trial} updates itself to instanced if you never edited its YAML, and then the world {world} is created at startup. If you do not want it, change anything in {file} before installing the new jar (a comment line is enough): an edited file is left alone.",
@@ -791,6 +797,9 @@ const pt: DungeonsCopy = {
   instWorldTitle: "O mundo de instâncias não é para jogar",
   instWorldBody:
     "Quem entra sem corrida (por /tp, uma cama ou um portal) volta para fora, a menos que tenha {perm}. Lá os mobs não aparecem sozinhos.",
+  instInvTitle: "Com Multiverse-Inventories",
+  instInvBody:
+    "Adicione o mundo de instâncias ao grupo do seu mundo de jogo com {cmd} (troque {group} pelo seu grupo). Senão, dentro de uma dungeon instanciada os jogadores não levam o inventário, e a experiência do prêmio fica nesse mundo. O mesmo vale para qualquer plugin que separe o inventário por mundo.",
   instUpdateTitle: "Ao atualizar da 1.2.0",
   instUpdateBody:
     "{trial} se atualiza sozinha para instanciada se você nunca editou o YAML dela, e então o mundo {world} é criado na inicialização. Se não quiser, mude qualquer coisa em {file} antes de colocar o jar novo (uma linha de comentário basta): um arquivo editado não é tocado.",

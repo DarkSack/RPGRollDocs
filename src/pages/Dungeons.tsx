@@ -455,6 +455,12 @@ export function Dungeons({ onNavigate }: { onNavigate: (slug: string) => void })
       <Callout tone="tip" title={c.instWorldTitle}>
         {fill(c.instWorldBody, { perm: <code>rpgrolldungeons.admin.*</code> })}
       </Callout>
+      <Callout tone="warning" title={c.instInvTitle}>
+        {fill(c.instInvBody, {
+          cmd: <Kbd>/mvinv add-worlds default rpgroll_instances</Kbd>,
+          group: <code>default</code>,
+        })}
+      </Callout>
       <Callout tone="warning" title={c.instUpdateTitle}>
         {fill(c.instUpdateBody, {
           trial: <code>trial_of_ash</code>,
