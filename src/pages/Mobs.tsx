@@ -676,6 +676,39 @@ export function Mobs({ onNavigate }: { onNavigate: (slug: string) => void }) {
       </p>
       <p>{fill(c.ovPerfBody, { perf: <code>performance.yml</code>, cmd: <Kbd>/mobadmin perf</Kbd> })}</p>
 
+      <SectionHeading id="camufladas" level={3}>{c.caTitle}</SectionHeading>
+      <p>{c.caIntro}</p>
+      <Table>
+        <Thead>
+          <Th>{c.thVariant}</Th>
+          <Th>id</Th>
+          <Th>{c.thWhere}</Th>
+          <Th>{c.thDisguise}</Th>
+        </Thead>
+        <tbody>
+          {c.caRows.map((row) => (
+            <Tr key={row.id}>
+              <Td>{row.name}</Td>
+              <Td className="font-mono text-xs">{row.id}</Td>
+              <Td>{row.where}</Td>
+              <Td>{row.disguise}</Td>
+            </Tr>
+          ))}
+        </tbody>
+      </Table>
+      <p>{fill(c.caReal, { grief: <code>mob_griefing</code> })}</p>
+      <p>{c.caNote}</p>
+      <Callout tone="warning" title={c.caUpdateTitle}>
+        {fill(c.caUpdateBody, {
+          key: <code>overhaul.replace-vanilla: true</code>,
+          chance: <code>replacement_chance: 0</code>,
+          dir: <code>variants/</code>,
+          reload: <Kbd>/mobadmin reload</Kbd>,
+          trait: <code>ambush</code>,
+          traits: <code>traits</code>,
+        })}
+      </Callout>
+
       <SectionHeading id="crear-criaturas">{c.ccTitle}</SectionHeading>
       <p>
         {fill(c.ccIntro, {
@@ -704,6 +737,7 @@ export function Mobs({ onNavigate }: { onNavigate: (slug: string) => void }) {
             u: <code>_</code>,
             zombie: <code>variants/_plantilla_zombi.yml</code>,
             skeleton: <code>variants/_plantilla_esqueleto.yml</code>,
+            ambush: <code>variants/_plantilla_camuflado.yml</code>,
           })}
         </li>
         <li>{fill(c.liUpdates, { dir: <code>.rpgroll/actualizaciones/</code> })}</li>
@@ -795,6 +829,91 @@ fuse-sound: {sound: entity.creeper.primed, volume: 1, pitch: 0.6, last-ticks: 20
           fuse: <code>fuse</code>,
         })}
       </p>
+      <SectionHeading id="emboscada" level={3}>{c.hdTitle}</SectionHeading>
+      <p>
+        {fill(c.hdIntro, {
+          hide: <code>hide</code>,
+          file: <code>traits/ambush.yml</code>,
+          template: <code>variants/_plantilla_camuflado.yml</code>,
+        })}
+      </p>
+      <CodeBlock
+        language="yaml"
+        filename="variants/skeleton/birch_skeleton.yml"
+        code={`id: birch_skeleton
+entity: SKELETON
+family: skeleton
+display-name: "&fEsqueleto de abedul"
+conditions:
+  biomes: ["minecraft:birch_forest", "minecraft:old_growth_birch_forest"]
+  nearby-blocks: [GRASS_BLOCK, PODZOL]  # el bioma vale también bajo tierra: ahí no pega
+spawn:
+  replacement_chance: 0.15
+  reasons: [NATURAL]
+traits: [ambush]
+hide:                           # lo demás, en traits/ambush.yml
+  replace:                      # se mete en un abedul de verdad y, al salir, se lleva ese trozo de tronco un rato
+    blocks: [BIRCH_LOG]
+    height: 3
+    radius: 6                   # hasta dónde lo busca
+    topped-by: [BIRCH_LEAVES]   # solo árboles: un pilar de una casa no acaba en hojas
+    seconds: 10                 # lo que tarda en volver
+  disguise: [BIRCH_LOG, BIRCH_LOG, BIRCH_LOG]   # si no hay ninguno cerca
+  particle-block: BIRCH_LEAVES
+  particle-height: 3.2
+  particle-spread: 0.5
+skills:
+  - id: salida
+    trigger: REVEAL
+    actions:
+      - {type: SOUND, sound: BLOCK_WOOD_BREAK, volume: 1.2, pitch: 0.8}
+      - {type: PARTICLE, particle: BLOCK, particle-block: BIRCH_LEAVES, count: 60}
+  - id: escondite
+    trigger: HIDE
+    actions:
+      - {type: PARTICLE, particle: BLOCK, particle-block: BIRCH_LOG, count: 25}
+loot-table: birch_skeleton_rewards
+model:
+  id: rpgroll_birch_skeleton
+  fallback-particle: PALE_OAK_LEAVES
+bestiary:
+  rarity: uncommon`}
+      />
+      <Table>
+        <Thead>
+          <Th>{c.thKey}</Th>
+          <Th>{c.thEffect}</Th>
+        </Thead>
+        <tbody>
+          <Tr><Td className="font-mono text-xs">on-blocks</Td><Td>{c.kOnBlocks}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">disguise</Td><Td>{c.kDisguise}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">replace</Td><Td>{c.kReplace}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">needs-model</Td><Td>{c.kNeedsModel}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">reveal</Td><Td>{c.kReveal}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">return-after</Td><Td>{c.kReturn}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">particle…</Td><Td>{c.kParticle}</Td></Tr>
+        </tbody>
+      </Table>
+      <p>{c.hdDisguise}</p>
+      <p>{fill(c.hdSkills, { reveal: <code>REVEAL</code>, hideTrigger: <code>HIDE</code> })}</p>
+
+      <SectionHeading id="prohibiciones" level={3}>{c.fbTitle}</SectionHeading>
+      <p>
+        {fill(c.fbBody, {
+          forbid: <code>forbid</code>,
+          allow: <code>allow</code>,
+          values: (
+            <>
+              <code>BABY</code>, <code>RIDER</code>, <code>PICK_UP_ITEMS</code>, <code>PICK_UP_BLOCKS</code>,{" "}
+              <code>BREAK_DOORS</code>, <code>BURN_IN_DAY</code>, <code>TRANSFORM</code>, <code>TELEPORT</code>,{" "}
+              <code>TARGET_NON_PLAYERS</code>
+            </>
+          ),
+          catalog: <code>vanilla-entities.yml</code>,
+          protect: <code>protect: [TAMED, NAMED]</code>,
+        })}
+      </p>
+
       <SectionHeading id="crear-criaturas-api" level={3}>{c.ccApiTitle}</SectionHeading>
       <p>
         {fill(c.ccApiBody, {

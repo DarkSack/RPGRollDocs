@@ -196,23 +196,87 @@ const es = {
   ovUpdateBody:
     "Si ya existía {config}, el plugin escribe {key} para no cambiar de golpe un servidor en marcha, y no sale ninguna variante. Para activarlas, pon {value} y usa {reload}. En una instalación nueva ya vienen activas.",
   ovModelsBody:
-    "Los modelos de los 15 creepers vienen en {models}. Al arrancar y con {reload} se copian a FreeMinecraftModels; después hace falta {fmm} y, si el paquete de recursos lo sirve SackResourcePack, {srp}. Sin FreeMinecraftModels la variante se ve como el creeper vanilla, con una partícula que la distingue.",
+    "Los modelos de las variantes vienen en {models}. Al arrancar y con {reload} se copian a FreeMinecraftModels; después hace falta {fmm} y, si el paquete de recursos lo sirve SackResourcePack, {srp}. Sin FreeMinecraftModels la variante se ve como la criatura vanilla, con una partícula que la distingue.",
   ovPerfBody:
     "Los topes (cuántas variantes y modelos puede haber cerca de cada jugador) están en {perf}. {cmd} enseña cuánto cuesta la tarea periódica.",
+  caTitle: "Criaturas camufladas (emboscada)",
+  caIntro:
+    "Desde la 1.3.0 hay 30 criaturas más que esperan quietas, tapadas con bloques del juego, y salen cuando te acercas a 4 bloques (2,5 si vas agachado), las golpeas o las tocas. De vez en cuando sueltan unas partículas: es la pista. Si pasan 10 segundos sin objetivo, se vuelven a esconder.",
+  caReal:
+    "Las marcadas con * buscan cerca un árbol o una seta gigante de verdad y se meten dentro. Al salir, ese trozo desaparece y vuelve a los 10 segundos. Respetan {grief} y las zonas protegidas. Si no hay ninguno cerca, usan su propio disfraz.",
+  caNote:
+    "Cada una sustituye al 15 % de las criaturas de su tipo que cumplen sus condiciones. El zombi mineral, el esqueleto pálido, la araña abisal y la bruja del tocón, al 8 %; el cofre mímico, al 3 %. Necesitan FreeMinecraftModels para esconderse: sin él salen, pero a la vista.",
+  thDisguise: "Se esconde como",
+  caUpdateTitle: "Al actualizar desde la 1.2.0",
+  caUpdateBody:
+    "Si ya tenías {key}, las camufladas empiezan a salir solas. Para apagar una, pon {chance} en su archivo de {dir} y usa {reload}. Para que salga pero no se esconda, quita {trait} de su {traits}.",
+  hdTitle: "Esconderse y emboscar",
+  hdIntro:
+    "{hide} va en un rasgo y vale para todas las variantes que lo usan. La variante puede llevar su propio {hide}, que solo cambia las claves que escribe. {file} trae todas las claves explicadas, y {template} es un ejemplo completo.",
+  hdDisguise:
+    "Los bloques del disfraz son los del juego, dibujados solo mientras está escondida: no chocan ni se pueden romper. Tienen que tapar a la criatura entera; a la altura de los ojos de arañas y endermans pon un bloque lleno, porque brillan aunque sean invisibles.",
+  hdSkills:
+    "Lo que pasa al salir y al esconderse son habilidades con los disparadores {reveal} y {hideTrigger}.",
+  thKey: "Clave",
+  thEffect: "Qué hace",
+  kOnBlocks: "Suelos donde se esconde; [ANY] es cualquiera sólido.",
+  kDisguise: "Bloques con los que se tapa, de abajo arriba.",
+  kReplace:
+    "Se mete en bloques que ya estaban: cuáles, cuántos, hasta dónde busca y cuánto tardan en volver.",
+  kNeedsModel: "Sin modelo no se esconde.",
+  kReveal:
+    "Cómo sale: distancia, distancia agachado, si tiene que verte, al golpearla, al tocarla y si ataca.",
+  kReturn: "Segundos sin objetivo para volver a esconderse; 0 es nunca.",
+  kParticle: "La pista: partícula, bloque, cantidad, cada cuánto y a qué distancia se ve.",
+  fbTitle: "Lo que tiene prohibido",
+  fbBody:
+    "{forbid} va en el rasgo, en la variante o en los dos, y se suman. {allow} en la variante quita una heredada. Valores: {values}. Las criaturas que no se tocan nunca están en {catalog} ({protect}).",
+  caRows: [
+    { id: "forest_zombie", name: "Zombi de hojarasca", where: "Bosque y bosque de flores", disguise: "Hojas de roble" },
+    { id: "dune_husk", name: "Momia de las dunas", where: "Desierto", disguise: "Arena con arbusto seco" },
+    { id: "badlands_zombie", name: "Zombi de terracota", where: "Badlands y sus variantes", disguise: "Terracota" },
+    { id: "snow_zombie", name: "Zombi de nieve", where: "Llanura y taiga nevadas, y arboleda", disguise: "Montículo de nieve" },
+    { id: "swamp_zombie", name: "Zombi del cieno", where: "Pantano y manglar", disguise: "Barro con arbusto de luciérnagas" },
+    { id: "mushroom_zombie", name: "Zombi seta", where: "Bosque oscuro", disguise: "Seta gigante *" },
+    { id: "hay_zombie", name: "Zombi de heno", where: "Llanura y llanura de girasoles", disguise: "Bala de heno" },
+    { id: "moss_zombie", name: "Zombi de musgo", where: "Cuevas frondosas", disguise: "Roca con musgo" },
+    { id: "ore_zombie", name: "Zombi mineral", where: "Bajo tierra, de y=0 a y=60", disguise: "Piedra con mena de hierro" },
+    { id: "jungle_zombie", name: "Zombi melón", where: "Jungla y jungla dispersa", disguise: "Melón" },
+    { id: "birch_skeleton", name: "Esqueleto de abedul", where: "Bosques de abedul", disguise: "Tronco de abedul *" },
+    { id: "spruce_skeleton", name: "Esqueleto de abeto", where: "Taigas", disguise: "Tronco de abeto *" },
+    { id: "bamboo_skeleton", name: "Esqueleto de bambú", where: "Jungla de bambú", disguise: "Bambú" },
+    { id: "cactus_skeleton", name: "Esqueleto cactus", where: "Desierto", disguise: "Cactus en flor" },
+    { id: "dripstone_skeleton", name: "Esqueleto estalagmita", where: "Cuevas de espeleotemas", disguise: "Estalagmita" },
+    { id: "ice_skeleton", name: "Esqueleto de hielo", where: "Picos de hielo y llanura nevada", disguise: "Hielo compacto" },
+    { id: "mangrove_skeleton", name: "Esqueleto de manglar", where: "Manglar", disguise: "Raíces de mangle *" },
+    { id: "pale_skeleton", name: "Esqueleto pálido", where: "Jardín pálido", disguise: "Tronco de roble pálido *" },
+    { id: "cherry_skeleton", name: "Esqueleto de cerezo", where: "Arboleda de cerezos", disguise: "Tronco de cerezo *" },
+    { id: "fossil_skeleton", name: "Esqueleto fósil", where: "Valle de arena de almas (Nether)", disguise: "Bloques de hueso" },
+    { id: "rock_spider", name: "Araña de roca", where: "Picos de piedra y colinas ventosas", disguise: "Piedra" },
+    { id: "flower_spider", name: "Araña flor", where: "Bosque de flores y prado", disguise: "Hierba con una flor" },
+    { id: "savanna_spider", name: "Araña de la sabana", where: "Sabanas", disguise: "Barro compacto con hierba seca" },
+    { id: "abyssal_spider", name: "Araña abisal", where: "Bajo tierra, por debajo de y=0", disguise: "Mena de redstone de pizarra profunda" },
+    { id: "mimic_spider", name: "Cofre mímico", where: "Bajo tierra, de y=0 a y=50", disguise: "Cofre" },
+    { id: "coral_drowned", name: "Ahogado de coral", where: "Océano cálido", disguise: "Coral" },
+    { id: "kelp_drowned", name: "Ahogado de algas", where: "Ríos y océanos, menos los cálidos y los helados", disguise: "Algas" },
+    { id: "stump_witch", name: "Bruja del tocón", where: "Taigas y bosque oscuro", disguise: "Tocón de abeto con seta" },
+    { id: "warped_enderman", name: "Enderman distorsionado", where: "Bosque distorsionado (Nether)", disguise: "Hongo distorsionado gigante *" },
+    { id: "chorus_enderman", name: "Enderman de coro", where: "Tierras altas del End", disguise: "Planta de coro" },
+  ],
   ccTitle: "Crear criaturas con archivos",
   ccIntro:
     "Todo el contenido del overhaul son archivos de {dir}. Una variante nueva de cualquier familia (zombis, esqueletos, arañas, vacas…) es un archivo y {reload}, sin tocar código.",
   thFolder: "Carpeta",
   thDefines: "Qué define",
   fVariants: "Variantes: dónde salen, vida, rasgos, habilidades, modelo y botín",
-  fTraits: "Rasgos pasivos: inmunidades, efectos, enterrarse, saltar, curarse, reflejar proyectiles…",
+  fTraits: "Rasgos pasivos: inmunidades, efectos, esconderse, saltar, curarse, reflejar proyectiles…",
   fBehaviors: "Habilidades: disparador, probabilidad, espera y acciones",
   fLoot: "Tablas de botín",
   fSpawnRules: "Apariciones extra en biomas donde la criatura vanilla no sale",
   fModels: "Modelos .bbmodel de Blockbench para FreeMinecraftModels",
   liSubfolders: "Se leen también las subcarpetas. El nombre del archivo da igual: cuenta su {id}.",
   liTemplates:
-    "Los archivos que empiezan por {u} no se cargan: son plantillas. Vienen {zombie} y {skeleton}.",
+    "Los archivos que empiezan por {u} no se cargan: son plantillas. Vienen {zombie}, {skeleton} y {ambush}.",
   liUpdates: "Al actualizar el plugin no se pisa lo que editaste: la versión nueva queda en {dir}.",
   liValidate:
     "{cmd} dice qué está mal escrito: rasgos, habilidades, tablas, biomas, bloques, efectos, partículas y estadísticas que no existen.",
@@ -496,23 +560,87 @@ const en: MobsCopy = {
   ovUpdateBody:
     "If {config} already existed, the plugin writes {key} so a running server does not change all at once, and no variant spawns. To turn them on, set {value} and use {reload}. On a new install they are already on.",
   ovModelsBody:
-    "The models of the 15 creepers ship in {models}. On startup and with {reload} they are copied to FreeMinecraftModels; then run {fmm} and, if SackResourcePack serves the resource pack, {srp}. Without FreeMinecraftModels the variant looks like the vanilla creeper, with a particle that sets it apart.",
+    "The variant models ship in {models}. On startup and with {reload} they are copied to FreeMinecraftModels; then run {fmm} and, if SackResourcePack serves the resource pack, {srp}. Without FreeMinecraftModels the variant looks like the vanilla creature, with a particle that sets it apart.",
   ovPerfBody:
     "The caps (how many variants and models can be near each player) are in {perf}. {cmd} shows what the periodic task costs.",
+  caTitle: "Camouflaged creatures (ambush)",
+  caIntro:
+    "Since 1.3.0 there are 30 more creatures that wait still, covered with blocks from the game, and come out when you get within 4 blocks (2.5 if you sneak), hit them or touch them. Every so often they drop a few particles: that is the clue. After 10 seconds without a target, they hide again.",
+  caReal:
+    "The ones marked with * look for a real tree or huge mushroom nearby and get inside it. When they come out, that piece disappears and returns after 10 seconds. They respect {grief} and protected areas. If there is none nearby, they use their own disguise.",
+  caNote:
+    "Each one replaces 15% of the creatures of its type that meet its conditions. The ore zombie, the pale skeleton, the abyssal spider and the stump witch, 8%; the mimic chest, 3%. They need FreeMinecraftModels to hide: without it they spawn, but in plain sight.",
+  thDisguise: "Hides as",
+  caUpdateTitle: "When you update from 1.2.0",
+  caUpdateBody:
+    "If you already had {key}, the camouflaged ones start to spawn on their own. To turn one off, set {chance} in its file in {dir} and use {reload}. To let it spawn without hiding, remove {trait} from its {traits}.",
+  hdTitle: "Hide and ambush",
+  hdIntro:
+    "{hide} goes in a trait and applies to every variant that uses it. The variant can have its own {hide}, which only changes the keys it writes. {file} ships with every key explained, and {template} is a full example.",
+  hdDisguise:
+    "The disguise blocks are the ones from the game, drawn only while the creature is hidden: they do not collide and cannot be broken. They have to cover the whole creature; at the eye level of spiders and endermen use a full block, because their eyes glow even when they are invisible.",
+  hdSkills:
+    "What happens when it comes out and when it hides are abilities with the triggers {reveal} and {hideTrigger}.",
+  thKey: "Key",
+  thEffect: "What it does",
+  kOnBlocks: "Floors where it hides; [ANY] is any solid one.",
+  kDisguise: "Blocks it covers itself with, from bottom to top.",
+  kReplace:
+    "It gets inside blocks that were already there: which ones, how many, how far it searches and how long they take to return.",
+  kNeedsModel: "Without a model it does not hide.",
+  kReveal:
+    "How it comes out: distance, sneaking distance, whether it has to see you, when hit, when touched and whether it attacks.",
+  kReturn: "Seconds without a target before it hides again; 0 is never.",
+  kParticle: "The clue: particle, block, amount, how often and from how far it is visible.",
+  fbTitle: "What it is not allowed to do",
+  fbBody:
+    "{forbid} goes in the trait, in the variant or in both, and they add up. {allow} in the variant removes an inherited one. Values: {values}. The creatures that are never touched are in {catalog} ({protect}).",
+  caRows: [
+    { id: "forest_zombie", name: "Leafpile Zombie", where: "Forest and flower forest", disguise: "Oak leaves" },
+    { id: "dune_husk", name: "Dune Mummy", where: "Desert", disguise: "Sand with a dead bush" },
+    { id: "badlands_zombie", name: "Terracotta Zombie", where: "Badlands and their variants", disguise: "Terracotta" },
+    { id: "snow_zombie", name: "Snow Zombie", where: "Snowy plains, snowy taiga and grove", disguise: "Snow mound" },
+    { id: "swamp_zombie", name: "Mire Zombie", where: "Swamp and mangrove swamp", disguise: "Mud with a firefly bush" },
+    { id: "mushroom_zombie", name: "Mushroom Zombie", where: "Dark forest", disguise: "Huge mushroom *" },
+    { id: "hay_zombie", name: "Hay Zombie", where: "Plains and sunflower plains", disguise: "Hay bale" },
+    { id: "moss_zombie", name: "Moss Zombie", where: "Lush caves", disguise: "Mossy cobblestone" },
+    { id: "ore_zombie", name: "Ore Zombie", where: "Underground, from y=0 to y=60", disguise: "Stone with iron ore" },
+    { id: "jungle_zombie", name: "Melon Zombie", where: "Jungle and sparse jungle", disguise: "Melon" },
+    { id: "birch_skeleton", name: "Birch Skeleton", where: "Birch forests", disguise: "Birch trunk *" },
+    { id: "spruce_skeleton", name: "Spruce Skeleton", where: "Taigas", disguise: "Spruce trunk *" },
+    { id: "bamboo_skeleton", name: "Bamboo Skeleton", where: "Bamboo jungle", disguise: "Bamboo" },
+    { id: "cactus_skeleton", name: "Cactus Skeleton", where: "Desert", disguise: "Flowering cactus" },
+    { id: "dripstone_skeleton", name: "Stalagmite Skeleton", where: "Dripstone caves", disguise: "Stalagmite" },
+    { id: "ice_skeleton", name: "Ice Skeleton", where: "Ice spikes and snowy plains", disguise: "Packed ice" },
+    { id: "mangrove_skeleton", name: "Mangrove Skeleton", where: "Mangrove swamp", disguise: "Mangrove roots *" },
+    { id: "pale_skeleton", name: "Pale Skeleton", where: "Pale garden", disguise: "Pale oak trunk *" },
+    { id: "cherry_skeleton", name: "Cherry Skeleton", where: "Cherry grove", disguise: "Cherry trunk *" },
+    { id: "fossil_skeleton", name: "Fossil Skeleton", where: "Soul sand valley (Nether)", disguise: "Bone blocks" },
+    { id: "rock_spider", name: "Rock Spider", where: "Stony peaks and windswept hills", disguise: "Stone" },
+    { id: "flower_spider", name: "Flower Spider", where: "Flower forest and meadow", disguise: "Grass with a flower" },
+    { id: "savanna_spider", name: "Savanna Spider", where: "Savannas", disguise: "Packed mud with dry grass" },
+    { id: "abyssal_spider", name: "Abyssal Spider", where: "Underground, below y=0", disguise: "Deepslate redstone ore" },
+    { id: "mimic_spider", name: "Mimic Chest", where: "Underground, from y=0 to y=50", disguise: "Chest" },
+    { id: "coral_drowned", name: "Coral Drowned", where: "Warm ocean", disguise: "Coral" },
+    { id: "kelp_drowned", name: "Kelp Drowned", where: "Rivers and oceans, except warm and frozen ones", disguise: "Kelp" },
+    { id: "stump_witch", name: "Stump Witch", where: "Taigas and dark forest", disguise: "Spruce stump with a mushroom" },
+    { id: "warped_enderman", name: "Warped Enderman", where: "Warped forest (Nether)", disguise: "Huge warped fungus *" },
+    { id: "chorus_enderman", name: "Chorus Enderman", where: "End highlands", disguise: "Chorus plant" },
+  ],
   ccTitle: "Create creatures with files",
   ccIntro:
     "All the overhaul content is files in {dir}. A new variant of any family (zombies, skeletons, spiders, cows…) is one file and {reload}, with no code.",
   thFolder: "Folder",
   thDefines: "What it defines",
   fVariants: "Variants: where they spawn, health, traits, abilities, model and loot",
-  fTraits: "Passive traits: immunities, effects, burrowing, leaping, healing, reflecting projectiles…",
+  fTraits: "Passive traits: immunities, effects, hiding, leaping, healing, reflecting projectiles…",
   fBehaviors: "Abilities: trigger, chance, cooldown and actions",
   fLoot: "Loot tables",
   fSpawnRules: "Extra spawns in biomes where the vanilla creature does not spawn",
   fModels: "Blockbench .bbmodel models for FreeMinecraftModels",
   liSubfolders: "Subfolders are read too. The file name does not matter: its {id} does.",
   liTemplates:
-    "Files that start with {u} are not loaded: they are templates. {zombie} and {skeleton} are included.",
+    "Files that start with {u} are not loaded: they are templates. {zombie}, {skeleton} and {ambush} are included.",
   liUpdates: "Updating the plugin does not overwrite what you edited: the new version goes to {dir}.",
   liValidate:
     "{cmd} reports what is misspelled: traits, abilities, tables, biomes, blocks, effects, particles and stats that do not exist.",
@@ -794,23 +922,87 @@ const pt: MobsCopy = {
   ovUpdateBody:
     "Se {config} já existia, o plugin escreve {key} para não mudar de uma vez um servidor em funcionamento, e nenhuma variante surge. Para ativá-las, coloque {value} e use {reload}. Numa instalação nova já vêm ativas.",
   ovModelsBody:
-    "Os modelos dos 15 creepers vêm em {models}. Ao iniciar e com {reload} são copiados para o FreeMinecraftModels; depois é preciso {fmm} e, se o pacote de recursos for servido pelo SackResourcePack, {srp}. Sem FreeMinecraftModels a variante parece o creeper vanilla, com uma partícula que a distingue.",
+    "Os modelos das variantes vêm em {models}. Ao iniciar e com {reload} são copiados para o FreeMinecraftModels; depois é preciso {fmm} e, se o pacote de recursos for servido pelo SackResourcePack, {srp}. Sem FreeMinecraftModels a variante parece a criatura vanilla, com uma partícula que a distingue.",
   ovPerfBody:
     "Os limites (quantas variantes e modelos pode haver perto de cada jogador) ficam em {perf}. {cmd} mostra quanto custa a tarefa periódica.",
+  caTitle: "Criaturas camufladas (emboscada)",
+  caIntro:
+    "Desde a 1.3.0 há mais 30 criaturas que esperam paradas, cobertas com blocos do jogo, e saem quando você chega a 4 blocos (2,5 se estiver agachado), as golpeia ou as toca. De vez em quando soltam umas partículas: é a pista. Depois de 10 segundos sem alvo, elas se escondem de novo.",
+  caReal:
+    "As marcadas com * procuram por perto uma árvore ou um cogumelo gigante de verdade e entram nele. Ao sair, esse pedaço desaparece e volta depois de 10 segundos. Respeitam {grief} e as áreas protegidas. Se não houver nenhum por perto, usam o próprio disfarce.",
+  caNote:
+    "Cada uma substitui 15% das criaturas do seu tipo que cumprem suas condições. O zumbi mineral, o esqueleto pálido, a aranha abissal e a bruxa do toco, 8%; o baú mímico, 3%. Precisam do FreeMinecraftModels para se esconder: sem ele surgem, mas à vista.",
+  thDisguise: "Esconde-se como",
+  caUpdateTitle: "Ao atualizar a partir da 1.2.0",
+  caUpdateBody:
+    "Se você já tinha {key}, as camufladas começam a surgir sozinhas. Para desligar uma, coloque {chance} no arquivo dela em {dir} e use {reload}. Para que surja sem se esconder, tire {trait} de {traits}.",
+  hdTitle: "Esconder-se e emboscar",
+  hdIntro:
+    "{hide} vai em um traço e vale para todas as variantes que o usam. A variante pode ter seu próprio {hide}, que só muda as chaves que escreve. {file} traz todas as chaves explicadas, e {template} é um exemplo completo.",
+  hdDisguise:
+    "Os blocos do disfarce são os do jogo, desenhados só enquanto ela está escondida: não colidem nem podem ser quebrados. Precisam cobrir a criatura inteira; na altura dos olhos de aranhas e endermans use um bloco cheio, porque eles brilham mesmo invisíveis.",
+  hdSkills:
+    "O que acontece ao sair e ao se esconder são habilidades com os gatilhos {reveal} e {hideTrigger}.",
+  thKey: "Chave",
+  thEffect: "O que faz",
+  kOnBlocks: "Pisos onde se esconde; [ANY] é qualquer um sólido.",
+  kDisguise: "Blocos com que se cobre, de baixo para cima.",
+  kReplace:
+    "Entra em blocos que já estavam lá: quais, quantos, até onde procura e quanto demoram para voltar.",
+  kNeedsModel: "Sem modelo não se esconde.",
+  kReveal:
+    "Como sai: distância, distância agachado, se precisa ver você, ao ser golpeada, ao ser tocada e se ataca.",
+  kReturn: "Segundos sem alvo para se esconder de novo; 0 é nunca.",
+  kParticle: "A pista: partícula, bloco, quantidade, de quanto em quanto tempo e a que distância se vê.",
+  fbTitle: "O que ela tem proibido",
+  fbBody:
+    "{forbid} vai no traço, na variante ou nos dois, e se somam. {allow} na variante tira uma herdada. Valores: {values}. As criaturas que nunca são alteradas estão em {catalog} ({protect}).",
+  caRows: [
+    { id: "forest_zombie", name: "Zumbi de Folhagem", where: "Floresta e floresta de flores", disguise: "Folhas de carvalho" },
+    { id: "dune_husk", name: "Múmia das Dunas", where: "Deserto", disguise: "Areia com arbusto morto" },
+    { id: "badlands_zombie", name: "Zumbi de Terracota", where: "Badlands e suas variantes", disguise: "Terracota" },
+    { id: "snow_zombie", name: "Zumbi de Neve", where: "Planície e taiga nevadas, e bosque nevado", disguise: "Monte de neve" },
+    { id: "swamp_zombie", name: "Zumbi do Lodo", where: "Pântano e manguezal", disguise: "Lama com arbusto de vaga-lumes" },
+    { id: "mushroom_zombie", name: "Zumbi Cogumelo", where: "Floresta escura", disguise: "Cogumelo gigante *" },
+    { id: "hay_zombie", name: "Zumbi de Feno", where: "Planície e planície de girassóis", disguise: "Fardo de feno" },
+    { id: "moss_zombie", name: "Zumbi de Musgo", where: "Cavernas exuberantes", disguise: "Pedregulho com musgo" },
+    { id: "ore_zombie", name: "Zumbi Mineral", where: "Subterrâneo, de y=0 a y=60", disguise: "Pedra com minério de ferro" },
+    { id: "jungle_zombie", name: "Zumbi Melancia", where: "Selva e selva esparsa", disguise: "Melancia" },
+    { id: "birch_skeleton", name: "Esqueleto de Bétula", where: "Florestas de bétulas", disguise: "Tronco de bétula *" },
+    { id: "spruce_skeleton", name: "Esqueleto de Abeto", where: "Taigas", disguise: "Tronco de abeto *" },
+    { id: "bamboo_skeleton", name: "Esqueleto de Bambu", where: "Selva de bambu", disguise: "Bambu" },
+    { id: "cactus_skeleton", name: "Esqueleto Cacto", where: "Deserto", disguise: "Cacto florido" },
+    { id: "dripstone_skeleton", name: "Esqueleto Estalagmite", where: "Cavernas de espeleotemas", disguise: "Estalagmite" },
+    { id: "ice_skeleton", name: "Esqueleto de Gelo", where: "Picos de gelo e planície nevada", disguise: "Gelo compactado" },
+    { id: "mangrove_skeleton", name: "Esqueleto do Manguezal", where: "Manguezal", disguise: "Raízes de mangue *" },
+    { id: "pale_skeleton", name: "Esqueleto Pálido", where: "Jardim pálido", disguise: "Tronco de carvalho-pálido *" },
+    { id: "cherry_skeleton", name: "Esqueleto de Cerejeira", where: "Bosque de cerejeiras", disguise: "Tronco de cerejeira *" },
+    { id: "fossil_skeleton", name: "Esqueleto Fóssil", where: "Vale de areia das almas (Nether)", disguise: "Blocos de osso" },
+    { id: "rock_spider", name: "Aranha de Rocha", where: "Picos pedregosos e colinas ventosas", disguise: "Pedra" },
+    { id: "flower_spider", name: "Aranha Flor", where: "Floresta de flores e prado", disguise: "Grama com uma flor" },
+    { id: "savanna_spider", name: "Aranha da Savana", where: "Savanas", disguise: "Lama compactada com grama seca" },
+    { id: "abyssal_spider", name: "Aranha Abissal", where: "Subterrâneo, abaixo de y=0", disguise: "Minério de redstone em ardósia" },
+    { id: "mimic_spider", name: "Baú Mímico", where: "Subterrâneo, de y=0 a y=50", disguise: "Baú" },
+    { id: "coral_drowned", name: "Afogado de Coral", where: "Oceano quente", disguise: "Coral" },
+    { id: "kelp_drowned", name: "Afogado de Algas", where: "Rios e oceanos, menos os quentes e os congelados", disguise: "Algas" },
+    { id: "stump_witch", name: "Bruxa do Toco", where: "Taigas e floresta escura", disguise: "Toco de abeto com cogumelo" },
+    { id: "warped_enderman", name: "Enderman Distorcido", where: "Floresta distorcida (Nether)", disguise: "Fungo distorcido gigante *" },
+    { id: "chorus_enderman", name: "Enderman de Coro", where: "Terras altas do End", disguise: "Planta de coro" },
+  ],
   ccTitle: "Criar criaturas com arquivos",
   ccIntro:
     "Todo o conteúdo do overhaul são arquivos de {dir}. Uma variante nova de qualquer família (zumbis, esqueletos, aranhas, vacas…) é um arquivo e {reload}, sem mexer no código.",
   thFolder: "Pasta",
   thDefines: "O que define",
   fVariants: "Variantes: onde surgem, vida, traços, habilidades, modelo e loot",
-  fTraits: "Traços passivos: imunidades, efeitos, enterrar-se, saltar, curar-se, refletir projéteis…",
+  fTraits: "Traços passivos: imunidades, efeitos, esconder-se, saltar, curar-se, refletir projéteis…",
   fBehaviors: "Habilidades: gatilho, chance, espera e ações",
   fLoot: "Tabelas de loot",
   fSpawnRules: "Aparições extras em biomas onde a criatura vanilla não surge",
   fModels: "Modelos .bbmodel do Blockbench para o FreeMinecraftModels",
   liSubfolders: "As subpastas também são lidas. O nome do arquivo não importa: conta o {id}.",
   liTemplates:
-    "Arquivos que começam com {u} não são carregados: são modelos de exemplo. Vêm {zombie} e {skeleton}.",
+    "Arquivos que começam com {u} não são carregados: são modelos de exemplo. Vêm {zombie}, {skeleton} e {ambush}.",
   liUpdates: "Atualizar o plugin não sobrescreve o que você editou: a versão nova fica em {dir}.",
   liValidate:
     "{cmd} diz o que está escrito errado: traços, habilidades, tabelas, biomas, blocos, efeitos, partículas e atributos que não existem.",
