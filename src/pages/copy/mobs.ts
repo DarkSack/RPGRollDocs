@@ -165,6 +165,70 @@ const es = {
   configNote:
     "{cmd} relee también el {config}: el cambio vale para los mobs que aparezcan desde ese momento; los que ya existían conservan su tamaño.",
 
+  dmgTitle: "Desde la 1.2.0, el golpe usa el daño del mob",
+  dmgBody:
+    "Si el tipo base ya ataca (zombi, esqueleto, blaze, evocador…), {damage}, {accuracy}, los críticos y el multiplicador de fase van en su golpe, flecha, bola de fuego, poción o colmillos, con la escala de dificultad de siempre contra jugadores. Antes se ignoraban y el mob pegaba como el vanilla: al actualizar, revisa el {damage} de tus mobs.",
+  ovTitle: "Vanilla Overhaul: variantes de las criaturas vanilla",
+  ovIntro:
+    "Desde la 1.2.0, algunas criaturas vanilla que aparecen solas salen como variante: la misma entidad con otra vida, rasgos, habilidades, botín y, con FreeMinecraftModels, su propio modelo 3D. No llevan nombre flotante: se reconocen en la barra de vida al golpearlas y cuentan aparte en el bestiario.",
+  ovCreepers:
+    "Trae 15 creepers. Cada uno sustituye al 15 % de los creepers que cumplen sus condiciones; el arcano, al 2 %, y el corrupto, al 25 %.",
+  thVariant: "Variante",
+  thWhere: "Dónde sale",
+  ovRows: [
+    { id: "desert_creeper", name: "Creeper de las dunas", where: "Desierto y badlands" },
+    { id: "snow_creeper", name: "Creeper de ventisca", where: "Llanuras, taigas y laderas nevadas, arboleda y playa nevada" },
+    { id: "ice_creeper", name: "Creeper glacial", where: "Picos helados y escarpados, picos de hielo y océanos helados" },
+    { id: "jungle_creeper", name: "Creeper enredadera", where: "Jungla y jungla dispersa" },
+    { id: "bamboo_creeper", name: "Creeper de caña", where: "Jungla de bambú" },
+    { id: "swamp_creeper", name: "Creeper del lodazal", where: "Pantano y manglar" },
+    { id: "mushroom_creeper", name: "Creeper de esporas", where: "Bosque oscuro" },
+    { id: "ocean_creeper", name: "Creeper de marea", where: "Playas y océanos" },
+    { id: "cave_creeper", name: "Creeper de grieta", where: "Bajo tierra: por debajo de y=0 y sin cielo" },
+    { id: "lava_creeper", name: "Creeper ígneo", where: "Cerca de lava por debajo de y=-30, y en los deltas de basalto (Nether)" },
+    { id: "crystal_creeper", name: "Creeper de amatista", where: "Junto a bloques de amatista, por debajo de y=30 y sin cielo" },
+    { id: "soul_creeper", name: "Creeper de almas", where: "Valle de arena de almas (Nether)" },
+    { id: "end_creeper", name: "Creeper errante", where: "Islas exteriores del End" },
+    { id: "corrupted_creeper", name: "Creeper corrupto", where: "Dentro de las regiones de Mobs con tags: [corrupted]" },
+    { id: "arcane_creeper", name: "Creeper arcano", where: "De noche, en cualquier sitio" },
+  ],
+  ovUpdateTitle: "Al actualizar desde una versión anterior vienen apagadas",
+  ovUpdateBody:
+    "Si ya existía {config}, el plugin escribe {key} para no cambiar de golpe un servidor en marcha, y no sale ninguna variante. Para activarlas, pon {value} y usa {reload}. En una instalación nueva ya vienen activas.",
+  ovModelsBody:
+    "Los modelos de los 15 creepers vienen en {models}. Al arrancar y con {reload} se copian a FreeMinecraftModels; después hace falta {fmm} y, si el paquete de recursos lo sirve SackResourcePack, {srp}. Sin FreeMinecraftModels la variante se ve como el creeper vanilla, con una partícula que la distingue.",
+  ovPerfBody:
+    "Los topes (cuántas variantes y modelos puede haber cerca de cada jugador) están en {perf}. {cmd} enseña cuánto cuesta la tarea periódica.",
+  ccTitle: "Crear criaturas con archivos",
+  ccIntro:
+    "Todo el contenido del overhaul son archivos de {dir}. Una variante nueva de cualquier familia (zombis, esqueletos, arañas, vacas…) es un archivo y {reload}, sin tocar código.",
+  thFolder: "Carpeta",
+  thDefines: "Qué define",
+  fVariants: "Variantes: dónde salen, vida, rasgos, habilidades, modelo y botín",
+  fTraits: "Rasgos pasivos: inmunidades, efectos, enterrarse, saltar, curarse, reflejar proyectiles…",
+  fBehaviors: "Habilidades: disparador, probabilidad, espera y acciones",
+  fLoot: "Tablas de botín",
+  fSpawnRules: "Apariciones extra en biomas donde la criatura vanilla no sale",
+  fModels: "Modelos .bbmodel de Blockbench para FreeMinecraftModels",
+  liSubfolders: "Se leen también las subcarpetas. El nombre del archivo da igual: cuenta su {id}.",
+  liTemplates:
+    "Los archivos que empiezan por {u} no se cargan: son plantillas. Vienen {zombie} y {skeleton}.",
+  liUpdates: "Al actualizar el plugin no se pisa lo que editaste: la versión nueva queda en {dir}.",
+  liValidate:
+    "{cmd} dice qué está mal escrito: rasgos, habilidades, tablas, biomas, bloques, efectos, partículas y estadísticas que no existen.",
+  ccStepsBody:
+    "Para una variante nueva, copia una plantilla a, por ejemplo, {file}, cambia {id} y {entity} (los dos únicos campos obligatorios) y usa {reload}. {entity} es cualquier criatura con {support} en {catalog}. {spawn} la invoca para probarla.",
+  ccStatsBody:
+    "{stats} acepta cualquier atributo de Minecraft por su nombre ({examples}) con su valor final, o con {mult} detrás para multiplicar el vanilla. En las que explotan, {radius} multiplica el radio (máximo 1) y {block} evita que rompan bloques.",
+  ccTraitBody:
+    "Un rasgo es un archivo de {dir} y se usa con {use} en la variante. Todo menos {id} es opcional y se combina:",
+  ccTraitFile: "traits/mi_rasgo.yml",
+  ccModelBody:
+    "Para un modelo, guarda el {bbmodel} en {dir} y pon su nombre, sin extensión, en {modelId}. Las animaciones {anims} se usan solas y, en los creepers, también {fuse}. Cambiar {modelId} no cambia el modelo de las criaturas que ya están vivas.",
+  ccApiTitle: "Desde otro plugin",
+  ccApiBody:
+    "Con {depend} en tu plugin.yml, {install} copia las carpetas de contenido de tu jar, y {trait} y {action} añaden rasgos y acciones en código. Para traducir el nombre de una variante, usa {key} en los archivos de lang/.",
+
   guiTitle: "GUI: navegador y editor",
   guiBody:
     "{browser} abre un navegador paginado con búsqueda y filtro por categoría. Click sobre un mob abre el editor completo, con un botón por componente:",
@@ -189,6 +253,13 @@ const es = {
   xCreate: "Crea un mob base y abre el editor directo.",
   xBrowser: "Abre el navegador gráfico.",
   xEditor: "Abre el editor gráfico directo sobre una definición.",
+  xVariants: "Lista las variantes cargadas, con su probabilidad y rareza.",
+  xOverhaul: "Revisa el contenido y dice qué está mal escrito.",
+  xRules: "Enseña las reglas de una variante.",
+  xHere: "Dice qué variantes podrían salir donde estás y, de las demás, qué condición falla.",
+  xSet: "Cambia una estadística de una variante y la guarda; vale para las nuevas apariciones.",
+  xEvent: "Activa o detiene un evento en un mundo. Las condiciones lo leen como la etiqueta event:<id>.",
+  xPerf: "Variantes seguidas, rechazadas por tope y coste de la tarea periódica.",
   permNote: "Todos requieren {perm} (default: op).",
 
   phTitle: "Placeholders (PlaceholderAPI)",
@@ -394,6 +465,70 @@ const en: MobsCopy = {
   configNote:
     "{cmd} also re-reads the {config}: the change applies to mobs appearing from that moment on; those already alive keep their size.",
 
+  dmgTitle: "Since 1.2.0, the hit uses the mob's damage",
+  dmgBody:
+    "If the base type already attacks (zombie, skeleton, blaze, evoker…), {damage}, {accuracy}, critical hits and the phase multiplier go into its hit, arrow, fireball, potion or fangs, with the usual difficulty scaling against players. Before, they were ignored and the mob hit like vanilla: when you update, check the {damage} of your mobs.",
+  ovTitle: "Vanilla Overhaul: variants of vanilla creatures",
+  ovIntro:
+    "Since 1.2.0, some vanilla creatures that spawn on their own come out as a variant: the same entity with different health, traits, abilities, loot and, with FreeMinecraftModels, its own 3D model. They have no floating name: you recognize them on the health bar when you hit them, and the bestiary counts them separately.",
+  ovCreepers:
+    "It ships 15 creepers. Each one replaces 15% of the creepers that meet its conditions; the arcane one, 2%, and the corrupted one, 25%.",
+  thVariant: "Variant",
+  thWhere: "Where it spawns",
+  ovRows: [
+    { id: "desert_creeper", name: "Dune Creeper", where: "Desert and badlands" },
+    { id: "snow_creeper", name: "Blizzard Creeper", where: "Snowy plains, taigas and slopes, grove and snowy beach" },
+    { id: "ice_creeper", name: "Glacial Creeper", where: "Frozen and jagged peaks, ice spikes and frozen oceans" },
+    { id: "jungle_creeper", name: "Vine Creeper", where: "Jungle and sparse jungle" },
+    { id: "bamboo_creeper", name: "Cane Creeper", where: "Bamboo jungle" },
+    { id: "swamp_creeper", name: "Bog Creeper", where: "Swamp and mangrove swamp" },
+    { id: "mushroom_creeper", name: "Spore Creeper", where: "Dark forest" },
+    { id: "ocean_creeper", name: "Tide Creeper", where: "Beaches and oceans" },
+    { id: "cave_creeper", name: "Rift Creeper", where: "Underground: below y=0 and with no sky" },
+    { id: "lava_creeper", name: "Igneous Creeper", where: "Near lava below y=-30, and in the basalt deltas (Nether)" },
+    { id: "crystal_creeper", name: "Amethyst Creeper", where: "Next to amethyst blocks, below y=30 and with no sky" },
+    { id: "soul_creeper", name: "Soul Creeper", where: "Soul sand valley (Nether)" },
+    { id: "end_creeper", name: "Wandering Creeper", where: "Outer End islands" },
+    { id: "corrupted_creeper", name: "Corrupted Creeper", where: "Inside Mobs regions with tags: [corrupted]" },
+    { id: "arcane_creeper", name: "Arcane Creeper", where: "At night, anywhere" },
+  ],
+  ovUpdateTitle: "When you update from an earlier version, they come turned off",
+  ovUpdateBody:
+    "If {config} already existed, the plugin writes {key} so a running server does not change all at once, and no variant spawns. To turn them on, set {value} and use {reload}. On a new install they are already on.",
+  ovModelsBody:
+    "The models of the 15 creepers ship in {models}. On startup and with {reload} they are copied to FreeMinecraftModels; then run {fmm} and, if SackResourcePack serves the resource pack, {srp}. Without FreeMinecraftModels the variant looks like the vanilla creeper, with a particle that sets it apart.",
+  ovPerfBody:
+    "The caps (how many variants and models can be near each player) are in {perf}. {cmd} shows what the periodic task costs.",
+  ccTitle: "Create creatures with files",
+  ccIntro:
+    "All the overhaul content is files in {dir}. A new variant of any family (zombies, skeletons, spiders, cows…) is one file and {reload}, with no code.",
+  thFolder: "Folder",
+  thDefines: "What it defines",
+  fVariants: "Variants: where they spawn, health, traits, abilities, model and loot",
+  fTraits: "Passive traits: immunities, effects, burrowing, leaping, healing, reflecting projectiles…",
+  fBehaviors: "Abilities: trigger, chance, cooldown and actions",
+  fLoot: "Loot tables",
+  fSpawnRules: "Extra spawns in biomes where the vanilla creature does not spawn",
+  fModels: "Blockbench .bbmodel models for FreeMinecraftModels",
+  liSubfolders: "Subfolders are read too. The file name does not matter: its {id} does.",
+  liTemplates:
+    "Files that start with {u} are not loaded: they are templates. {zombie} and {skeleton} are included.",
+  liUpdates: "Updating the plugin does not overwrite what you edited: the new version goes to {dir}.",
+  liValidate:
+    "{cmd} reports what is misspelled: traits, abilities, tables, biomes, blocks, effects, particles and stats that do not exist.",
+  ccStepsBody:
+    "For a new variant, copy a template to, for example, {file}, change {id} and {entity} (the only two required fields) and use {reload}. {entity} is any creature with {support} in {catalog}. {spawn} summons it so you can try it.",
+  ccStatsBody:
+    "{stats} accepts any Minecraft attribute by name ({examples}) with its final value, or with {mult} appended to multiply the vanilla value. For the ones that explode, {radius} multiplies the radius (1 at most) and {block} stops them from breaking blocks.",
+  ccTraitBody:
+    "A trait is a file in {dir} and is used with {use} in the variant. Everything except {id} is optional and can be combined:",
+  ccTraitFile: "traits/mi_rasgo.yml",
+  ccModelBody:
+    "For a model, save the {bbmodel} in {dir} and put its name, without the extension, in {modelId}. The animations {anims} play on their own and, on creepers, so does {fuse}. Changing {modelId} does not change the model of creatures that are already alive.",
+  ccApiTitle: "From another plugin",
+  ccApiBody:
+    "With {depend} in your plugin.yml, {install} copies the content folders from your jar, and {trait} and {action} add traits and actions in code. To translate the name of a variant, use {key} in the lang/ files.",
+
   guiTitle: "GUI: browser and editor",
   guiBody:
     "{browser} opens a paginated browser with search and a category filter. Clicking a mob opens the full editor, with one button per component:",
@@ -418,6 +553,13 @@ const en: MobsCopy = {
   xCreate: "Creates a base mob and opens the editor directly.",
   xBrowser: "Opens the graphical browser.",
   xEditor: "Opens the graphical editor directly on a definition.",
+  xVariants: "Lists the loaded variants with their chance and rarity.",
+  xOverhaul: "Checks the content and reports what is misspelled.",
+  xRules: "Shows the rules of a variant.",
+  xHere: "Tells which variants could spawn where you stand and, for the rest, which condition fails.",
+  xSet: "Changes a stat of a variant and saves it; it applies to new spawns.",
+  xEvent: "Starts or stops an event in a world. Conditions read it as the tag event:<id>.",
+  xPerf: "Tracked variants, rejected by cap, and the cost of the periodic task.",
   permNote: "All of them require {perm} (default: op).",
 
   phTitle: "Placeholders (PlaceholderAPI)",
@@ -621,6 +763,70 @@ const pt: MobsCopy = {
   configNote:
     "{cmd} relê também o {config}: a mudança vale para os mobs que aparecerem a partir daquele momento; os que já existiam conservam o seu tamanho.",
 
+  dmgTitle: "Desde a 1.2.0, o golpe usa o dano do mob",
+  dmgBody:
+    "Se o tipo base já ataca (zumbi, esqueleto, blaze, invocador…), {damage}, {accuracy}, os críticos e o multiplicador de fase vão no golpe, flecha, bola de fogo, poção ou presas, com a escala de dificuldade de sempre contra jogadores. Antes eram ignorados e o mob batia como o vanilla: ao atualizar, revise o {damage} dos seus mobs.",
+  ovTitle: "Vanilla Overhaul: variantes das criaturas vanilla",
+  ovIntro:
+    "Desde a 1.2.0, algumas criaturas vanilla que surgem sozinhas saem como variante: a mesma entidade com outra vida, traços, habilidades, loot e, com FreeMinecraftModels, seu próprio modelo 3D. Não têm nome flutuante: são reconhecidas na barra de vida ao golpeá-las e contam à parte no bestiário.",
+  ovCreepers:
+    "Traz 15 creepers. Cada um substitui 15% dos creepers que cumprem suas condições; o arcano, 2%, e o corrompido, 25%.",
+  thVariant: "Variante",
+  thWhere: "Onde surge",
+  ovRows: [
+    { id: "desert_creeper", name: "Creeper das Dunas", where: "Deserto e badlands" },
+    { id: "snow_creeper", name: "Creeper da Nevasca", where: "Planícies, taigas e encostas nevadas, bosque e praia nevada" },
+    { id: "ice_creeper", name: "Creeper Glacial", where: "Picos congelados e escarpados, picos de gelo e oceanos congelados" },
+    { id: "jungle_creeper", name: "Creeper Trepadeira", where: "Selva e selva esparsa" },
+    { id: "bamboo_creeper", name: "Creeper de Bambu", where: "Selva de bambu" },
+    { id: "swamp_creeper", name: "Creeper do Lodaçal", where: "Pântano e manguezal" },
+    { id: "mushroom_creeper", name: "Creeper de Esporos", where: "Floresta escura" },
+    { id: "ocean_creeper", name: "Creeper da Maré", where: "Praias e oceanos" },
+    { id: "cave_creeper", name: "Creeper da Fenda", where: "Subterrâneo: abaixo de y=0 e sem céu" },
+    { id: "lava_creeper", name: "Creeper Ígneo", where: "Perto de lava abaixo de y=-30, e nos deltas de basalto (Nether)" },
+    { id: "crystal_creeper", name: "Creeper de Ametista", where: "Junto a blocos de ametista, abaixo de y=30 e sem céu" },
+    { id: "soul_creeper", name: "Creeper das Almas", where: "Vale de areia das almas (Nether)" },
+    { id: "end_creeper", name: "Creeper Errante", where: "Ilhas externas do End" },
+    { id: "corrupted_creeper", name: "Creeper Corrompido", where: "Dentro das regiões do Mobs com tags: [corrupted]" },
+    { id: "arcane_creeper", name: "Creeper Arcano", where: "À noite, em qualquer lugar" },
+  ],
+  ovUpdateTitle: "Ao atualizar de uma versão anterior, vêm desligadas",
+  ovUpdateBody:
+    "Se {config} já existia, o plugin escreve {key} para não mudar de uma vez um servidor em funcionamento, e nenhuma variante surge. Para ativá-las, coloque {value} e use {reload}. Numa instalação nova já vêm ativas.",
+  ovModelsBody:
+    "Os modelos dos 15 creepers vêm em {models}. Ao iniciar e com {reload} são copiados para o FreeMinecraftModels; depois é preciso {fmm} e, se o pacote de recursos for servido pelo SackResourcePack, {srp}. Sem FreeMinecraftModels a variante parece o creeper vanilla, com uma partícula que a distingue.",
+  ovPerfBody:
+    "Os limites (quantas variantes e modelos pode haver perto de cada jogador) ficam em {perf}. {cmd} mostra quanto custa a tarefa periódica.",
+  ccTitle: "Criar criaturas com arquivos",
+  ccIntro:
+    "Todo o conteúdo do overhaul são arquivos de {dir}. Uma variante nova de qualquer família (zumbis, esqueletos, aranhas, vacas…) é um arquivo e {reload}, sem mexer no código.",
+  thFolder: "Pasta",
+  thDefines: "O que define",
+  fVariants: "Variantes: onde surgem, vida, traços, habilidades, modelo e loot",
+  fTraits: "Traços passivos: imunidades, efeitos, enterrar-se, saltar, curar-se, refletir projéteis…",
+  fBehaviors: "Habilidades: gatilho, chance, espera e ações",
+  fLoot: "Tabelas de loot",
+  fSpawnRules: "Aparições extras em biomas onde a criatura vanilla não surge",
+  fModels: "Modelos .bbmodel do Blockbench para o FreeMinecraftModels",
+  liSubfolders: "As subpastas também são lidas. O nome do arquivo não importa: conta o {id}.",
+  liTemplates:
+    "Arquivos que começam com {u} não são carregados: são modelos de exemplo. Vêm {zombie} e {skeleton}.",
+  liUpdates: "Atualizar o plugin não sobrescreve o que você editou: a versão nova fica em {dir}.",
+  liValidate:
+    "{cmd} diz o que está escrito errado: traços, habilidades, tabelas, biomas, blocos, efeitos, partículas e atributos que não existem.",
+  ccStepsBody:
+    "Para uma variante nova, copie um exemplo para {file}, por exemplo, mude {id} e {entity} (os dois únicos campos obrigatórios) e use {reload}. {entity} é qualquer criatura com {support} em {catalog}. {spawn} a invoca para testá-la.",
+  ccStatsBody:
+    "{stats} aceita qualquer atributo do Minecraft pelo nome ({examples}) com seu valor final, ou com {mult} no fim para multiplicar o vanilla. Nas que explodem, {radius} multiplica o raio (no máximo 1) e {block} impede que quebrem blocos.",
+  ccTraitBody:
+    "Um traço é um arquivo de {dir} e é usado com {use} na variante. Tudo menos {id} é opcional e pode ser combinado:",
+  ccTraitFile: "traits/mi_rasgo.yml",
+  ccModelBody:
+    "Para um modelo, salve o {bbmodel} em {dir} e coloque o nome, sem extensão, em {modelId}. As animações {anims} tocam sozinhas e, nos creepers, também {fuse}. Mudar {modelId} não muda o modelo das criaturas que já estão vivas.",
+  ccApiTitle: "De outro plugin",
+  ccApiBody:
+    "Com {depend} no seu plugin.yml, {install} copia as pastas de conteúdo do seu jar, e {trait} e {action} adicionam traços e ações em código. Para traduzir o nome de uma variante, use {key} nos arquivos de lang/.",
+
   guiTitle: "GUI: navegador e editor",
   guiBody:
     "{browser} abre um navegador paginado com busca e filtro por categoria. Clique sobre um mob abre o editor completo, com um botão por componente:",
@@ -645,6 +851,13 @@ const pt: MobsCopy = {
   xCreate: "Cria um mob base e abre o editor direto.",
   xBrowser: "Abre o navegador gráfico.",
   xEditor: "Abre o editor gráfico direto sobre uma definição.",
+  xVariants: "Lista as variantes carregadas, com chance e raridade.",
+  xOverhaul: "Revisa o conteúdo e diz o que está escrito errado.",
+  xRules: "Mostra as regras de uma variante.",
+  xHere: "Diz quais variantes poderiam surgir onde você está e, das demais, qual condição falha.",
+  xSet: "Muda um atributo de uma variante e o salva; vale para as novas aparições.",
+  xEvent: "Inicia ou para um evento em um mundo. As condições o leem como a etiqueta event:<id>.",
+  xPerf: "Variantes acompanhadas, rejeitadas por limite e custo da tarefa periódica.",
   permNote: "Todos exigem {perm} (padrão: op).",
 
   phTitle: "Placeholders (PlaceholderAPI)",

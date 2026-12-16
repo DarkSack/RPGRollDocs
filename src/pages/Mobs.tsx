@@ -124,7 +124,7 @@ export function Mobs({ onNavigate }: { onNavigate: (slug: string) => void }) {
       <SectionHeading id="requisitos">{c.reqTitle}</SectionHeading>
       <CodeBlock
         language="yaml"
-        code={"depend: [RPGRoll-Lib]\nsoftdepend: [RPGRoll, Vault, RPGRoll-Items, RPGRoll-Quests, PlaceholderAPI, SackResourcePack, FreeMinecraftModels]"}
+        code={"depend: [RPGRoll-Lib]\nsoftdepend: [RPGRoll, Vault, RPGRoll-Items, RPGRoll-Quests, PlaceholderAPI, SackResourcePack, FreeMinecraftModels]\nloadbefore: [RPGRoll-Combat]"}
       />
       <p>
         {fill(c.reqBody1, {
@@ -219,6 +219,10 @@ export function Mobs({ onNavigate }: { onNavigate: (slug: string) => void }) {
       </ul>
       <Callout tone="warning" title={c.tickTitle}>
         {fill(c.tickBody, { damaged: <code>DAMAGED</code>, getHealth: <code>getHealth()</code> })}
+      </Callout>
+
+      <Callout tone="warning" title={c.dmgTitle}>
+        {fill(c.dmgBody, { damage: <code>damage</code>, accuracy: <code>accuracy</code> })}
       </Callout>
 
       <SectionHeading id="modelos-3d">{c.m3dTitle}</SectionHeading>
@@ -628,6 +632,204 @@ export function Mobs({ onNavigate }: { onNavigate: (slug: string) => void }) {
         {fill(c.configNote, { cmd: <Kbd>/mobadmin reload</Kbd>, config: <code>config.yml</code> })}
       </Callout>
 
+      <SectionHeading id="vanilla-overhaul">{c.ovTitle}</SectionHeading>
+      <p>{c.ovIntro}</p>
+      <p>{c.ovCreepers}</p>
+      <Table>
+        <Thead>
+          <Th>{c.thVariant}</Th>
+          <Th>id</Th>
+          <Th>{c.thWhere}</Th>
+        </Thead>
+        <tbody>
+          {c.ovRows.map((row) => (
+            <Tr key={row.id}>
+              <Td>{row.name}</Td>
+              <Td className="font-mono text-xs">{row.id}</Td>
+              <Td>{row.where}</Td>
+            </Tr>
+          ))}
+        </tbody>
+      </Table>
+      <CodeBlock
+        language="yaml"
+        filename="config.yml"
+        code={`overhaul:
+  enabled: true            # false: no se carga nada del overhaul (hay que reiniciar)
+  replace-vanilla: true    # las apariciones naturales pueden salir como variante`}
+      />
+      <Callout tone="warning" title={c.ovUpdateTitle}>
+        {fill(c.ovUpdateBody, {
+          config: <code>config.yml</code>,
+          key: <code>overhaul.replace-vanilla: false</code>,
+          value: <code>true</code>,
+          reload: <Kbd>/mobadmin reload</Kbd>,
+        })}
+      </Callout>
+      <p>
+        {fill(c.ovModelsBody, {
+          models: <code>plugins/RPGRoll-Mobs/models/</code>,
+          reload: <Kbd>/mobadmin reload</Kbd>,
+          fmm: <Kbd>/fmm reload</Kbd>,
+          srp: <Kbd>/srp publish</Kbd>,
+        })}
+      </p>
+      <p>{fill(c.ovPerfBody, { perf: <code>performance.yml</code>, cmd: <Kbd>/mobadmin perf</Kbd> })}</p>
+
+      <SectionHeading id="crear-criaturas">{c.ccTitle}</SectionHeading>
+      <p>
+        {fill(c.ccIntro, {
+          dir: <code>plugins/RPGRoll-Mobs/</code>,
+          reload: <Kbd>/mobadmin reload</Kbd>,
+        })}
+      </p>
+      <Table>
+        <Thead>
+          <Th>{c.thFolder}</Th>
+          <Th>{c.thDefines}</Th>
+        </Thead>
+        <tbody>
+          <Tr><Td className="font-mono text-xs">variants/</Td><Td>{c.fVariants}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">traits/</Td><Td>{c.fTraits}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">behaviors/</Td><Td>{c.fBehaviors}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">loot-tables/</Td><Td>{c.fLoot}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">spawn-rules/</Td><Td>{c.fSpawnRules}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">models/</Td><Td>{c.fModels}</Td></Tr>
+        </tbody>
+      </Table>
+      <ul>
+        <li>{fill(c.liSubfolders, { id: <code>id</code> })}</li>
+        <li>
+          {fill(c.liTemplates, {
+            u: <code>_</code>,
+            zombie: <code>variants/_plantilla_zombi.yml</code>,
+            skeleton: <code>variants/_plantilla_esqueleto.yml</code>,
+          })}
+        </li>
+        <li>{fill(c.liUpdates, { dir: <code>.rpgroll/actualizaciones/</code> })}</li>
+        <li>{fill(c.liValidate, { cmd: <Kbd>/mobadmin overhaul validate</Kbd> })}</li>
+      </ul>
+      <p>
+        {fill(c.ccStepsBody, {
+          file: <code>variants/zombie/mi_zombi.yml</code>,
+          id: <code>id</code>,
+          entity: <code>entity</code>,
+          reload: <Kbd>/mobadmin reload</Kbd>,
+          support: <code>support: variants</code>,
+          catalog: <code>vanilla-entities.yml</code>,
+          spawn: <Kbd>{"/mobadmin spawn <id>"}</Kbd>,
+        })}
+      </p>
+      <CodeBlock
+        language="yaml"
+        filename="variants/creeper/desert_creeper.yml"
+        code={`id: desert_creeper
+entity: CREEPER
+family: creeper
+display-name: "&6Creeper de las dunas"
+conditions:
+  biomes: ["minecraft:desert", "minecraft:badlands", "minecraft:eroded_badlands", "minecraft:wooded_badlands"]
+spawn:
+  replacement_chance: 0.15
+  reasons: [NATURAL, CHUNK_GEN]
+stats:
+  explosion_radius: 0.8
+traits: [burrow]
+abilities: [creeper_sand_cloud]
+loot-table: desert_creeper_rewards
+model:
+  id: rpgroll_desert_creeper
+  fallback-particle: WHITE_ASH
+bestiary:
+  rarity: uncommon`}
+      />
+      <p>
+        {fill(c.ccStatsBody, {
+          stats: <code>stats</code>,
+          examples: (
+            <>
+              <code>max_health</code>, <code>attack_damage</code>, <code>jump_strength</code>…
+            </>
+          ),
+          mult: <code>_multiplier</code>,
+          radius: <code>explosion_radius</code>,
+          block: <code>block_damage: 0</code>,
+        })}
+      </p>
+      <p>
+        {fill(c.ccTraitBody, {
+          dir: <code>traits/</code>,
+          use: <code>traits: [mi_rasgo]</code>,
+          id: <code>id</code>,
+        })}
+      </p>
+      <CodeBlock
+        language="yaml"
+        filename={c.ccTraitFile}
+        code={`id: mi_rasgo
+immune-to: [FALL, FIRE]          # causas de daño de Bukkit (DamageCause)
+effects: [RESISTANCE]            # efectos permanentes sin partículas
+silent: true                     # no hace ruido
+reflect-projectiles: 0.2         # devuelve el 20 % del daño de los proyectiles
+blink: {min-distance: 4, max-distance: 8, particle: PORTAL}   # se teletransporta al recibir uno
+leap: {height: 0.62, push: 0.3}  # salta obstáculos al perseguir
+hide:                            # escondido mientras no tiene objetivo
+  on-blocks: ["#minecraft:sand", GRAVEL]
+  animation: burrow              # animación del modelo mientras está escondido
+  particle: FALLING_DUST
+  particle-block: SAND
+regen: {tag: corrupted, health-per-second: 1}   # sin "tag", se cura en cualquier sitio
+trail: {particle: SPORE_BLOSSOM_AIR, count: 4}  # partículas al moverse
+fuse-sound: {sound: entity.creeper.primed, volume: 1, pitch: 0.6, last-ticks: 20}   # solo creepers`}
+      />
+      <p>
+        {fill(c.ccModelBody, {
+          bbmodel: <code>.bbmodel</code>,
+          dir: <code>models/</code>,
+          modelId: <code>model.id</code>,
+          anims: (
+            <>
+              <code>idle</code>, <code>walk</code>, <code>attack</code>, <code>death</code>
+            </>
+          ),
+          fuse: <code>fuse</code>,
+        })}
+      </p>
+      <SectionHeading id="crear-criaturas-api" level={3}>{c.ccApiTitle}</SectionHeading>
+      <p>
+        {fill(c.ccApiBody, {
+          depend: <code>depend: [RPGRoll-Mobs]</code>,
+          install: <code>installContent</code>,
+          trait: <code>registerTrait</code>,
+          action: <code>registerAction</code>,
+          key: <code>{"overhaul.variant.<id>.name"}</code>,
+        })}
+      </p>
+      <CodeBlock
+        language="java"
+        code={`@Override
+public void onLoad() {
+    // Copia variants/, traits/, behaviors/, loot-tables/, spawn-rules/ y models/ de tu jar.
+    MobsOverhaul.installContent(this);
+}
+
+@Override
+public void onEnable() {
+    // Rasgo en código: se cita en traits: como los demás.
+    MobsOverhaul.get().registerTrait("espinas", new TraitReactions() {
+        @Override
+        public void onDamaged(LivingEntity victim, VariantDefinition variant, EntityDamageEvent event) {
+            if (event instanceof EntityDamageByEntityEvent hit && hit.getDamager() instanceof Player player) {
+                player.setFireTicks(40);
+            }
+        }
+    });
+    // Acción en código: se usa en behaviors/ con "type: LLUVIA_DE_LANA".
+    MobsOverhaul.get().registerAction("LLUVIA_DE_LANA", (action, context) ->
+            context.mob().getWorld().dropItem(context.mob().getLocation(), new ItemStack(Material.WHITE_WOOL)));
+}`}
+      />
+
       <SectionHeading id="gui">{c.guiTitle}</SectionHeading>
       <p>{fill(c.guiBody, { browser: <Kbd>/mobadmin browser</Kbd> })}</p>
       <ul>
@@ -656,6 +858,13 @@ export function Mobs({ onNavigate }: { onNavigate: (slug: string) => void }) {
           <Tr><Td className="font-mono text-xs">{"/mobadmin create <id> [tipo-entidad-base]"}</Td><Td>{c.xCreate}</Td></Tr>
           <Tr><Td className="font-mono text-xs">/mobadmin browser</Td><Td>{c.xBrowser}</Td></Tr>
           <Tr><Td className="font-mono text-xs">{"/mobadmin editor <id>"}</Td><Td>{c.xEditor}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">{"/mobadmin variants [familia]"}</Td><Td>{c.xVariants}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">/mobadmin overhaul validate</Td><Td>{c.xOverhaul}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">{"/mobadmin overhaul rules <id>"}</Td><Td>{c.xRules}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">/mobadmin overhaul here</Td><Td>{c.xHere}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">{"/mobadmin overhaul set <id> <stat> <valor>"}</Td><Td>{c.xSet}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">{"/mobadmin overhaul event start|stop <id> [mundo]"}</Td><Td>{c.xEvent}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">/mobadmin perf</Td><Td>{c.xPerf}</Td></Tr>
         </tbody>
       </Table>
       <p>{fill(c.permNote, { perm: <Badge tone="amber">rpgrollmobs.admin.*</Badge> })}</p>
