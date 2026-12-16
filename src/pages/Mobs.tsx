@@ -696,7 +696,7 @@ export function Mobs({ onNavigate }: { onNavigate: (slug: string) => void }) {
           ))}
         </tbody>
       </Table>
-      <p>{fill(c.caReal, { grief: <code>mob_griefing</code> })}</p>
+      <p>{fill(c.caReal, { grief: <code>mob_griefing</code>, replace: <code>replace</code> })}</p>
       <p>{c.caNote}</p>
       <Callout tone="warning" title={c.caUpdateTitle}>
         {fill(c.caUpdateBody, {
