@@ -203,7 +203,7 @@ const es = {
   caIntro:
     "Desde la 1.3.0 hay 30 criaturas más que esperan quietas, tapadas con bloques del juego, y salen cuando te acercas a 4 bloques (2,5 si vas agachado), las golpeas o las tocas. De vez en cuando sueltan unas partículas: es la pista. Si pasan 10 segundos sin objetivo, se vuelven a esconder.",
   caReal:
-    "Las marcadas con * buscan cerca un árbol o una seta gigante de verdad y se meten dentro. Al salir, ese trozo desaparece y vuelve a los 10 segundos. Con {grief} en false no se llevan nada, y si no hay ninguno cerca usan su propio disfraz. Ojo: GriefPrevention y WorldGuard no siempre lo impiden dentro de un terreno o una región. Para evitarlo en todas partes, borra la sección {replace} del archivo de la variante.",
+    "Las marcadas con * buscan cerca un árbol o una seta gigante de verdad y se meten dentro. Al salir, ese trozo desaparece y vuelve a los 10 segundos. Con {grief} en false no se llevan nada, y si no hay ninguno cerca usan su propio disfraz. Desde la 1.3.1 tampoco tocan bloques dentro de un terreno de GriefPrevention o una región de WorldGuard, ni ellas ni los bloques temporales de los creepers; se cambia con {land} en {perf}. Si tu archivo es de una versión anterior, la clave no está: se respetan los dos plugins. Para que no lo hagan en ningún sitio, borra la sección {replace} del archivo de la variante.",
   caNote:
     "Cada una sustituye al 15 % de las criaturas de su tipo que cumplen sus condiciones. El zombi mineral, el esqueleto pálido, la araña abisal y la bruja del tocón, al 8 %; el cofre mímico, al 3 %. Necesitan FreeMinecraftModels para esconderse: sin él salen, pero a la vista.",
   thDisguise: "Se esconde como",
@@ -567,7 +567,7 @@ const en: MobsCopy = {
   caIntro:
     "Since 1.3.0 there are 30 more creatures that wait still, covered with blocks from the game, and come out when you get within 4 blocks (2.5 if you sneak), hit them or touch them. Every so often they drop a few particles: that is the clue. After 10 seconds without a target, they hide again.",
   caReal:
-    "The ones marked with * look for a real tree or huge mushroom nearby and get inside it. When they come out, that piece disappears and returns after 10 seconds. With {grief} set to false they take nothing, and if there is none nearby they use their own disguise. Note: GriefPrevention and WorldGuard do not always prevent it inside a claim or region. To avoid it everywhere, delete the {replace} section from the variant file.",
+    "The ones marked with * look for a real tree or huge mushroom nearby and get inside it. When they come out, that piece disappears and returns after 10 seconds. With {grief} set to false they take nothing, and if there is none nearby they use their own disguise. Since 1.3.1 they do not touch blocks inside a GriefPrevention claim or a WorldGuard region either, and neither do the creepers' temporary blocks; change it with {land} in {perf}. If your file comes from an earlier version, the key is missing: both plugins are respected. To avoid it everywhere, delete the {replace} section from the variant file.",
   caNote:
     "Each one replaces 15% of the creatures of its type that meet its conditions. The ore zombie, the pale skeleton, the abyssal spider and the stump witch, 8%; the mimic chest, 3%. They need FreeMinecraftModels to hide: without it they spawn, but in plain sight.",
   thDisguise: "Hides as",
@@ -929,7 +929,7 @@ const pt: MobsCopy = {
   caIntro:
     "Desde a 1.3.0 há mais 30 criaturas que esperam paradas, cobertas com blocos do jogo, e saem quando você chega a 4 blocos (2,5 se estiver agachado), as golpeia ou as toca. De vez em quando soltam umas partículas: é a pista. Depois de 10 segundos sem alvo, elas se escondem de novo.",
   caReal:
-    "As marcadas com * procuram por perto uma árvore ou um cogumelo gigante de verdade e entram nele. Ao sair, esse pedaço desaparece e volta depois de 10 segundos. Com {grief} em false não levam nada e, se não houver nenhum por perto, usam o próprio disfarce. Atenção: GriefPrevention e WorldGuard nem sempre impedem isso dentro de um terreno ou região. Para evitar em todo lugar, apague a seção {replace} do arquivo da variante.",
+    "As marcadas com * procuram por perto uma árvore ou um cogumelo gigante de verdade e entram nele. Ao sair, esse pedaço desaparece e volta depois de 10 segundos. Com {grief} em false não levam nada e, se não houver nenhum por perto, usam o próprio disfarce. Desde a 1.3.1 também não tocam em blocos dentro de um terreno do GriefPrevention ou de uma região do WorldGuard, nem elas nem os blocos temporários dos creepers; isso muda com {land} em {perf}. Se o seu arquivo é de uma versão anterior, a chave não está lá: os dois plugins são respeitados. Para evitar em todo lugar, apague a seção {replace} do arquivo da variante.",
   caNote:
     "Cada uma substitui 15% das criaturas do seu tipo que cumprem suas condições. O zumbi mineral, o esqueleto pálido, a aranha abissal e a bruxa do toco, 8%; o baú mímico, 3%. Precisam do FreeMinecraftModels para se esconder: sem ele surgem, mas à vista.",
   thDisguise: "Esconde-se como",
