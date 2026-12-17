@@ -34,6 +34,8 @@ const es = {
   cpTitle: "Checkpoints y revivir",
   cpBody:
     "{cpMode} decide qué pasa al morir todo el grupo: volver al último checkpoint ({reviveCp}, default), reiniciar la sala ({restartRoom}), o la mazmorra entera ({restartDungeon}). {reviveMode} decide cómo revive un jugador caído mientras el resto sigue vivo: nunca ({none}, default), al momento ({auto}), por un compañero con /dungeon revive ({teammate}), igual pero gastando un ítem ({withItem}), o al acabar un timer ({timer}). Nadie puede revivirse a sí mismo.",
+  cpRetryBody:
+    "Al caer todo el grupo, la sala espera {retry} antes de volver a empezar (5 s si no lo escribes): el grupo aguarda en la entrada con una cuenta atrás, sin enemigos y sin que corran los tiempos de la sala. {zero} la reinicia al momento. El límite de tiempo de la mazmorra sigue corriendo. Desde la 1.3.3.",
 
   libTitle: "Estructuras físicas: la Biblioteca",
   libBody:
@@ -191,7 +193,7 @@ const es = {
   fAvoid:
     "Opcional: no salir a menos de chunks (1 a 16) de otro conjunto de estructuras, como minecraft:villages.",
   fGuardians:
-    "Las criaturas que despiertan: entity (vanilla) o mob de RPGRoll-Mobs con fallback. Sin guardianes no hay cofres cerrados.",
+    "Las criaturas que despiertan: entity (vanilla) o mob de RPGRoll-Mobs con fallback. Sin guardianes no hay cofres cerrados. No arden al sol; para que una entrada arda, burns-in-day: true (desde la 1.3.3).",
   fLoot:
     "Tabla de botín para los cofres y barriles vacíos de la ruina. Cada cofre recibe el suyo.",
   fRespawn:
@@ -308,6 +310,8 @@ const en: DungeonsCopy = {
   cpTitle: "Checkpoints and reviving",
   cpBody:
     "{cpMode} decides what happens when the whole party dies: return to the last checkpoint ({reviveCp}, default), restart the room ({restartRoom}), or the whole dungeon ({restartDungeon}). {reviveMode} decides how a downed player revives while the rest are still alive: never ({none}, default), instantly ({auto}), by a teammate with /dungeon revive ({teammate}), the same but spending an item ({withItem}), or when a timer runs out ({timer}). Nobody can revive themselves.",
+  cpRetryBody:
+    "When the whole party dies, the room waits {retry} before starting again (5 s if you leave it out): the party waits at the entry point with a countdown, with no enemies and with the room timers stopped. {zero} restarts it right away. The dungeon time limit keeps running. Since 1.3.3.",
 
   libTitle: "Physical structures: the Library",
   libBody:
@@ -464,7 +468,7 @@ const en: DungeonsCopy = {
   fAvoid:
     "Optional: do not appear within chunks (1 to 16) of another structure set, like minecraft:villages.",
   fGuardians:
-    "The mobs that wake up: entity (vanilla) or a RPGRoll-Mobs mob with a fallback. Without guardians there are no locked chests.",
+    "The mobs that wake up: entity (vanilla) or a RPGRoll-Mobs mob with a fallback. Without guardians there are no locked chests. They do not burn in sunlight; to make an entry burn, set burns-in-day: true (since 1.3.3).",
   fLoot:
     "Loot table for the ruin's empty chests and barrels. Each chest gets its own loot.",
   fRespawn:
@@ -579,6 +583,8 @@ const pt: DungeonsCopy = {
   cpTitle: "Checkpoints e reviver",
   cpBody:
     "{cpMode} decide o que acontece quando todo o grupo morre: voltar ao último checkpoint ({reviveCp}, padrão), reiniciar a sala ({restartRoom}), ou a dungeon inteira ({restartDungeon}). {reviveMode} decide como um jogador caído revive enquanto o resto segue vivo: nunca ({none}, padrão), na hora ({auto}), por um companheiro com /dungeon revive ({teammate}), igual mas gastando um item ({withItem}), ou quando um timer acaba ({timer}). Ninguém pode reviver a si mesmo.",
+  cpRetryBody:
+    "Quando todo o grupo morre, a sala espera {retry} antes de recomeçar (5 s se você não escrever): o grupo aguarda na entrada com uma contagem regressiva, sem inimigos e com os tempos da sala parados. {zero} reinicia na hora. O limite de tempo da dungeon continua correndo. Desde a 1.3.3.",
 
   libTitle: "Estruturas físicas: a Biblioteca",
   libBody:
@@ -735,7 +741,7 @@ const pt: DungeonsCopy = {
   fAvoid:
     "Opcional: não aparecer a menos de chunks (1 a 16) de outro conjunto de estruturas, como minecraft:villages.",
   fGuardians:
-    "Os mobs que despertam: entity (vanilla) ou mob do RPGRoll-Mobs com fallback. Sem guardiões não há baús trancados.",
+    "Os mobs que despertam: entity (vanilla) ou mob do RPGRoll-Mobs com fallback. Sem guardiões não há baús trancados. Eles não queimam ao sol; para uma entrada queimar, use burns-in-day: true (desde a 1.3.3).",
   fLoot:
     "Tabela de loot para os baús e barris vazios da ruína. Cada baú recebe o seu.",
   fRespawn:

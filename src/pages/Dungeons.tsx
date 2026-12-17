@@ -164,6 +164,12 @@ export function Dungeons({ onNavigate }: { onNavigate: (slug: string) => void })
           timer: <code>AFTER_TIMER</code>,
         })}
       </p>
+      <p>
+        {fill(c.cpRetryBody, {
+          retry: <code>checkpoints.retry-delay</code>,
+          zero: <code>retry-delay: 0s</code>,
+        })}
+      </p>
 
       <SectionHeading id="estructuras-fisicas">{c.libTitle}</SectionHeading>
       <p>
@@ -586,7 +592,7 @@ export function Dungeons({ onNavigate }: { onNavigate: (slug: string) => void })
           "    damage-multiplier: 1.3\n" +
           "    modifiers: [DOUBLE_DAMAGE_TAKEN]\n" +
           "\n" +
-          "checkpoints: { mode: REVIVE_AT_CHECKPOINT, shared-lives: false, max-retries: 3 }\n" +
+          "checkpoints: { mode: REVIVE_AT_CHECKPOINT, shared-lives: false, max-retries: 3, retry-delay: 5s }\n" +
           "revive: { mode: BY_TEAMMATE }\n" +
           "\n" +
           "triggers:\n" +
