@@ -161,7 +161,7 @@ const es = {
   liExcluded:
     "No cambian: mobs vanilla con nombre, mascotas domadas, los tipos de {exclude}, los que aparecen por un motivo fuera de {reasons} (por ejemplo {summon}, que es {command}) y los mundos de {worlds}.",
   liRpgroll:
-    "Mobs de RPGRoll: el tamaño se multiplica sobre su {modelScale} y su vida; su ataque propio (stat {damage}) también sigue al peso de daño. Los jefes nunca cambian, ni los que llevan modelo 3D salvo {modeled} (el modelo no sigue al tamaño). Un mob concreto se queda fuera con {customData} o tiene rango propio en {types} como {typeId}.",
+    "Mobs de RPGRoll: el tamaño se multiplica sobre su {modelScale} y su vida; su ataque propio (stat {damage}) también sigue al peso de daño. Los jefes nunca cambian, ni los que llevan modelo 3D salvo {modeled}. Un mob concreto se queda fuera con {customData} o tiene rango propio en {types} como {typeId}.",
   configNote:
     "{cmd} relee también el {config}: el cambio vale para los mobs que aparezcan desde ese momento; los que ya existían conservan su tamaño.",
 
@@ -210,6 +210,39 @@ const es = {
   caUpdateTitle: "Al actualizar desde la 1.2.0",
   caUpdateBody:
     "Si ya tenías {key}, las camufladas empiezan a salir solas. Para apagar una, pon {chance} en su archivo de {dir} y usa {reload}. Para que salga pero no se esconda, quita {trait} de su {traits}.",
+  faTitle: "Más familias (1.4.0)",
+  faIntro:
+    "Desde la 1.4.0 hay 22 variantes más, con modelo propio, de las familias que faltaban: blazes, ghasts, slimes, cubos de magma, phantoms, guardianes, shulkers, wardens, illagers, piglins, hoglins, arañas, ahogados, brujas y endermans.",
+  thFa: "Qué hace y dónde sale",
+  faRows: [
+    { name: "Blaze de almas", id: "soul_blaze", where: "En las fortalezas del valle de almas; sus bolas de fuego marchitan." },
+    { name: "Blaze de basalto", id: "basalt_blaze", where: "Su coraza de basalto te empuja si te acercas a golpearlo." },
+    { name: "Ghast de almas", id: "soul_ghast", where: "Flota sobre el valle de almas; su fuego te deja a oscuras." },
+    { name: "Ghast ígneo", id: "magma_ghast", where: "En los deltas de basalto; cuando acierta, ardes más rato." },
+    { name: "Slime tóxico", id: "toxic_slime", where: "En los pantanos; al reventar a veces deja un charco de veneno." },
+    { name: "Slime musgoso", id: "moss_slime", where: "En las cuevas frondosas; si lo dejas a medias, se cura." },
+    { name: "Cubo de basalto", id: "basalt_magma_cube", where: "En los deltas de basalto; pega como una roca y te lanza." },
+    { name: "Phantom de tormenta", id: "storm_phantom", where: "Solo con tormenta eléctrica; su picado aturde." },
+    { name: "Phantom de escarcha", id: "frost_phantom", where: "En noches largas sobre la nieve; su picado te entumece." },
+    { name: "Guardián abisal", id: "abyssal_guardian", where: "En los monumentos oceánicos; su rayo apaga la luz." },
+    { name: "Shulker de coro", id: "chorus_shulker", where: "En las ciudades del End; sus balas tiran de ti hacia él." },
+    { name: "Warden resonante", id: "resonant_warden", where: "A veces lo que responde al chillido suena a cristal." },
+    { name: "Vindicador verdugo", id: "headsman_vindicator", where: "En las mansiones del bosque; lleva la cara tapada." },
+    { name: "Invocador de tormentas", id: "storm_evoker", where: "En las mansiones del bosque; cada hechizo lo escuda." },
+    { name: "Saqueador cazador", id: "hunter_pillager", where: "En puestos y patrullas; a veces dispara tres virotes." },
+    { name: "Piglin dorado", id: "gilded_piglin", where: "Cubierto de oro; sigue comerciando si tú también llevas." },
+    { name: "Bruto fundido", id: "molten_brute", where: "En los bastiones; su hacha sale de la fragua." },
+    { name: "Hoglin fúngico", id: "fungal_hoglin", where: "En el bosque carmesí; su embestida suelta esporas que marean." },
+    { name: "Araña de la selva", id: "jungle_spider", where: "En la jungla; salta de rama en rama y muerde con veneno." },
+    { name: "Ahogado congelado", id: "frozen_drowned", where: "Bajo el hielo de los océanos helados; su tridente entumece." },
+    { name: "Bruja del pantano", id: "swamp_witch", where: "En los pantanos; sus pociones dejan un charco a tus pies." },
+    { name: "Enderman de almas", id: "soul_enderman", where: "En el valle de almas; no mires sus ojos azules." },
+  ],
+  faGenerated:
+    "Los shulkers, los illagers de las mansiones y los piglins de los bastiones ya están en el terreno cuando se genera: les toca variante una sola vez y solo en terreno nuevo ({reason}).",
+  faUpdateTitle: "Al actualizar a la 1.4.0",
+  faUpdateBody:
+    "Si ya tenías {key}, empiezan a salir solas. Para apagar una, pon {chance} en su archivo de {dir} y usa {reload}. Las criaturas de {mobs} ya no se convierten en otra al ahogarse o congelarse; para permitirlo, escribe {transform} en su archivo.",
   hdTitle: "Esconderse y emboscar",
   hdIntro:
     "{hide} va en un rasgo y vale para todas las variantes que lo usan. La variante puede llevar su propio {hide}, que solo cambia las claves que escribe. {file} trae todas las claves explicadas, y {template} es un ejemplo completo.",
@@ -525,7 +558,7 @@ const en: MobsCopy = {
   liExcluded:
     "Unchanged: named vanilla mobs, tamed pets, the types in {exclude}, those spawning for a reason outside {reasons} (for example {summon}, which is {command}) and the worlds in {worlds}.",
   liRpgroll:
-    "RPGRoll mobs: the size multiplies over their {modelScale} and their health; their own attack (the {damage} stat) also follows the damage weight. Bosses never change, nor do those with a 3D model unless {modeled} (the model does not follow the size). A specific mob opts out with {customData} or has its own range in {types} like {typeId}.",
+    "RPGRoll mobs: the size multiplies over their {modelScale} and their health; their own attack (the {damage} stat) also follows the damage weight. Bosses never change, nor do those with a 3D model unless {modeled}. A specific mob opts out with {customData} or has its own range in {types} like {typeId}.",
   configNote:
     "{cmd} also re-reads the {config}: the change applies to mobs appearing from that moment on; those already alive keep their size.",
 
@@ -574,6 +607,39 @@ const en: MobsCopy = {
   caUpdateTitle: "When you update from 1.2.0",
   caUpdateBody:
     "If you already had {key}, the camouflaged ones start to spawn on their own. To turn one off, set {chance} in its file in {dir} and use {reload}. To let it spawn without hiding, remove {trait} from its {traits}.",
+  faTitle: "More families (1.4.0)",
+  faIntro:
+    "Since 1.4.0 there are 22 more variants, with their own model, from the families that were missing: blazes, ghasts, slimes, magma cubes, phantoms, guardians, shulkers, wardens, illagers, piglins, hoglins, spiders, drowned, witches and endermen.",
+  thFa: "What it does and where it spawns",
+  faRows: [
+    { name: "Soul Blaze", id: "soul_blaze", where: "In soul sand valley fortresses; its fireballs wither you." },
+    { name: "Basalt Blaze", id: "basalt_blaze", where: "Its basalt shell shoves you back when you hit it up close." },
+    { name: "Soul Ghast", id: "soul_ghast", where: "Drifts over the soul sand valley; its fire leaves you in the dark." },
+    { name: "Magma Ghast", id: "magma_ghast", where: "In the basalt deltas; when it hits, you burn for longer." },
+    { name: "Toxic Slime", id: "toxic_slime", where: "In swamps; sometimes bursts into a poison puddle." },
+    { name: "Moss Slime", id: "moss_slime", where: "In lush caves; leave it half dead and it heals." },
+    { name: "Basalt Cube", id: "basalt_magma_cube", where: "In the basalt deltas; hits like a boulder and sends you flying." },
+    { name: "Storm Phantom", id: "storm_phantom", where: "Only during thunderstorms; its dive stuns you." },
+    { name: "Frost Phantom", id: "frost_phantom", where: "On long nights over the snow; its dive numbs you." },
+    { name: "Abyssal Guardian", id: "abyssal_guardian", where: "In ocean monuments; its beam puts out the light." },
+    { name: "Chorus Shulker", id: "chorus_shulker", where: "In End cities; its bullets pull you towards it." },
+    { name: "Resonant Warden", id: "resonant_warden", where: "Sometimes what answers the shrieker rings like crystal." },
+    { name: "Headsman Vindicator", id: "headsman_vindicator", where: "In woodland mansions; keeps its face covered." },
+    { name: "Storm Evoker", id: "storm_evoker", where: "In woodland mansions; every spell shields it." },
+    { name: "Hunter Pillager", id: "hunter_pillager", where: "In outposts and patrols; sometimes fires three bolts." },
+    { name: "Gilded Piglin", id: "gilded_piglin", where: "Covered in gold; still barters if you wear some too." },
+    { name: "Molten Brute", id: "molten_brute", where: "In bastions; its axe is fresh from the forge." },
+    { name: "Fungal Hoglin", id: "fungal_hoglin", where: "In the crimson forest; its charge releases dizzying spores." },
+    { name: "Jungle Spider", id: "jungle_spider", where: "In the jungle; leaps from branch to branch with a venomous bite." },
+    { name: "Frozen Drowned", id: "frozen_drowned", where: "Under the ice of frozen oceans; its trident numbs you." },
+    { name: "Swamp Witch", id: "swamp_witch", where: "In swamps; its potions leave a puddle at your feet." },
+    { name: "Soul Enderman", id: "soul_enderman", where: "In the soul sand valley; do not look into its blue eyes." },
+  ],
+  faGenerated:
+    "Shulkers, mansion illagers and bastion piglins are already in the terrain when it generates: they get a variant only once, and only in new terrain ({reason}).",
+  faUpdateTitle: "When you update to 1.4.0",
+  faUpdateBody:
+    "If you already had {key}, they start to spawn on their own. To turn one off, set {chance} in its file in {dir} and use {reload}. Creatures from {mobs} no longer turn into another one when they drown or freeze; to allow it, write {transform} in their file.",
   hdTitle: "Hide and ambush",
   hdIntro:
     "{hide} goes in a trait and applies to every variant that uses it. The variant can have its own {hide}, which only changes the keys it writes. {file} ships with every key explained, and {template} is a full example.",
@@ -887,7 +953,7 @@ const pt: MobsCopy = {
   liExcluded:
     "Não mudam: mobs vanilla com nome, mascotes domados, os tipos de {exclude}, os que aparecem por um motivo fora de {reasons} (por exemplo {summon}, que é {command}) e os mundos de {worlds}.",
   liRpgroll:
-    "Mobs do RPGRoll: o tamanho é multiplicado sobre o seu {modelScale} e a sua vida; o ataque próprio (stat {damage}) também segue o peso de dano. Os chefes nunca mudam, nem os que levam modelo 3D salvo {modeled} (o modelo não segue o tamanho). Um mob específico fica de fora com {customData} ou tem faixa própria em {types} como {typeId}.",
+    "Mobs do RPGRoll: o tamanho é multiplicado sobre o seu {modelScale} e a sua vida; o ataque próprio (stat {damage}) também segue o peso de dano. Os chefes nunca mudam, nem os que levam modelo 3D salvo {modeled}. Um mob específico fica de fora com {customData} ou tem faixa própria em {types} como {typeId}.",
   configNote:
     "{cmd} relê também o {config}: a mudança vale para os mobs que aparecerem a partir daquele momento; os que já existiam conservam o seu tamanho.",
 
@@ -936,6 +1002,39 @@ const pt: MobsCopy = {
   caUpdateTitle: "Ao atualizar a partir da 1.2.0",
   caUpdateBody:
     "Se você já tinha {key}, as camufladas começam a surgir sozinhas. Para desligar uma, coloque {chance} no arquivo dela em {dir} e use {reload}. Para que surja sem se esconder, tire {trait} de {traits}.",
+  faTitle: "Mais famílias (1.4.0)",
+  faIntro:
+    "Desde a 1.4.0 há mais 22 variantes, com modelo próprio, das famílias que faltavam: blazes, ghasts, slimes, cubos de magma, phantoms, guardiões, shulkers, wardens, illagers, piglins, hoglins, aranhas, afogados, bruxas e endermans.",
+  thFa: "O que faz e onde surge",
+  faRows: [
+    { name: "Blaze de almas", id: "soul_blaze", where: "Nas fortalezas do vale das almas; suas bolas de fogo definham." },
+    { name: "Blaze de basalto", id: "basalt_blaze", where: "Sua couraça de basalto empurra você se chegar perto para golpeá-lo." },
+    { name: "Ghast de almas", id: "soul_ghast", where: "Flutua sobre o vale das almas; seu fogo deixa você no escuro." },
+    { name: "Ghast de magma", id: "magma_ghast", where: "Nos deltas de basalto; quando acerta, você queima por mais tempo." },
+    { name: "Slime tóxico", id: "toxic_slime", where: "Nos pântanos; ao estourar, às vezes deixa uma poça de veneno." },
+    { name: "Slime musgoso", id: "moss_slime", where: "Nas cavernas exuberantes; se você o deixa pela metade, ele se cura." },
+    { name: "Cubo de basalto", id: "basalt_magma_cube", where: "Nos deltas de basalto; bate como uma rocha e lança você longe." },
+    { name: "Phantom de tempestade", id: "storm_phantom", where: "Só com tempestade de raios; seu mergulho atordoa." },
+    { name: "Phantom de gelo", id: "frost_phantom", where: "Em noites longas sobre a neve; seu mergulho entorpece." },
+    { name: "Guardião abissal", id: "abyssal_guardian", where: "Nos monumentos oceânicos; seu raio apaga a luz." },
+    { name: "Shulker de coro", id: "chorus_shulker", where: "Nas cidades do End; suas balas puxam você até ele." },
+    { name: "Warden ressonante", id: "resonant_warden", where: "Às vezes, o que responde ao grito soa como cristal." },
+    { name: "Vindicador carrasco", id: "headsman_vindicator", where: "Nas mansões da floresta; leva o rosto coberto." },
+    { name: "Invocador de tempestades", id: "storm_evoker", where: "Nas mansões da floresta; cada feitiço o protege." },
+    { name: "Saqueador caçador", id: "hunter_pillager", where: "Em postos e patrulhas; às vezes dispara três virotes." },
+    { name: "Piglin dourado", id: "gilded_piglin", where: "Coberto de ouro; continua negociando se você também usar ouro." },
+    { name: "Bruto fundido", id: "molten_brute", where: "Nos bastiões; seu machado sai da forja." },
+    { name: "Hoglin fúngico", id: "fungal_hoglin", where: "Na floresta carmesim; sua investida solta esporos que enjoam." },
+    { name: "Aranha da selva", id: "jungle_spider", where: "Na selva; salta de galho em galho e morde com veneno." },
+    { name: "Afogado congelado", id: "frozen_drowned", where: "Sob o gelo dos oceanos congelados; seu tridente entorpece." },
+    { name: "Bruxa do pântano", id: "swamp_witch", where: "Nos pântanos; suas poções deixam uma poça aos seus pés." },
+    { name: "Enderman de almas", id: "soul_enderman", where: "No vale das almas; não olhe para seus olhos azuis." },
+  ],
+  faGenerated:
+    "Os shulkers, os illagers das mansões e os piglins dos bastiões já estão no terreno quando ele é gerado: recebem variante uma só vez e só em terreno novo ({reason}).",
+  faUpdateTitle: "Ao atualizar para a 1.4.0",
+  faUpdateBody:
+    "Se você já tinha {key}, elas começam a surgir sozinhas. Para desligar uma, coloque {chance} no arquivo dela em {dir} e use {reload}. As criaturas de {mobs} já não se transformam em outra ao se afogar ou congelar; para permitir, escreva {transform} no arquivo delas.",
   hdTitle: "Esconder-se e emboscar",
   hdIntro:
     "{hide} vai em um traço e vale para todas as variantes que o usam. A variante pode ter seu próprio {hide}, que só muda as chaves que escreve. {file} traz todas as chaves explicadas, e {template} é um exemplo completo.",

@@ -613,7 +613,7 @@ export function Mobs({ onNavigate }: { onNavigate: (slug: string) => void }) {
         code={`random-size:
   enabled: false            # viene apagado: se enciende en cada servidor
   rpgroll-mobs: true        # también los mobs de RPGRoll
-  rpgroll-modeled: false    # los de modelo 3D no (el modelo no sigue al tamaño)
+  rpgroll-modeled: false    # los de modelo 3D conservan su tamaño
   disabled-worlds: [lobby, creativo, arena]
   spawn-reasons: [NATURAL, CHUNK_GEN, SPAWNER, TRIAL_SPAWNER, BREEDING, SPAWNER_EGG, ...]
   exclude-types: [ender_dragon, wither, warden, elder_guardian, giant]
@@ -706,6 +706,36 @@ export function Mobs({ onNavigate }: { onNavigate: (slug: string) => void }) {
           reload: <Kbd>/mobadmin reload</Kbd>,
           trait: <code>ambush</code>,
           traits: <code>traits</code>,
+        })}
+      </Callout>
+
+      <SectionHeading id="familias" level={3}>{c.faTitle}</SectionHeading>
+      <p>{c.faIntro}</p>
+      <Table>
+        <Thead>
+          <Th>{c.thVariant}</Th>
+          <Th>id</Th>
+          <Th>{c.thFa}</Th>
+        </Thead>
+        <tbody>
+          {c.faRows.map((row) => (
+            <Tr key={row.id}>
+              <Td>{row.name}</Td>
+              <Td className="font-mono text-xs">{row.id}</Td>
+              <Td>{row.where}</Td>
+            </Tr>
+          ))}
+        </tbody>
+      </Table>
+      <p>{fill(c.faGenerated, { reason: <code>CHUNK_GEN</code> })}</p>
+      <Callout tone="warning" title={c.faUpdateTitle}>
+        {fill(c.faUpdateBody, {
+          key: <code>overhaul.replace-vanilla: true</code>,
+          chance: <code>replacement_chance: 0</code>,
+          dir: <code>variants/</code>,
+          reload: <Kbd>/mobadmin reload</Kbd>,
+          mobs: <code>mobs/</code>,
+          transform: <code>{"custom-data: {can-transform: true}"}</code>,
         })}
       </Callout>
 
