@@ -243,6 +243,45 @@ const es = {
   faUpdateTitle: "Al actualizar a la 1.4.0",
   faUpdateBody:
     "Si ya tenías {key}, empiezan a salir solas. Para apagar una, pon {chance} en su archivo de {dir} y usa {reload}. Las criaturas de {mobs} ya no se convierten en otra al ahogarse o congelarse; para permitirlo, escribe {transform} en su archivo.",
+  anTitle: "Animales (1.5.0)",
+  anIntro:
+    "Desde la 1.5.0 hay 21 variantes de animales, con modelo propio y cada una en su bioma. Se ordeñan, esquilan, tiñen, crían, atan, nombran, ensillan y montan como el animal vanilla, y la cría sale como uno de sus padres.",
+  anRows: [
+    { name: "Vaca de las cumbres", id: "highland_cow", where: "En la taiga y las colinas ventosas; pelo hasta las pezuñas y cuernos anchos." },
+    { name: "Cebú de sabana", id: "zebu_cow", where: "En las sabanas; lleva la joroba como una corona." },
+    { name: "Carnero montés", id: "mountain_ram", where: "En las colinas ventosas y los prados de altura; cuernos en espiral." },
+    { name: "Oveja en flor", id: "blossom_sheep", where: "Entre cerezos y flores; los pétalos se le quedan en la lana." },
+    { name: "Cerdo de lodazal", id: "mud_pig", where: "En los pantanos; tanto barro encima que le crecen juncos." },
+    { name: "Cerdo trufero", id: "truffle_pig", where: "En el bosque oscuro; su hocico largo encuentra lo que nadie ve." },
+    { name: "Urogallo de nieve", id: "snow_grouse", where: "En la taiga nevada; plumón blanco hasta en las patas." },
+    { name: "Gallo de selva", id: "jungle_fowl", where: "En las junglas; su cola larga asoma entre las hojas." },
+    { name: "Jerbo de las dunas", id: "dune_jerboa", where: "En el desierto; todo orejas y una cola con borla." },
+    { name: "Liebre de pradera", id: "meadow_hare", where: "En prados y bosques de flores; las patas más largas del campo." },
+    { name: "Cabra glacial", id: "ice_goat", where: "En los picos y laderas nevados; sus cuernos son de hielo." },
+    { name: "Champivaca luminosa", id: "glow_mooshroom", where: "En los campos de champiñones; sus setas se ven de noche." },
+    { name: "Zorro ceniciento", id: "ash_fox", where: "En arboledas y taigas nevadas; antifaz oscuro y pelaje de ceniza." },
+    { name: "Oso de banquisa", id: "iceberg_bear", where: "En los océanos helados y los picos de hielo; lleva un témpano a cuestas." },
+    { name: "Armadillo de terracota", id: "terracotta_armadillo", where: "En las badlands; su coraza tiene las mismas capas que la tierra." },
+    { name: "Rana de brasa", id: "ember_frog", where: "En los manglares; la garganta le arde al croar." },
+    { name: "Murciélago de geoda", id: "geode_bat", where: "Bajo tierra, junto a la amatista; sus alas son de cristal." },
+    { name: "Tortuga de arrecife", id: "reef_turtle", where: "En las playas; en su caparazón crece un arrecife." },
+    { name: "Delfín de arrecife", id: "reef_dolphin", where: "En los océanos templados; motas naranjas en el lomo." },
+    { name: "Calamar abisal", id: "abyssal_squid", where: "En los océanos profundos; dos brazos mucho más largos que el resto." },
+    { name: "Calamar farol", id: "lantern_squid", where: "En las cuevas con agua; trae su propio farol." },
+  ],
+  anCode: `overhaul:
+  fauna:
+    replace: true    # también los animales (necesita replace-vanilla: true)
+    stats: false     # vida, velocidad y daño de sus archivos
+    skills: false    # sus rasgos y habilidades
+    food: false      # su comida de cría propia`,
+  anConfig:
+    "Se manejan aparte de los hostiles. Con {stats}, {skills} y {food} en {off}, una vaca con variante solo cambia de aspecto y de botín. Sus topes están en {perf}, apartado {fauna}.",
+  anUntouched:
+    "No cambian los animales que ya existen, los que tienen nombre, las mascotas domadas ni los de RPGRoll-Ranching. Casi todos los animales nacen con el terreno, así que verás más variantes en terreno nuevo.",
+  anUpdateTitle: "Al actualizar a la 1.5.0",
+  anUpdateBody:
+    "Los animales vienen apagados: el plugin escribe {key} en tu {config}. Para que salgan, ponlo en {value}, con {replace} también en {value}, y usa {reload}. Hay modelos nuevos: después del primer arranque, vuelve a publicar el paquete de recursos ({srp}).",
   hdTitle: "Esconderse y emboscar",
   hdIntro:
     "{hide} va en un rasgo y vale para todas las variantes que lo usan. La variante puede llevar su propio {hide}, que solo cambia las claves que escribe. {file} trae todas las claves explicadas, y {template} es un ejemplo completo.",
@@ -640,6 +679,45 @@ const en: MobsCopy = {
   faUpdateTitle: "When you update to 1.4.0",
   faUpdateBody:
     "If you already had {key}, they start to spawn on their own. To turn one off, set {chance} in its file in {dir} and use {reload}. Creatures from {mobs} no longer turn into another one when they drown or freeze; to allow it, write {transform} in their file.",
+  anTitle: "Animals (1.5.0)",
+  anIntro:
+    "Since 1.5.0 there are 21 animal variants, each with its own model and biome. You milk, shear, dye, breed, leash, name, saddle and ride them like the vanilla animal, and the baby takes after one of its parents.",
+  anRows: [
+    { name: "Highland Cow", id: "highland_cow", where: "In taigas and windswept hills; hair down to its hooves and wide horns." },
+    { name: "Savanna Zebu", id: "zebu_cow", where: "In savannas; it wears its hump like a crown." },
+    { name: "Mountain Ram", id: "mountain_ram", where: "In windswept hills and high meadows; spiral horns." },
+    { name: "Blossom Sheep", id: "blossom_sheep", where: "Among cherry trees and flowers; petals stick to its wool." },
+    { name: "Mire Pig", id: "mud_pig", where: "In swamps; caked in so much mud that reeds grow on it." },
+    { name: "Truffle Pig", id: "truffle_pig", where: "In dark forests; its long snout finds what nobody sees." },
+    { name: "Snow Grouse", id: "snow_grouse", where: "In snowy taigas; white down even on its feet." },
+    { name: "Jungle Fowl", id: "jungle_fowl", where: "In jungles; its long tail shows through the leaves." },
+    { name: "Dune Jerboa", id: "dune_jerboa", where: "In the desert; all ears and a tufted tail." },
+    { name: "Meadow Hare", id: "meadow_hare", where: "In meadows and flower forests; the longest legs around." },
+    { name: "Glacial Goat", id: "ice_goat", where: "On snowy peaks and slopes; its horns are made of ice." },
+    { name: "Glowing Mooshroom", id: "glow_mooshroom", where: "In mushroom fields; its caps show in the dark." },
+    { name: "Ashen Fox", id: "ash_fox", where: "In groves and snowy taigas; dark mask and ashen coat." },
+    { name: "Floe Bear", id: "iceberg_bear", where: "On frozen oceans and ice spikes; it carries an iceberg on its back." },
+    { name: "Terracotta Armadillo", id: "terracotta_armadillo", where: "In badlands; its shell has the same layers as the land." },
+    { name: "Ember Frog", id: "ember_frog", where: "In mangrove swamps; its throat glows as it croaks." },
+    { name: "Geode Bat", id: "geode_bat", where: "Underground, near amethyst; its wings are crystal." },
+    { name: "Reef Turtle", id: "reef_turtle", where: "On beaches; a reef grows on its shell." },
+    { name: "Reef Dolphin", id: "reef_dolphin", where: "In warm oceans; orange flecks along its back." },
+    { name: "Abyssal Squid", id: "abyssal_squid", where: "In deep oceans; two arms far longer than the rest." },
+    { name: "Lantern Squid", id: "lantern_squid", where: "In flooded caves; it brings its own lantern." },
+  ],
+  anCode: `overhaul:
+  fauna:
+    replace: true    # animals too (needs replace-vanilla: true)
+    stats: false     # health, speed and damage from their files
+    skills: false    # their traits and abilities
+    food: false      # their own breeding food`,
+  anConfig:
+    "They are handled separately from hostile mobs. With {stats}, {skills} and {food} set to {off}, a cow variant only changes its look and its loot. Their caps are in {perf}, section {fauna}.",
+  anUntouched:
+    "Unchanged: animals that already exist, named ones, tamed pets and those from RPGRoll-Ranching. Most animals spawn with the terrain, so you will see more variants in new terrain.",
+  anUpdateTitle: "When you update to 1.5.0",
+  anUpdateBody:
+    "Animals come turned off: the plugin writes {key} in your {config}. To let them spawn, set it to {value}, with {replace} also set to {value}, and use {reload}. There are new models: after the first start, publish the resource pack again ({srp}).",
   hdTitle: "Hide and ambush",
   hdIntro:
     "{hide} goes in a trait and applies to every variant that uses it. The variant can have its own {hide}, which only changes the keys it writes. {file} ships with every key explained, and {template} is a full example.",
@@ -1035,6 +1113,45 @@ const pt: MobsCopy = {
   faUpdateTitle: "Ao atualizar para a 1.4.0",
   faUpdateBody:
     "Se você já tinha {key}, elas começam a surgir sozinhas. Para desligar uma, coloque {chance} no arquivo dela em {dir} e use {reload}. As criaturas de {mobs} já não se transformam em outra ao se afogar ou congelar; para permitir, escreva {transform} no arquivo delas.",
+  anTitle: "Animais (1.5.0)",
+  anIntro:
+    "Desde a 1.5.0 há 21 variantes de animais, com modelo próprio e cada uma em seu bioma. Você ordenha, tosquia, tinge, cria, prende, nomeia, sela e monta como no animal vanilla, e o filhote sai como um dos pais.",
+  anRows: [
+    { name: "Vaca das montanhas", id: "highland_cow", where: "Na taiga e nas colinas ventosas; pelo até os cascos e chifres largos." },
+    { name: "Zebu da savana", id: "zebu_cow", where: "Nas savanas; leva a corcova como uma coroa." },
+    { name: "Carneiro-montês", id: "mountain_ram", where: "Nas colinas ventosas e nos prados de altitude; chifres em espiral." },
+    { name: "Ovelha em flor", id: "blossom_sheep", where: "Entre cerejeiras e flores; as pétalas ficam na lã." },
+    { name: "Porco do lodaçal", id: "mud_pig", where: "Nos pântanos; tem tanta lama que nele crescem juncos." },
+    { name: "Porco trufeiro", id: "truffle_pig", where: "Na floresta escura; seu focinho longo acha o que ninguém vê." },
+    { name: "Tetraz-da-neve", id: "snow_grouse", where: "Na taiga nevada; penugem branca até nas patas." },
+    { name: "Galo da selva", id: "jungle_fowl", where: "Nas selvas; sua cauda longa aparece entre as folhas." },
+    { name: "Jerboa das dunas", id: "dune_jerboa", where: "No deserto; só orelhas e uma cauda com borla." },
+    { name: "Lebre da pradaria", id: "meadow_hare", where: "Em prados e florestas de flores; as patas mais longas do campo." },
+    { name: "Cabra glacial", id: "ice_goat", where: "Nos picos e encostas nevados; seus chifres são de gelo." },
+    { name: "Coguvaca luminosa", id: "glow_mooshroom", where: "Nos campos de cogumelos; seus cogumelos brilham à noite." },
+    { name: "Raposa-cinza", id: "ash_fox", where: "Em bosques e taigas nevadas; máscara escura e pelagem de cinza." },
+    { name: "Urso da banquisa", id: "iceberg_bear", where: "Nos oceanos congelados e picos de gelo; leva um iceberg nas costas." },
+    { name: "Tatu de terracota", id: "terracotta_armadillo", where: "Nas badlands; sua carapaça tem as mesmas camadas da terra." },
+    { name: "Rã de brasa", id: "ember_frog", where: "Nos manguezais; a garganta arde ao coaxar." },
+    { name: "Morcego de geodo", id: "geode_bat", where: "No subsolo, perto da ametista; suas asas são de cristal." },
+    { name: "Tartaruga de recife", id: "reef_turtle", where: "Nas praias; um recife cresce em seu casco." },
+    { name: "Golfinho de recife", id: "reef_dolphin", where: "Nos oceanos mornos; manchas laranja no dorso." },
+    { name: "Lula abissal", id: "abyssal_squid", where: "Nos oceanos profundos; dois braços bem mais longos que o resto." },
+    { name: "Lula-lanterna", id: "lantern_squid", where: "Nas cavernas com água; traz sua própria lanterna." },
+  ],
+  anCode: `overhaul:
+  fauna:
+    replace: true    # também os animais (precisa de replace-vanilla: true)
+    stats: false     # vida, velocidade e dano dos arquivos deles
+    skills: false    # seus traços e habilidades
+    food: false      # sua comida de criação própria`,
+  anConfig:
+    "São configurados à parte dos hostis. Com {stats}, {skills} e {food} em {off}, uma vaca com variante só muda de aparência e de saque. Seus limites estão em {perf}, seção {fauna}.",
+  anUntouched:
+    "Não mudam os animais que já existem, os que têm nome, os mascotes domados nem os do RPGRoll-Ranching. Quase todos os animais nascem com o terreno, então você verá mais variantes em terreno novo.",
+  anUpdateTitle: "Ao atualizar para a 1.5.0",
+  anUpdateBody:
+    "Os animais vêm desligados: o plugin escreve {key} no seu {config}. Para que surjam, coloque {value}, com {replace} também em {value}, e use {reload}. Há modelos novos: depois da primeira inicialização, publique de novo o pacote de recursos ({srp}).",
   hdTitle: "Esconder-se e emboscar",
   hdIntro:
     "{hide} vai em um traço e vale para todas as variantes que o usam. A variante pode ter seu próprio {hide}, que só muda as chaves que escreve. {file} traz todas as chaves explicadas, e {template} é um exemplo completo.",

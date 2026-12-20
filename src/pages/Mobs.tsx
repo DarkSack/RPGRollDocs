@@ -739,6 +739,47 @@ export function Mobs({ onNavigate }: { onNavigate: (slug: string) => void }) {
         })}
       </Callout>
 
+      <SectionHeading id="animales" level={3}>{c.anTitle}</SectionHeading>
+      <p>{c.anIntro}</p>
+      <Table>
+        <Thead>
+          <Th>{c.thVariant}</Th>
+          <Th>id</Th>
+          <Th>{c.thWhere}</Th>
+        </Thead>
+        <tbody>
+          {c.anRows.map((row) => (
+            <Tr key={row.id}>
+              <Td>{row.name}</Td>
+              <Td className="font-mono text-xs">{row.id}</Td>
+              <Td>{row.where}</Td>
+            </Tr>
+          ))}
+        </tbody>
+      </Table>
+      <CodeBlock language="yaml" filename="config.yml" code={c.anCode} />
+      <p>
+        {fill(c.anConfig, {
+          stats: <code>stats</code>,
+          skills: <code>skills</code>,
+          food: <code>food</code>,
+          off: <code>false</code>,
+          perf: <code>performance.yml</code>,
+          fauna: <code>fauna</code>,
+        })}
+      </p>
+      <p>{c.anUntouched}</p>
+      <Callout tone="warning" title={c.anUpdateTitle}>
+        {fill(c.anUpdateBody, {
+          key: <code>overhaul.fauna.replace: false</code>,
+          config: <code>config.yml</code>,
+          value: <code>true</code>,
+          replace: <code>overhaul.replace-vanilla</code>,
+          reload: <Kbd>/mobadmin reload</Kbd>,
+          srp: <Kbd>/srp publish</Kbd>,
+        })}
+      </Callout>
+
       <SectionHeading id="crear-criaturas">{c.ccTitle}</SectionHeading>
       <p>
         {fill(c.ccIntro, {
