@@ -631,6 +631,15 @@ export function Dungeons({ onNavigate }: { onNavigate: (slug: string) => void })
           ),
         })}
       </p>
+      <p>
+        {fill(c.guiMenusBody, {
+          publish: <Kbd>/srp publish</Kbd>,
+          pack: <code>menus.pack</code>,
+          config: <code>config.yml</code>,
+          empty: <code>""</code>,
+        })}
+      </p>
+      <p>{c.guiSaveBody}</p>
 
       <SectionHeading id="comandos-jugador">{c.playerCmdTitle}</SectionHeading>
       <Table>

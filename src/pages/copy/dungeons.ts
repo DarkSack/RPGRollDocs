@@ -105,6 +105,10 @@ const es = {
   guiBody:
     "{browser} abre el navegador; {editor} (o crear una nueva) abre {hub}, que enlaza a una pantalla propia por sección: info básica, salas, oleadas, dificultades, checkpoints/revive, loot y triggers. Todos los cambios se acumulan en una sesión de edición hasta guardar, sin importar cuánto navegues entre pantallas. Aparte, {structBrowser} abre la Biblioteca de Estructuras — ver {above}.",
   aboveWord: "arriba",
+  guiMenusBody:
+    "Con SackResourcePack instalado, los menús llevan su propio fondo dibujado: el arte viene en el jar y se registra solo. Tras instalar o actualizar, ejecuta {publish} para que llegue a los jugadores; hasta entonces verán mal los títulos y algunos botones. Sin SackResourcePack son menús de cofre normales. {pack} en {config}: {empty} los deja siempre de cofre. Desde la 1.4.0.",
+  guiSaveBody:
+    "Guardar escribe sobre el archivo del que se cargó la mazmorra, esté en la carpeta que esté, y se pierden los comentarios que tuviera. Una mazmorra nueva se guarda en la carpeta de su categoría.",
 
   playerCmdTitle: "Comandos de jugador — /dungeon",
   thCommand: "Comando",
@@ -380,6 +384,10 @@ const en: DungeonsCopy = {
   guiBody:
     "{browser} opens the browser; {editor} (or creating a new one) opens {hub}, which links to a screen of its own per section: basic info, rooms, waves, difficulties, checkpoints/revive, loot and triggers. All changes accumulate in an editing session until you save, no matter how much you navigate between screens. Separately, {structBrowser} opens the Structure Library — see {above}.",
   aboveWord: "above",
+  guiMenusBody:
+    "With SackResourcePack installed, the menus have their own drawn background: the art ships in the jar and registers itself. After installing or updating, run {publish} so players receive it; until then they will see broken titles and miss some buttons. Without SackResourcePack they are regular chest menus. {pack} in {config}: {empty} always keeps the chest menus. Since 1.4.0.",
+  guiSaveBody:
+    "Saving writes over the file the dungeon was loaded from, whatever folder it is in, and any comments in it are lost. A new dungeon is saved in the folder of its category.",
 
   playerCmdTitle: "Player commands — /dungeon",
   thCommand: "Command",
@@ -653,6 +661,10 @@ const pt: DungeonsCopy = {
   guiBody:
     "{browser} abre o navegador; {editor} (ou criar uma nova) abre o {hub}, que liga a uma tela própria por seção: info básica, salas, ondas, dificuldades, checkpoints/revive, loot e triggers. Todas as mudanças se acumulam numa sessão de edição até salvar, não importa quanto você navegue entre telas. À parte, {structBrowser} abre a Biblioteca de Estruturas — ver {above}.",
   aboveWord: "acima",
+  guiMenusBody:
+    "Com o SackResourcePack instalado, os menus têm seu próprio fundo desenhado: a arte vem no jar e se registra sozinha. Depois de instalar ou atualizar, execute {publish} para que chegue aos jogadores; até lá eles verão os títulos quebrados e não verão alguns botões. Sem o SackResourcePack são menus de baú normais. {pack} no {config}: {empty} mantém sempre os de baú. Desde a 1.4.0.",
+  guiSaveBody:
+    "Salvar escreve no arquivo de onde a dungeon foi carregada, esteja na pasta que estiver, e os comentários dele se perdem. Uma dungeon nova é salva na pasta da sua categoria.",
 
   playerCmdTitle: "Comandos de jogador — /dungeon",
   thCommand: "Comando",
