@@ -780,6 +780,47 @@ export function Mobs({ onNavigate }: { onNavigate: (slug: string) => void }) {
         })}
       </Callout>
 
+      <SectionHeading id="originales" level={3}>{c.orTitle}</SectionHeading>
+      <p>{c.orIntro}</p>
+      <Table>
+        <Thead>
+          <Th>{c.orThCreature}</Th>
+          <Th>id</Th>
+          <Th>{c.thWhere}</Th>
+        </Thead>
+        <tbody>
+          {c.orRows.map((row) => (
+            <Tr key={row.id}>
+              <Td>{row.name}</Td>
+              <Td className="font-mono text-xs">{row.id}</Td>
+              <Td>{row.where}</Td>
+            </Tr>
+          ))}
+        </tbody>
+      </Table>
+      <p>{fill(c.orBase, { perf: <code>performance.yml</code>, originals: <code>originals</code> })}</p>
+      <p>{c.orFmm}</p>
+      <p>
+        <strong>{c.orMakeTitle}.</strong>{" "}
+        {fill(c.orMake, {
+          tpl: <code>variants/_plantilla_original.yml</code>,
+          orig: <code>original: true</code>,
+          rules: <code>spawn-rules/</code>,
+          validate: <Kbd>/mobadmin overhaul validate</Kbd>,
+        })}
+      </p>
+      <CodeBlock language="yaml" code={c.orCode} />
+      <Callout tone="warning" title={c.orUpdateTitle}>
+        {fill(c.orUpdateBody, {
+          key: <code>overhaul.originals: false</code>,
+          config: <code>config.yml</code>,
+          value: <code>true</code>,
+          replace: <code>overhaul.replace-vanilla</code>,
+          reload: <Kbd>/mobadmin reload</Kbd>,
+          srp: <Kbd>/srp publish</Kbd>,
+        })}
+      </Callout>
+
       <SectionHeading id="crear-criaturas">{c.ccTitle}</SectionHeading>
       <p>
         {fill(c.ccIntro, {

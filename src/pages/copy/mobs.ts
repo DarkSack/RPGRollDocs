@@ -282,6 +282,68 @@ const es = {
   anUpdateTitle: "Al actualizar a la 1.5.0",
   anUpdateBody:
     "Los animales vienen apagados: el plugin escribe {key} en tu {config}. Para que salgan, ponlo en {value}, con {replace} también en {value}, y usa {reload}. Hay modelos nuevos: después del primer arranque, vuelve a publicar el paquete de recursos ({srp}).",
+  orTitle: "Criaturas originales (1.6.0)",
+  orIntro:
+    "Desde la 1.6.0 hay 20 criaturas que no son variantes de ninguna vanilla: tienen su propio modelo, sonidos y botín, y no sustituyen a nadie. Solo usan por dentro la IA de una criatura vanilla.",
+  orThCreature: "Criatura",
+  orRows: [
+    { name: "Ciervo", id: "deer", where: "En bosques y taigas, en grupo; si te ve de pie, huye." },
+    { name: "Jabalí", id: "boar", where: "En los bosques, solo o en piara; no lo toques si no quieres que te embista." },
+    { name: "Oso pardo", id: "bear", where: "En taigas y bosques; no busca pelea, pero pega más que nadie." },
+    { name: "Puma", id: "puma", where: "En sabanas y colinas ventosas; caza ovejas y conejos sin dueño, y a ti solo si la tocas." },
+    { name: "Mapache", id: "raccoon", where: "De noche en los bosques; lo que dejes en el suelo se lo lleva, y lo suelta al morir." },
+    { name: "Búho", id: "owl", where: "De noche en la taiga y el bosque oscuro; si ulula agudo, hay algo cerca." },
+    { name: "Cuervo", id: "crow", where: "En las llanuras y el jardín pálido, en bandada; levanta el vuelo si te acercas." },
+    { name: "Águila", id: "eagle", where: "De día sobre las montañas; sus plumas son las más grandes." },
+    { name: "Mariposa", id: "butterfly", where: "De día entre las flores de prados, cerezos y bosques floridos." },
+    { name: "Luciérnagas", id: "firefly", where: "De noche en pantanos y manglares; un enjambre de luces que no alumbra el suelo." },
+    { name: "Escarabajo", id: "beetle", where: "En bosques y selvas, por el suelo; su caparazón tornasolado sirve de ingrediente." },
+    { name: "Serpiente", id: "snake", where: "En selvas, pantanos y desiertos; poca vida, pero su mordedura envenena." },
+    { name: "Escorpión", id: "scorpion", where: "De noche en desiertos y tierras baldías; su aguijón envenena y frena." },
+    { name: "Cocodrilo", id: "crocodile", where: "En pantanos y manglares, bajo el agua; no sueltes la orilla." },
+    { name: "Cangrejo", id: "crab", where: "En las playas; poca cosa, pero buena comida." },
+    { name: "Medusa", id: "jellyfish", where: "En los océanos templados; pica a quien la golpea de cerca." },
+    { name: "Tiburón", id: "shark", where: "En los océanos profundos; te ignora hasta que lo golpeas." },
+    { name: "Ciervo de musgo", id: "moss_stag", where: "En las cuevas frondosas, muy de vez en cuando; en sus astas crecen bayas luminosas." },
+    { name: "Lagarto de ascuas", id: "ember_lizard", where: "En los deltas de basalto; anda sobre la lava como tú sobre la hierba." },
+    { name: "Polilla del vacío", id: "void_moth", where: "En las islas exteriores del End; deja tras de sí un polvo violeta." },
+  ],
+  orBase:
+    "No se ordeñan, crían, doman ni montan. La correa y la etiqueta sí valen, y con nombre o correa se quedan en el mundo; las demás se van al descargarse su zona. Sus topes están en {perf}, apartado {originals}.",
+  orFmm:
+    "Necesitan FreeMinecraftModels: sin él no aparece ninguna. El brillo de las luciérnagas y de otras criaturas luminosas solo se ve con FreeMinecraftModels 2.14 o posterior.",
+  orMakeTitle: "Crear la tuya",
+  orMake:
+    "Copia {tpl}, ponle {orig} y añade una regla en {rules} que diga dónde sale. Sin modelo o sin regla no aparece sola. {validate} dice qué está mal escrito.",
+  orCode: `# variants/original/mi_ibice.yml
+id: mi_ibice
+original: true
+entity: GOAT                  # la que le presta la IA
+family: mi_ibice
+display-name: "&6Íbice"
+stats:
+  max_health: 12
+traits: [flee]                # huye si te acercas de pie
+remove-goals: [tempt, breed]  # lo que su base haría y ella no
+sounds:
+  ambient: entity.goat.ambient
+  hurt: entity.goat.hurt
+  death: entity.goat.death
+model:
+  id: mi_ibice                  # models/mi_ibice.bbmodel
+
+# spawn-rules/mi_ibice.yml
+id: mi_ibice
+variant: mi_ibice
+environment: NORMAL
+biomes: [stony_peaks, jagged_peaks]
+chance: 0.02
+place: SURFACE                # SURFACE, CAVE, WATER o AIR
+group: [1, 3]
+min-player-distance: 24`,
+  orUpdateTitle: "Al actualizar a la 1.6.0",
+  orUpdateBody:
+    "Las originales vienen apagadas: el plugin escribe {key} en tu {config}. Para que salgan, ponlo en {value} y usa {reload}; no dependen de {replace}. Hay modelos nuevos: después del primer arranque, vuelve a publicar el paquete de recursos ({srp}).",
   hdTitle: "Esconderse y emboscar",
   hdIntro:
     "{hide} va en un rasgo y vale para todas las variantes que lo usan. La variante puede llevar su propio {hide}, que solo cambia las claves que escribe. {file} trae todas las claves explicadas, y {template} es un ejemplo completo.",
@@ -718,6 +780,68 @@ const en: MobsCopy = {
   anUpdateTitle: "When you update to 1.5.0",
   anUpdateBody:
     "Animals come turned off: the plugin writes {key} in your {config}. To let them spawn, set it to {value}, with {replace} also set to {value}, and use {reload}. There are new models: after the first start, publish the resource pack again ({srp}).",
+  orTitle: "Original creatures (1.6.0)",
+  orIntro:
+    "Since 1.6.0 there are 20 creatures that are not variants of any vanilla mob: they have their own model, sounds and loot, and they replace nobody. They only borrow the AI of a vanilla creature.",
+  orThCreature: "Creature",
+  orRows: [
+    { name: "Deer", id: "deer", where: "In forests and taigas, in small herds; it runs if it sees you standing." },
+    { name: "Boar", id: "boar", where: "In forests, alone or in a sounder; leave it alone or it will charge." },
+    { name: "Brown Bear", id: "bear", where: "In taigas and forests; it does not look for a fight, but nothing hits harder." },
+    { name: "Puma", id: "puma", where: "In savannas and windswept hills; it hunts wild sheep and rabbits, and you only if you touch it." },
+    { name: "Raccoon", id: "raccoon", where: "At night in forests; it takes what you leave on the ground and drops it when it dies." },
+    { name: "Owl", id: "owl", where: "At night in taigas and dark forests; a high hoot means something is near." },
+    { name: "Crow", id: "crow", where: "On plains and in pale gardens, in flocks; it takes off if you come close." },
+    { name: "Eagle", id: "eagle", where: "By day above the mountains; its feathers are the largest." },
+    { name: "Butterfly", id: "butterfly", where: "By day among the flowers of meadows, cherry groves and flower forests." },
+    { name: "Fireflies", id: "firefly", where: "At night in swamps and mangroves; a swarm of lights that does not light the ground." },
+    { name: "Beetle", id: "beetle", where: "In forests and jungles, on the ground; its iridescent shell is an ingredient." },
+    { name: "Snake", id: "snake", where: "In jungles, swamps and deserts; little health, but its bite is venomous." },
+    { name: "Scorpion", id: "scorpion", where: "At night in deserts and badlands; its sting poisons and slows you." },
+    { name: "Crocodile", id: "crocodile", where: "In swamps and mangroves, underwater; mind the shore." },
+    { name: "Crab", id: "crab", where: "On beaches; not much of it, but good food." },
+    { name: "Jellyfish", id: "jellyfish", where: "In warm and temperate oceans; it stings whoever hits it up close." },
+    { name: "Shark", id: "shark", where: "In deep oceans; it ignores you until you hit it." },
+    { name: "Moss Stag", id: "moss_stag", where: "In lush caves, once in a long while; glow berries grow on its antlers." },
+    { name: "Ember Lizard", id: "ember_lizard", where: "In basalt deltas; it walks on lava as you walk on grass." },
+    { name: "Void Moth", id: "void_moth", where: "On the outer End islands; it leaves a trail of violet dust." },
+  ],
+  orBase:
+    "You cannot milk, breed, tame or ride them. Leads and name tags do work, and a named or leashed one stays in the world; the rest leave when their area unloads. Their caps are in {perf}, section {originals}.",
+  orFmm:
+    "They need FreeMinecraftModels: without it none of them spawn. The glow of fireflies and other luminous creatures only shows with FreeMinecraftModels 2.14 or later.",
+  orMakeTitle: "Create your own",
+  orMake:
+    "Copy {tpl}, set {orig} and add a rule in {rules} that says where it spawns. Without a model or a rule it does not spawn on its own. {validate} tells you what is wrong.",
+  orCode: `# variants/original/my_ibex.yml
+id: my_ibex
+original: true
+entity: GOAT                  # the one that lends its AI
+family: my_ibex
+display-name: "&6Ibex"
+stats:
+  max_health: 12
+traits: [flee]                # runs if you come close standing up
+remove-goals: [tempt, breed]  # what its base would do and it does not
+sounds:
+  ambient: entity.goat.ambient
+  hurt: entity.goat.hurt
+  death: entity.goat.death
+model:
+  id: my_ibex                  # models/my_ibex.bbmodel
+
+# spawn-rules/my_ibex.yml
+id: my_ibex
+variant: my_ibex
+environment: NORMAL
+biomes: [stony_peaks, jagged_peaks]
+chance: 0.02
+place: SURFACE                # SURFACE, CAVE, WATER or AIR
+group: [1, 3]
+min-player-distance: 24`,
+  orUpdateTitle: "When you update to 1.6.0",
+  orUpdateBody:
+    "Original creatures come turned off: the plugin writes {key} in your {config}. To let them spawn, set it to {value} and use {reload}; they do not depend on {replace}. There are new models: after the first start, publish the resource pack again ({srp}).",
   hdTitle: "Hide and ambush",
   hdIntro:
     "{hide} goes in a trait and applies to every variant that uses it. The variant can have its own {hide}, which only changes the keys it writes. {file} ships with every key explained, and {template} is a full example.",
@@ -1152,6 +1276,68 @@ const pt: MobsCopy = {
   anUpdateTitle: "Ao atualizar para a 1.5.0",
   anUpdateBody:
     "Os animais vêm desligados: o plugin escreve {key} no seu {config}. Para que surjam, coloque {value}, com {replace} também em {value}, e use {reload}. Há modelos novos: depois da primeira inicialização, publique de novo o pacote de recursos ({srp}).",
+  orTitle: "Criaturas originais (1.6.0)",
+  orIntro:
+    "Desde a 1.6.0 há 20 criaturas que não são variantes de nenhuma vanilla: têm modelo, sons e saque próprios, e não substituem ninguém. Só usam por dentro a IA de uma criatura vanilla.",
+  orThCreature: "Criatura",
+  orRows: [
+    { name: "Cervo", id: "deer", where: "Em florestas e taigas, em grupo; se te vê de pé, foge." },
+    { name: "Javali", id: "boar", where: "Nas florestas, sozinho ou em vara; não encoste ou ele investe." },
+    { name: "Urso-pardo", id: "bear", where: "Em taigas e florestas; não procura briga, mas ninguém bate mais forte." },
+    { name: "Puma", id: "puma", where: "Em savanas e colinas ventosas; caça ovelhas e coelhos sem dono, e você só se encostar nela." },
+    { name: "Guaxinim", id: "raccoon", where: "À noite nas florestas; leva o que você deixa no chão e solta ao morrer." },
+    { name: "Coruja", id: "owl", where: "À noite na taiga e na floresta escura; se pia agudo, há algo por perto." },
+    { name: "Corvo", id: "crow", where: "Nas planícies e no jardim pálido, em bando; levanta voo se você chega perto." },
+    { name: "Águia", id: "eagle", where: "De dia sobre as montanhas; suas penas são as maiores." },
+    { name: "Borboleta", id: "butterfly", where: "De dia entre as flores de prados, cerejeiras e florestas floridas." },
+    { name: "Vaga-lumes", id: "firefly", where: "À noite em pântanos e manguezais; um enxame de luzes que não ilumina o chão." },
+    { name: "Besouro", id: "beetle", where: "Em florestas e selvas, pelo chão; sua carapaça furta-cor serve de ingrediente." },
+    { name: "Serpente", id: "snake", where: "Em selvas, pântanos e desertos; pouca vida, mas a picada envenena." },
+    { name: "Escorpião", id: "scorpion", where: "À noite em desertos e terras áridas; o ferrão envenena e deixa lento." },
+    { name: "Crocodilo", id: "crocodile", where: "Em pântanos e manguezais, debaixo d’água; cuidado na margem." },
+    { name: "Caranguejo", id: "crab", where: "Nas praias; pouca coisa, mas boa comida." },
+    { name: "Água-viva", id: "jellyfish", where: "Nos oceanos temperados; queima quem a golpeia de perto." },
+    { name: "Tubarão", id: "shark", where: "Nos oceanos profundos; ignora você até levar um golpe." },
+    { name: "Cervo de musgo", id: "moss_stag", where: "Nas cavernas exuberantes, bem de vez em quando; bagas luminosas crescem na galhada." },
+    { name: "Lagarto de brasas", id: "ember_lizard", where: "Nos deltas de basalto; anda sobre a lava como você sobre a grama." },
+    { name: "Mariposa do vazio", id: "void_moth", where: "Nas ilhas externas do End; deixa um rastro de pó violeta." },
+  ],
+  orBase:
+    "Não dá para ordenhar, criar, domar nem montar. A guia e a etiqueta funcionam, e com nome ou guia elas ficam no mundo; as demais vão embora quando sua área descarrega. Seus limites estão em {perf}, seção {originals}.",
+  orFmm:
+    "Precisam do FreeMinecraftModels: sem ele não surge nenhuma. O brilho dos vaga-lumes e de outras criaturas luminosas só aparece com FreeMinecraftModels 2.14 ou posterior.",
+  orMakeTitle: "Criar a sua",
+  orMake:
+    "Copie {tpl}, coloque {orig} e adicione uma regra em {rules} que diga onde ela surge. Sem modelo ou sem regra ela não surge sozinha. {validate} diz o que está escrito errado.",
+  orCode: `# variants/original/meu_ibex.yml
+id: meu_ibex
+original: true
+entity: GOAT                  # a que empresta a IA
+family: meu_ibex
+display-name: "&6Íbex"
+stats:
+  max_health: 12
+traits: [flee]                # foge se você chega perto em pé
+remove-goals: [tempt, breed]  # o que a base faria e ela não
+sounds:
+  ambient: entity.goat.ambient
+  hurt: entity.goat.hurt
+  death: entity.goat.death
+model:
+  id: meu_ibex                  # models/meu_ibex.bbmodel
+
+# spawn-rules/meu_ibex.yml
+id: meu_ibex
+variant: meu_ibex
+environment: NORMAL
+biomes: [stony_peaks, jagged_peaks]
+chance: 0.02
+place: SURFACE                # SURFACE, CAVE, WATER ou AIR
+group: [1, 3]
+min-player-distance: 24`,
+  orUpdateTitle: "Ao atualizar para a 1.6.0",
+  orUpdateBody:
+    "As originais vêm desligadas: o plugin escreve {key} no seu {config}. Para que surjam, coloque {value} e use {reload}; não dependem de {replace}. Há modelos novos: depois da primeira inicialização, publique de novo o pacote de recursos ({srp}).",
   hdTitle: "Esconder-se e emboscar",
   hdIntro:
     "{hide} vai em um traço e vale para todas as variantes que o usam. A variante pode ter seu próprio {hide}, que só muda as chaves que escreve. {file} traz todas as chaves explicadas, e {template} é um exemplo completo.",

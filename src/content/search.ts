@@ -259,6 +259,7 @@ export const searchIndex: SearchEntry[] = [
   h("mobs", "Skills, triggers y condiciones", "skills"),
   h("mobs", "Modelos 3D animados (FreeMinecraftModels)", "modelos-3d"),
   h("mobs", "Reglas de spawn natural", "spawn"),
+  h("mobs", "Criaturas originales", "originales"),
   h("mobs", "Regiones de mob (MobRegion)", "regiones"),
   h("mobs", "Tamaño aleatorio de los mobs", "tamano-aleatorio"),
   h("mobs", "GUI: navegador y editor", "gui"),
