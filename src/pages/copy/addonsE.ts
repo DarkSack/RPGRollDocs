@@ -170,7 +170,7 @@ const es = {
     sName: "Nombre",
     s3: "Click en {skin} → pegas un link o ID de {link} por chat; el addon consulta la API de MineSkin y resuelve el {value} reales automáticamente (no hace falta pegar el texto largo de la textura a mano).",
     sSkin: "Skin",
-    s4: "Click en {pose} → eliges entre STANDING, SITTING, SNEAKING, SWIMMING, SLEEPING.",
+    s4: "Click en {pose} → eliges entre STANDING, SNEAKING, SWIMMING, SLEEPING, FALL_FLYING.",
     sPose: "Pose",
     s5: "Click en {pos} → reasigna la ubicación a donde estés parado.",
     sPos: "Posición",
@@ -179,6 +179,10 @@ const es = {
     s7: "Guardar (deshabilitado hasta tener nombre y posición).",
     editNote:
       "{cmd} reabre el mismo editor sobre un NPC existente. Nada se escribe a disco hasta tocar “Guardar”.",
+    guiMenusBody:
+      "Con SackResourcePack instalado, los menús de {create}, {edit} y {menus} llevan su propio fondo dibujado: el arte viene en el jar y se registra solo. Tras instalar o actualizar, ejecuta {publish}; hasta entonces, y a quien no acepte el paquete, se le ven los menús de cofre normales. {pack} en {config}: {empty} los deja siempre de cofre. No cambia los menús que abren tus NPCs, que llevan el fondo que tú les pongas. Desde la 1.1.11.",
+    guiSaveBody:
+      "Guardar escribe sobre el archivo del que se cargó el NPC o el menú y conserva sus traducciones, pero se pierden los comentarios que tuviera.",
 
     yamlTitle: "Formato del archivo YAML",
     yamlIntro: "Se genera solo al guardar desde la GUI, en {path}:",
@@ -450,7 +454,7 @@ const en: AddonsECopy = {
     sName: "Name",
     s3: "Click {skin} → you paste a {link} link or ID in chat; the addon queries the MineSkin API and resolves the real {value} automatically (no need to paste the long texture string by hand).",
     sSkin: "Skin",
-    s4: "Click {pose} → pick between STANDING, SITTING, SNEAKING, SWIMMING, SLEEPING.",
+    s4: "Click {pose} → pick between STANDING, SNEAKING, SWIMMING, SLEEPING, FALL_FLYING.",
     sPose: "Pose",
     s5: "Click {pos} → reassigns the location to wherever you are standing.",
     sPos: "Position",
@@ -459,6 +463,10 @@ const en: AddonsECopy = {
     s7: "Save (disabled until there is a name and a position).",
     editNote:
       "{cmd} reopens the same editor on an existing NPC. Nothing is written to disk until you hit “Save”.",
+    guiMenusBody:
+      "With SackResourcePack installed, the {create}, {edit} and {menus} menus have their own drawn background: the art ships in the jar and registers itself. After installing or updating, run {publish}; until then, and for anyone who does not accept the pack, the regular chest menus are shown. {pack} in {config}: {empty} always keeps the chest menus. It does not change the menus your NPCs open, which use whatever background you give them. Since 1.1.11.",
+    guiSaveBody:
+      "Saving writes over the file the NPC or the menu was loaded from and keeps its translations, but any comments in it are lost.",
 
     yamlTitle: "YAML file format",
     yamlIntro: "It is generated only when you save from the GUI, at {path}:",
@@ -728,7 +736,7 @@ const pt: AddonsECopy = {
     sName: "Nome",
     s3: "Clique em {skin} → você cola um link ou ID de {link} pelo chat; o addon consulta a API do MineSkin e resolve o {value} reais automaticamente (não precisa colar o texto longo da textura à mão).",
     sSkin: "Skin",
-    s4: "Clique em {pose} → escolha entre STANDING, SITTING, SNEAKING, SWIMMING, SLEEPING.",
+    s4: "Clique em {pose} → escolha entre STANDING, SNEAKING, SWIMMING, SLEEPING, FALL_FLYING.",
     sPose: "Pose",
     s5: "Clique em {pos} → reatribui a localização para onde você estiver parado.",
     sPos: "Posição",
@@ -737,6 +745,10 @@ const pt: AddonsECopy = {
     s7: "Salvar (desabilitado até ter nome e posição).",
     editNote:
       "{cmd} reabre o mesmo editor sobre um NPC existente. Nada é escrito em disco até tocar em “Salvar”.",
+    guiMenusBody:
+      "Com o SackResourcePack instalado, os menus de {create}, {edit} e {menus} têm seu próprio fundo desenhado: a arte vem no jar e se registra sozinha. Depois de instalar ou atualizar, execute {publish}; até lá, e para quem não aceitar o pacote, aparecem os menus de baú normais. {pack} no {config}: {empty} mantém sempre os de baú. Não muda os menus que seus NPCs abrem, que usam o fundo que você colocar. Desde a 1.1.11.",
+    guiSaveBody:
+      "Salvar escreve no arquivo de onde o NPC ou o menu foi carregado e mantém suas traduções, mas os comentários dele se perdem.",
 
     yamlTitle: "Formato do arquivo YAML",
     yamlIntro: "É gerado apenas ao salvar pela GUI, em {path}:",

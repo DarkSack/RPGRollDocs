@@ -168,7 +168,7 @@ export interface AddonDependencies {
  * Si cambiás un plugin.yml, actualizá también esta tabla.
  */
 export const addonDependencies: AddonDependencies[] = [
-  { slug: "npcs", hard: ["RPGRoll-Lib"], soft: ["RPGRoll", "RPGRoll-Quests"] },
+  { slug: "npcs", hard: ["RPGRoll-Lib"], soft: ["SackResourcePack", "RPGRoll", "RPGRoll-Quests"] },
   {
     slug: "items",
     hard: ["RPGRoll-Lib"],

@@ -15,6 +15,7 @@ import {
   type YamlField,
 } from "../components/ui";
 import { useI18n, fill } from "../i18n";
+import { LibMinima } from "./LibMinima";
 import { ADDONS_E_COPY, type AddonsECopy } from "./copy/addonsE";
 
 type NpcsCopy = AddonsECopy["npcs"];
@@ -26,7 +27,7 @@ const npcFields = (c: NpcsCopy): YamlField[] => [
     key: "pose",
     label: c.fPose,
     type: "select",
-    options: ["STANDING", "SITTING", "SNEAKING", "SWIMMING", "SLEEPING"],
+    options: ["STANDING", "SNEAKING", "SWIMMING", "SLEEPING", "FALL_FLYING"],
   },
   {
     key: "location",
@@ -84,7 +85,8 @@ export function Npcs({ onNavigate }: { onNavigate: (slug: string) => void }) {
 
       <SectionHeading id="requisitos">{c.reqTitle}</SectionHeading>
       <p>{fill(c.reqDeclared, { pluginYml: <code>plugin.yml</code> })}</p>
-      <CodeBlock language="yaml" code={"depend: [RPGRoll-Lib]\nsoftdepend: [RPGRoll, RPGRoll-Quests]"} />
+      <CodeBlock language="yaml" code={"depend: [RPGRoll-Lib]\nsoftdepend: [SackResourcePack, RPGRoll, RPGRoll-Quests]"} />
+      <LibMinima version="1.1.11" />
       <ul>
         <li>
           <strong>RPGRoll-Lib</strong> —{" "}
@@ -173,6 +175,18 @@ export function Npcs({ onNavigate }: { onNavigate: (slug: string) => void }) {
         <li>{c.s7}</li>
       </ol>
       <p>{fill(c.editNote, { cmd: <Kbd>{"/npc edit <id>"}</Kbd> })}</p>
+      <p>
+        {fill(c.guiMenusBody, {
+          create: <Kbd>/npc create</Kbd>,
+          edit: <Kbd>/npc edit</Kbd>,
+          menus: <Kbd>/npc menus</Kbd>,
+          publish: <Kbd>/srp publish</Kbd>,
+          pack: <code>menus.pack</code>,
+          config: <code>config.yml</code>,
+          empty: <code>""</code>,
+        })}
+      </p>
+      <p>{c.guiSaveBody}</p>
 
       <SectionHeading id="formato-yaml">{c.yamlTitle}</SectionHeading>
       <p>{fill(c.yamlIntro, { path: <code>plugins/RPGRoll-NPCs/npcs/&lt;id&gt;.yml</code> })}</p>
