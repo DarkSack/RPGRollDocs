@@ -18,6 +18,7 @@ import { placeholders } from "../content/placeholders";
 import { useI18n, fill, localizedPlaceholder, localizedCaveatTitle, localizedCaveatBody } from "../i18n";
 import { ADDONS_C_COPY, type AddonsCCopy } from "./copy/addonsC";
 import { Novedades119 } from "./Novedades119";
+import { LibMinima } from "./LibMinima";
 
 type QuestsCopy = AddonsCCopy["quests"];
 
@@ -142,6 +143,7 @@ export function Quests({ onNavigate }: { onNavigate: (slug: string) => void }) {
       <SectionHeading id="requisitos">{c.reqTitle}</SectionHeading>
       <CodeBlock language="yaml" code={"depend: [RPGRoll-Lib]\nsoftdepend: [RPGRoll, Vault, PlaceholderAPI]"} />
       <p>{fill(c.reqBody, { material: <code>Material</code> })}</p>
+      <LibMinima version="1.1.12" />
 
       <SectionHeading id="estructura">{c.structTitle}</SectionHeading>
       <p>

@@ -15,6 +15,7 @@ import {
 import { useI18n, fill } from "../i18n";
 import { PASS_COPY } from "./copy/pass";
 import { Novedades119 } from "./Novedades119";
+import { LibMinima } from "./LibMinima";
 
 export function Pass({ onNavigate }: { onNavigate: (slug: string) => void }) {
   const { locale } = useI18n();
@@ -78,6 +79,7 @@ export function Pass({ onNavigate }: { onNavigate: (slug: string) => void }) {
           vault: <strong>Vault</strong>,
         })}
       </p>
+      <LibMinima version="1.1.12" />
 
       <SectionHeading id="como-funciona">{c.howTitle}</SectionHeading>
       <p>{fill(c.howBody1, { xp: <code>xp-per-level</code> })}</p>
@@ -112,6 +114,7 @@ export function Pass({ onNavigate }: { onNavigate: (slug: string) => void }) {
           ))}
         </tbody>
       </Table>
+      <p>{c.moneyPending}</p>
       <Callout tone="warning" title={c.rewardsWarnTitle}>
         {c.rewardsWarnBody}
       </Callout>

@@ -37,6 +37,7 @@ const es = {
   sRangeLv: "Distancia a la que se activa: 16 → 24 → 32 bloques.",
   spawnStack:
     "Clic derecho con un spawner del mismo mob en la mano lo apila (hasta {max}, configurable): cada uno suma una tanda. Un spawner mejorado o apilado lleva un holograma con el mob, los niveles y la pila, y aguanta las explosiones.",
+  spawnApi: "Para programadores: {api} devuelve el ítem de un spawner de Machines, o vacío si ese mob no puede salir de un spawner. Desde la 1.1.14.",
   spawnMine:
     "Recogerlos: con toque de seda y el permiso {perm} (por defecto, solo los op) sale el spawner con sus niveles y su pila, sin soltar experiencia. Sin el permiso se rompe como en vanilla. Los niveles se aplican al colocarlo, así que funcionan también para quien no es op.",
 
@@ -146,6 +147,7 @@ const en: MachinesCopy = {
   sRangeLv: "Activation distance: 16 → 24 → 32 blocks.",
   spawnStack:
     "Right-clicking with a spawner of the same mob in hand stacks it (up to {max}, configurable): each one adds a wave. An upgraded or stacked spawner shows a hologram with the mob, levels and stack, and survives explosions.",
+  spawnApi: "For developers: {api} returns the item of a Machines spawner, or empty if that mob cannot come out of a spawner. Since 1.1.14.",
   spawnMine:
     "Picking them up: with silk touch and the {perm} permission (ops only by default) the spawner drops with its levels and stack, and no experience. Without the permission it breaks as in vanilla. Levels are applied on placement, so they work for non-ops too.",
 
@@ -253,6 +255,7 @@ const pt: MachinesCopy = {
   sRangeLv: "Distância de ativação: 16 → 24 → 32 blocos.",
   spawnStack:
     "Clique direito com um spawner do mesmo mob na mão o empilha (até {max}, configurável): cada um soma uma leva. Um spawner melhorado ou empilhado mostra um holograma com o mob, os níveis e a pilha, e aguenta explosões.",
+  spawnApi: "Para programadores: {api} devolve o item de um spawner do Machines, ou vazio se esse mob não puder sair de um spawner. Desde a 1.1.14.",
   spawnMine:
     "Recolher: com toque de seda e a permissão {perm} (por padrão, só os op) o spawner sai com seus níveis e sua pilha, sem soltar experiência. Sem a permissão quebra como no vanilla. Os níveis são aplicados ao colocar, então funcionam também para quem não é op.",
 

@@ -16,6 +16,7 @@ import {
 } from "../components/ui";
 import { useI18n, fill } from "../i18n";
 import { ITEMS_COPY, type ItemsCopy } from "./copy/items";
+import { LibMinima } from "./LibMinima";
 
 const mono = "font-mono text-xs";
 
@@ -87,6 +88,7 @@ export function Items({ onNavigate }: { onNavigate: (slug: string) => void }) {
 
       <SectionHeading id="requisitos">{c.reqTitle}</SectionHeading>
       <CodeBlock language="yaml" code={"depend: [RPGRoll-Lib]\nsoftdepend: [RPGRoll, RPGRoll-FX, RPGRoll-Enchantments, Vault, PlaceholderAPI, SackResourcePack]"} />
+      <LibMinima version="1.1.14" />
 
       <SectionHeading id="rareza">{c.rarityTitle}</SectionHeading>
       <p>

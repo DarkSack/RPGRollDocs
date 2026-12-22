@@ -69,7 +69,7 @@ const es = {
   mHelp: "Ayuda",
   mHelpP: "Tres páginas con lo básico de la mesa, dentro del juego.",
   menusPackNote:
-    "Con {pack} puesto, cada menú se dibuja sobre un fondo propio, uno por menú y por nivel (taller, ingenio y arcano). Vacío, son menús de cofre normales y todo funciona igual.",
+    "Con SackResourcePack, cada menú se dibuja sobre un fondo propio, uno por menú y por nivel (taller, ingenio y arcano): los trae el jar y {pack} viene en {auto}. Solo los ve quien tiene cargado el paquete; los demás, y todos hasta el primer {publish}, ven menús de cofre normales y todo funciona igual. Vacío, son siempre de cofre. Desde la 1.3.7: antes, quien no tenía el paquete veía los menús rotos.",
 
   shotsTitle: "Capturas",
   shotCenter: "Centro de construcción, el menú principal de la mesa.",
@@ -153,7 +153,7 @@ const es = {
   thKey: "Clave",
   kLanguage: "Idioma de los mensajes (es, en, pt_BR).",
   kBreak: "Qué pasa al romper una mesa con una obra activa: block, pause o cancel. Un valor no válido avisa y usa block.",
-  kPack: "Menús dibujados del resource pack. En Sackito: sackito:menus. Vacío: menús de cofre normales.",
+  kPack: "Menús dibujados. auto: los fondos del jar, para quien tenga cargado el paquete. Otro valor: el prefijo de otro paquete (en Sackito, sackito:menus). Vacío: menús de cofre normales.",
   kRecipe: "La forma y los materiales de la receta de la mesa de nivel 1 (en workbench.yml).",
   kSize: "Tamaño máximo de obra de cada nivel: ancho, alto y largo (en workbench.yml).",
   kCost: "Materiales para mejorar a ese nivel: una lista de ítem y cantidad (en workbench.yml).",
@@ -307,7 +307,7 @@ const en: StructuresCopy = {
   mHelp: "Help",
   mHelpP: "Three pages with the basics of the table, in game.",
   menusPackNote:
-    "With {pack} set, each menu is drawn over its own background, one per menu and per level (taller, ingenio and arcano). Empty, they are normal chest menus and everything works the same.",
+    "With SackResourcePack, each menu is drawn over its own background, one per menu and per level (taller, ingenio and arcano): the jar ships them and {pack} defaults to {auto}. Only players with the pack loaded see them; everyone else, and all players until the first {publish}, get normal chest menus and everything works the same. Empty, they are always chest menus. Since 1.3.7: before that, players without the pack saw broken menus.",
 
   shotsTitle: "Screenshots",
   shotCenter: "Building Center, the table's main menu.",
@@ -391,7 +391,7 @@ const en: StructuresCopy = {
   thKey: "Key",
   kLanguage: "Language of the messages (es, en, pt_BR).",
   kBreak: "What happens when a table with an active project is broken: block, pause or cancel. An invalid value warns and uses block.",
-  kPack: "Drawn menus from the resource pack. On Sackito: sackito:menus. Empty: normal chest menus.",
+  kPack: "Drawn menus. auto: the backgrounds in the jar, for players with the pack loaded. Any other value: the prefix of another pack (on Sackito, sackito:menus). Empty: normal chest menus.",
   kRecipe: "The shape and materials of the level 1 table recipe (in workbench.yml).",
   kSize: "Maximum build size of each level: width, height and length (in workbench.yml).",
   kCost: "Materials to upgrade to that level: a list of item and amount (in workbench.yml).",
@@ -543,7 +543,7 @@ const pt: StructuresCopy = {
   mHelp: "Ajuda",
   mHelpP: "Três páginas com o básico da mesa, dentro do jogo.",
   menusPackNote:
-    "Com {pack} definido, cada menu é desenhado sobre um fundo próprio, um por menu e por nível (taller, ingenio e arcano). Vazio, são menus de baú normais e tudo funciona igual.",
+    "Com o SackResourcePack, cada menu é desenhado sobre um fundo próprio, um por menu e por nível (taller, ingenio e arcano): o jar já os traz e {pack} vem em {auto}. Só os vê quem tem o pacote carregado; os demais, e todos até o primeiro {publish}, veem menus de baú normais e tudo funciona igual. Vazio, são sempre de baú. Desde a 1.3.7: antes, quem não tinha o pacote via os menus quebrados.",
 
   shotsTitle: "Capturas de tela",
   shotCenter: "Centro de construção, o menu principal da mesa.",
@@ -627,7 +627,7 @@ const pt: StructuresCopy = {
   thKey: "Chave",
   kLanguage: "Idioma das mensagens (es, en, pt_BR).",
   kBreak: "O que acontece ao quebrar uma mesa com obra ativa: block, pause ou cancel. Um valor inválido avisa e usa block.",
-  kPack: "Menus desenhados do resource pack. No Sackito: sackito:menus. Vazio: menus de baú normais.",
+  kPack: "Menus desenhados. auto: os fundos do jar, para quem tiver o pacote carregado. Outro valor: o prefixo de outro pacote (no Sackito, sackito:menus). Vazio: menus de baú normais.",
   kRecipe: "A forma e os materiais da receita da mesa de nível 1 (em workbench.yml).",
   kSize: "Tamanho máximo de obra de cada nível: largura, altura e comprimento (em workbench.yml).",
   kCost: "Materiais para melhorar a esse nível: uma lista de item e quantidade (em workbench.yml).",

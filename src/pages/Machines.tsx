@@ -16,6 +16,7 @@ import type { ReactNode } from "react";
 import { useI18n, fill } from "../i18n";
 import { MACHINES_COPY } from "./copy/machines";
 import { Novedades119 } from "./Novedades119";
+import { LibMinima } from "./LibMinima";
 
 const FURNACE_YAML =
   "tiers:\n" +
@@ -120,6 +121,7 @@ export function Machines({ onNavigate }: { onNavigate: (slug: string) => void })
           soft: <code>softdepend</code>,
         })}
       </p>
+      <LibMinima version="1.1.14" />
 
       <SectionHeading id="hornos">{c.furnTitle}</SectionHeading>
       <p>{fill(c.furnLead, { sneak })}</p>
@@ -171,6 +173,7 @@ export function Machines({ onNavigate }: { onNavigate: (slug: string) => void })
       </Table>
       <p>{fill(c.spawnStack, { max: <code>stack.max</code> })}</p>
       <p>{fill(c.spawnMine, { perm: <code>rpgroll.machines.spawner.mine</code> })}</p>
+      <p>{fill(c.spawnApi, { api: <code>MachinesPlugin.createSpawner("zombie")</code> })}</p>
 
       <SectionHeading id="canteras">{c.quarryTitle}</SectionHeading>
       <p>{fill(c.quarryLead, { give: <Kbd>/machines give</Kbd> })}</p>

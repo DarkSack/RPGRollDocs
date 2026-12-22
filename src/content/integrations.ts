@@ -70,7 +70,7 @@ export const integrations: Integration[] = [
       { slug: "quests", requirement: "optional", note: "Recompensa GIVE_MONEY y requisitos de dinero para aceptar una misión." },
       { slug: "mobs", requirement: "optional", note: "Recompensas en dinero al matar mobs." },
       { slug: "dungeons", requirement: "optional", note: "Recompensas en dinero de las mazmorras." },
-      { slug: "pass", requirement: "optional", note: "Recompensas money: del pase, el diario y los votos. Sin economía, esas recompensas se omiten con un aviso en consola." },
+      { slug: "pass", requirement: "optional", note: "Recompensas money: del pase, el diario y los votos. Sin economía, el pago queda pendiente y se reintenta mientras el jugador esté conectado." },
       { slug: "furniture", requirement: "optional", note: "Recetas del carpintero que cobran dinero. Sin economía, esas recetas no se pueden fabricar." },
       { slug: "structures", requirement: "optional", note: "Dinero opcional al mejorar la mesa (upgrade-money) y al construir (money: de cada estructura, cobrado entero al confirmar). Sin economía, la mesa no cobra dinero y una estructura con money: no se puede confirmar." },
       { slug: "crates", requirement: "optional", note: "Acción MONEY de los lucky blocks. Sin economía, esa acción no paga nada." },

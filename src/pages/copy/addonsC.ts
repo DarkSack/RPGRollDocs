@@ -51,7 +51,7 @@ const es = {
 
     rewardTitle: "Recompensas y encadenado",
     rewardBody:
-      "Dinero (Vault), experiencia, ítems ({material} vanilla, sin integración con RPGRoll-Items), comandos, y una lista de {strong} al completar esta — permitiendo encadenar una campaña completa.",
+      "Dinero (Vault), experiencia, ítems ({material} vanilla, sin integración con RPGRoll-Items), comandos, y una lista de {strong} al completar esta — permitiendo encadenar una campaña completa. Si la economía falla o no está, el dinero queda pendiente: el jugador ve un aviso y se reintenta cada minuto mientras esté conectado, también después de reconectar (desde la 1.1.12).",
     rewardStrong: "otras misiones para iniciar automáticamente",
 
     npcTitle: "Integración con RPGRoll-NPCs",
@@ -256,7 +256,7 @@ const en: AddonsCCopy = {
 
     rewardTitle: "Rewards and chaining",
     rewardBody:
-      "Money (Vault), experience, items (vanilla {material}, no RPGRoll-Items integration), commands, and a list of {strong} on completing this one — letting you chain a whole campaign.",
+      "Money (Vault), experience, items (vanilla {material}, no RPGRoll-Items integration), commands, and a list of {strong} on completing this one — letting you chain a whole campaign. If the economy fails or is missing, the money stays pending: the player sees a notice and it is retried every minute while they are online, also after reconnecting (since 1.1.12).",
     rewardStrong: "other quests to start automatically",
 
     npcTitle: "RPGRoll-NPCs integration",
@@ -459,7 +459,7 @@ const pt: AddonsCCopy = {
 
     rewardTitle: "Recompensas e encadeamento",
     rewardBody:
-      "Dinheiro (Vault), experiência, itens ({material} vanilla, sem integração com o RPGRoll-Items), comandos, e uma lista de {strong} ao concluir esta — permitindo encadear uma campanha completa.",
+      "Dinheiro (Vault), experiência, itens ({material} vanilla, sem integração com o RPGRoll-Items), comandos, e uma lista de {strong} ao concluir esta — permitindo encadear uma campanha completa. Se a economia falhar ou não existir, o dinheiro fica pendente: o jogador vê um aviso e é tentado de novo a cada minuto enquanto estiver online, também depois de reconectar (desde a 1.1.12).",
     rewardStrong: "outras missões para iniciar automaticamente",
 
     npcTitle: "Integração com o RPGRoll-NPCs",

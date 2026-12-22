@@ -16,6 +16,7 @@ import {
 import type { ReactNode } from "react";
 import { useI18n, fill } from "../i18n";
 import { STRUCTURES_COPY } from "./copy/structures";
+import { LibMinima } from "./LibMinima";
 
 const RECIPE_YAML =
   "recipe:\n" +
@@ -99,7 +100,7 @@ export function Structures({ onNavigate }: { onNavigate: (slug: string) => void 
   const config: [string, string, ReactNode][] = [
     ["language", "es", c.kLanguage],
     ["break-policy", "block", c.kBreak],
-    ["menus.pack", '""', c.kPack],
+    ["menus.pack", "auto", c.kPack],
     ["workbench.yml · recipe.shape / recipe.keys", "PPP, CTC, L L", c.kRecipe],
     ["workbench.yml · tiers.<nivel>.max-size", "16 / 32 / 64", c.kSize],
     ["workbench.yml · tiers.<nivel>.upgrade-cost", "[]", c.kCost],
@@ -147,7 +148,8 @@ export function Structures({ onNavigate }: { onNavigate: (slug: string) => void 
           "depend: [RPGRoll-Lib]\nsoftdepend: [SackResourcePack, WorldEdit, FastAsyncWorldEdit, WorldGuard, GriefPrevention, Vault, floodgate, RPGRoll-Items, RPGRoll-Furniture, MythicMobs]"
         }
       />
-      <p>{fill(c.reqBody, { lib: <strong>RPGRoll-Lib 1.1.14</strong>, soft: <code>softdepend</code> })}</p>
+      <p>{fill(c.reqBody, { lib: <strong>RPGRoll-Lib 1.1.16</strong>, soft: <code>softdepend</code> })}</p>
+      <LibMinima version="1.3.7" />
 
       <SectionHeading id="niveles">{c.tiersTitle}</SectionHeading>
       <p>{c.tiersLead}</p>
@@ -293,7 +295,13 @@ export function Structures({ onNavigate }: { onNavigate: (slug: string) => void 
           ))}
         </tbody>
       </Table>
-      <p>{fill(c.menusPackNote, { pack: <code>menus.pack</code> })}</p>
+      <p>
+        {fill(c.menusPackNote, {
+          pack: <code>menus.pack</code>,
+          auto: <code>auto</code>,
+          publish: <Kbd>/srp publish</Kbd>,
+        })}
+      </p>
 
       <SectionHeading id="capturas">{c.shotsTitle}</SectionHeading>
       <div className="grid max-w-3xl gap-x-6 sm:grid-cols-2">

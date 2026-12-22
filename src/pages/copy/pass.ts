@@ -30,8 +30,10 @@ const es = {
   rExp: "Experiencia de personaje, sin bonos (necesita el core).",
   rCommand: "Un comando de consola; {player} es el nombre del jugador y {uuid} su UUID.",
   rewardsWarnTitle: "Si falta el addon, la recompensa se salta",
+  moneyPending:
+    "Si la economía falla o no está al dar un premio en dinero, no se pierde: el jugador ve un aviso, el pago queda guardado con sus datos y se reintenta cada minuto mientras esté conectado, también después de reconectar. Desde la 1.1.12.",
   rewardsWarnBody:
-    "Una llave sin RPGRoll-Crates, un ítem sin RPGRoll-Items o dinero sin economía no rompen nada: esa recompensa no se entrega y la consola lo avisa. Revisa los logs después de cambiar las recompensas.",
+    "Una llave sin RPGRoll-Crates o un ítem sin RPGRoll-Items no rompen nada: esa recompensa no se entrega y la consola lo avisa. Revisa los logs después de cambiar las recompensas.",
 
   seasonTitle: "Temporadas",
   seasonBody:
@@ -167,8 +169,10 @@ const en: PassCopy = {
   rExp: "Character experience, without bonuses (needs the core).",
   rCommand: "A console command; {player} is the player's name and {uuid} their UUID.",
   rewardsWarnTitle: "If the addon is missing, the reward is skipped",
+  moneyPending:
+    "If the economy fails or is missing when a money reward is given, it is not lost: the player sees a notice, the payment is saved with their data and retried every minute while they are online, also after reconnecting. Since 1.1.12.",
   rewardsWarnBody:
-    "A key without RPGRoll-Crates, an item without RPGRoll-Items or money without an economy break nothing: that reward is not handed out and the console warns about it. Check the logs after changing rewards.",
+    "A key without RPGRoll-Crates or an item without RPGRoll-Items breaks nothing: that reward is not handed out and the console warns about it. Check the logs after changing rewards.",
 
   seasonTitle: "Seasons",
   seasonBody:
@@ -302,8 +306,10 @@ const pt: PassCopy = {
   rExp: "Experiência de personagem, sem bônus (precisa do núcleo).",
   rCommand: "Um comando de console; {player} é o nome do jogador e {uuid} o seu UUID.",
   rewardsWarnTitle: "Se faltar o addon, a recompensa é pulada",
+  moneyPending:
+    "Se a economia falhar ou não existir na hora de dar um prêmio em dinheiro, ele não se perde: o jogador vê um aviso, o pagamento fica salvo com os dados dele e é tentado de novo a cada minuto enquanto estiver online, também depois de reconectar. Desde a 1.1.12.",
   rewardsWarnBody:
-    "Uma chave sem RPGRoll-Crates, um item sem RPGRoll-Items ou dinheiro sem economia não quebram nada: essa recompensa não é entregue e o console avisa. Confira os logs depois de mudar as recompensas.",
+    "Uma chave sem RPGRoll-Crates ou um item sem RPGRoll-Items não quebram nada: essa recompensa não é entregue e o console avisa. Confira os logs depois de mudar as recompensas.",
 
   seasonTitle: "Temporadas",
   seasonBody:

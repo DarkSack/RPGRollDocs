@@ -19,6 +19,7 @@ import { placeholders } from "../content/placeholders";
 import { useI18n, fill, localizedPlaceholder, localizedCaveatTitle, localizedCaveatBody } from "../i18n";
 import { ADDONS_B_COPY, type AddonsBCopy } from "./copy/addonsB";
 import { Novedades119 } from "./Novedades119";
+import { LibMinima } from "./LibMinima";
 
 type GuildsCopy = AddonsBCopy["guilds"];
 
@@ -108,6 +109,7 @@ export function Guilds({ onNavigate }: { onNavigate: (slug: string) => void }) {
           completeDungeon: <code>COMPLETE_DUNGEON</code>,
         })}
       </p>
+      <LibMinima version="1.1.13" />
 
       <SectionHeading id="teams-vs-guilds">{c.compareTitle}</SectionHeading>
       <Table>

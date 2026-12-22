@@ -16,6 +16,7 @@ import {
 } from "../components/ui";
 import { useI18n, fill } from "../i18n";
 import { DUNGEONS_COPY, type DungeonsCopy } from "./copy/dungeons";
+import { LibMinima } from "./LibMinima";
 
 const structureFields = (c: DungeonsCopy): YamlField[] => [
   { key: "id", label: c.sfId, type: "string", default: "nueva_estructura", placeholder: "watchtower" },
@@ -83,6 +84,7 @@ export function Dungeons({ onNavigate }: { onNavigate: (slug: string) => void })
       <Callout tone="warning" title={c.hardTitle}>
         {fill(c.hardBody, { not: <strong>{c.notWord}</strong>, mobDef: <code>MobDefinition</code> })}
       </Callout>
+      <LibMinima version="1.4.1" />
 
       <SectionHeading id="estructura">{c.roomsTitle}</SectionHeading>
       <p>
@@ -636,6 +638,7 @@ export function Dungeons({ onNavigate }: { onNavigate: (slug: string) => void })
           publish: <Kbd>/srp publish</Kbd>,
           pack: <code>menus.pack</code>,
           config: <code>config.yml</code>,
+          auto: <code>auto</code>,
           empty: <code>""</code>,
         })}
       </p>

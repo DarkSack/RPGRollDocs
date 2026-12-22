@@ -18,6 +18,7 @@ import { pageTitle } from "../content/nav";
 import { useI18n, fill, localizedPageLabel, localizedCaveatTitle, localizedCaveatBody } from "../i18n";
 import { ADDONS_D_COPY, type AddonsDCopy } from "./copy/addonsD";
 import { Novedades119 } from "./Novedades119";
+import { LibMinima } from "./LibMinima";
 
 type ExtrasCopy = AddonsDCopy["extras"];
 
@@ -109,6 +110,7 @@ export function Extras({ onNavigate }: { onNavigate: (slug: string) => void }) {
         </a>{" "}
         {c.reqBody2}
       </p>
+      <LibMinima version="1.1.13" />
 
       <SectionHeading id="stats">{c.statsTitle}</SectionHeading>
       <p>
