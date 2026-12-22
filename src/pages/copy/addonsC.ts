@@ -58,6 +58,10 @@ const es = {
     guiTitle: "GUI: navegador y editor para Quest y Region",
     guiBody:
       "{browser} (por defecto {quests}) abre un navegador con botón “Crear nueva”. El editor de {quest} cubre nombre, categoría, dificultad, repetible, cooldown, nivel requerido y recompensas de dinero/experiencia, más alta/baja rápida de ids de etapa; el de {region} tiene botones “Fijar esquina mínima/máxima aquí” que usan tu ubicación actual.",
+    guiMenusBody:
+      "Con SackResourcePack instalado, estos menús llevan su propio fondo dibujado: el arte viene en el jar y se registra solo. Tras instalar o actualizar, ejecuta {publish}; hasta entonces, y a quien no acepte el paquete, se le ven los menús de cofre normales. {pack} en {config}: {empty} los deja siempre de cofre. Desde la 1.1.13.",
+    guiSaveBody:
+      "Guardar escribe sobre el archivo del que se cargó la misión o la región y conserva sus traducciones, pero se pierden los comentarios que tuviera.",
 
     yamlTitle: "Ejemplo de archivo YAML",
     refTitle: "Referencia completa: todos los campos en un solo archivo",
@@ -263,6 +267,10 @@ const en: AddonsCCopy = {
     guiTitle: "GUI: browser and editor for Quest and Region",
     guiBody:
       "{browser} (defaults to {quests}) opens a browser with a “Create new” button. The {quest} editor covers name, category, difficulty, repeatable, cooldown, required level and money/experience rewards, plus quick add/remove of stage ids; the {region} one has “Set minimum/maximum corner here” buttons that use your current location.",
+    guiMenusBody:
+      "With SackResourcePack installed, these menus have their own drawn background: the art ships in the jar and registers itself. After installing or updating, run {publish}; until then, and for anyone who does not accept the pack, the regular chest menus are shown. {pack} in {config}: {empty} always keeps the chest menus. Since 1.1.13.",
+    guiSaveBody:
+      "Saving writes over the file the quest or region was loaded from and keeps its translations, but any comments in it are lost.",
 
     yamlTitle: "YAML file example",
     refTitle: "Full reference: every field in a single file",
@@ -466,6 +474,10 @@ const pt: AddonsCCopy = {
     guiTitle: "GUI: navegador e editor para Quest e Region",
     guiBody:
       "{browser} (por padrão {quests}) abre um navegador com botão “Criar nova”. O editor de {quest} cobre nome, categoria, dificuldade, repetível, cooldown, nível exigido e recompensas de dinheiro/experiência, mais inclusão/remoção rápida de ids de etapa; o de {region} tem botões “Fixar canto mínimo/máximo aqui” que usam a sua localização atual.",
+    guiMenusBody:
+      "Com o SackResourcePack instalado, estes menus têm seu próprio fundo desenhado: a arte vem no jar e se registra sozinha. Depois de instalar ou atualizar, execute {publish}; até lá, e para quem não aceitar o pacote, aparecem os menus de baú normais. {pack} no {config}: {empty} mantém sempre os de baú. Desde a 1.1.13.",
+    guiSaveBody:
+      "Salvar escreve no arquivo de onde a missão ou a região foi carregada e mantém suas traduções, mas os comentários dele se perdem.",
 
     yamlTitle: "Exemplo de arquivo YAML",
     refTitle: "Referência completa: todos os campos num só arquivo",

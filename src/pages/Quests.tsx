@@ -141,7 +141,7 @@ export function Quests({ onNavigate }: { onNavigate: (slug: string) => void }) {
       </Callout>
 
       <SectionHeading id="requisitos">{c.reqTitle}</SectionHeading>
-      <CodeBlock language="yaml" code={"depend: [RPGRoll-Lib]\nsoftdepend: [RPGRoll, Vault, PlaceholderAPI]"} />
+      <CodeBlock language="yaml" code={"depend: [RPGRoll-Lib]\nsoftdepend: [SackResourcePack, RPGRoll, Vault, PlaceholderAPI]"} />
       <p>{fill(c.reqBody, { material: <code>Material</code> })}</p>
       <LibMinima version="1.1.12" />
 
@@ -265,6 +265,15 @@ export function Quests({ onNavigate }: { onNavigate: (slug: string) => void }) {
           region: <code>Region</code>,
         })}
       </p>
+      <p>
+        {fill(c.guiMenusBody, {
+          publish: <Kbd>/srp publish</Kbd>,
+          pack: <code>menus.pack</code>,
+          config: <code>config.yml</code>,
+          empty: <code>""</code>,
+        })}
+      </p>
+      <p>{c.guiSaveBody}</p>
       <Callout tone="warning" title={note("yamlOnly").title}>
         {note("yamlOnly").body}
       </Callout>

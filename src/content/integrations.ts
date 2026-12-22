@@ -175,7 +175,7 @@ export const addonDependencies: AddonDependencies[] = [
     soft: ["RPGRoll", "RPGRoll-FX", "RPGRoll-Enchantments", "Vault", "PlaceholderAPI", "SackResourcePack"],
   },
   { slug: "encantamientos", hard: ["RPGRoll-Lib"], soft: ["RPGRoll", "RPGRoll-FX", "PlaceholderAPI", "Vault"] },
-  { slug: "quests", hard: ["RPGRoll-Lib"], soft: ["RPGRoll", "Vault", "PlaceholderAPI"] },
+  { slug: "quests", hard: ["RPGRoll-Lib"], soft: ["SackResourcePack", "RPGRoll", "Vault", "PlaceholderAPI"] },
   {
     slug: "ascension",
     hard: ["RPGRoll-Lib", "RPGRoll"],
