@@ -821,6 +821,55 @@ export function Mobs({ onNavigate }: { onNavigate: (slug: string) => void }) {
         })}
       </Callout>
 
+      <SectionHeading id="elites" level={3}>{c.elTitle}</SectionHeading>
+      <p>{fill(c.elIntro, { rarities: <code>rarities</code> })}</p>
+      <Table>
+        <Thead>
+          <Th>{c.elThName}</Th>
+          <Th>id</Th>
+          <Th>{c.elThDoes}</Th>
+        </Thead>
+        <tbody>
+          {c.elRows.map((row) => (
+            <Tr key={row.id}>
+              <Td>{row.name}</Td>
+              <Td className="font-mono text-xs">{row.id}</Td>
+              <Td>{row.does}</Td>
+            </Tr>
+          ))}
+        </tbody>
+      </Table>
+      <p>
+        {fill(c.elLimits, {
+          rules: <code>elites/_rules.yml</code>,
+          perf: <code>performance.yml</code>,
+          elites: <code>elites</code>,
+        })}
+      </p>
+      <p>{fill(c.elLoot, { loot: <code>loot-tables/elite_rewards.yml</code> })}</p>
+      <p>
+        <strong>{c.elMakeTitle}.</strong>{" "}
+        {fill(c.elMake, {
+          dir: <code>elites/</code>,
+          behaviors: <code>behaviors/</code>,
+          traits: <code>traits/</code>,
+          validate: <Kbd>/mobadmin overhaul validate</Kbd>,
+        })}
+      </p>
+      <CodeBlock language="yaml" code={c.elCode} />
+      <p>
+        <strong>{c.diTitle}.</strong>{" "}
+        {fill(c.diBody, { difficulty: <code>difficulty.yml</code>, here: <Kbd>/mobadmin overhaul here</Kbd> })}
+      </p>
+      <Callout tone="warning" title={c.elUpdateTitle}>
+        {fill(c.elUpdateBody, {
+          elites: <code>overhaul.elites: true</code>,
+          difficulty: <code>overhaul.difficulty: true</code>,
+          config: <code>config.yml</code>,
+          reload: <Kbd>/mobadmin reload</Kbd>,
+        })}
+      </Callout>
+
       <SectionHeading id="crear-criaturas">{c.ccTitle}</SectionHeading>
       <p>
         {fill(c.ccIntro, {
@@ -1093,6 +1142,8 @@ public void onEnable() {
           <Tr><Td className="font-mono text-xs">/mobadmin overhaul validate</Td><Td>{c.xOverhaul}</Td></Tr>
           <Tr><Td className="font-mono text-xs">{"/mobadmin overhaul rules <id>"}</Td><Td>{c.xRules}</Td></Tr>
           <Tr><Td className="font-mono text-xs">/mobadmin overhaul here</Td><Td>{c.xHere}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">/mobadmin overhaul elites</Td><Td>{c.xElites}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">{"/mobadmin overhaul elite <id…|none>"}</Td><Td>{c.xElite}</Td></Tr>
           <Tr><Td className="font-mono text-xs">{"/mobadmin overhaul set <id> <stat> <valor>"}</Td><Td>{c.xSet}</Td></Tr>
           <Tr><Td className="font-mono text-xs">{"/mobadmin overhaul event start|stop <id> [mundo]"}</Td><Td>{c.xEvent}</Td></Tr>
           <Tr><Td className="font-mono text-xs">/mobadmin perf</Td><Td>{c.xPerf}</Td></Tr>

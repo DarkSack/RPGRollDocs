@@ -341,6 +341,56 @@ chance: 0.02
 place: SURFACE                # SURFACE, CAVE, WATER o AIR
 group: [1, 3]
 min-player-distance: 24`,
+  elRows: [
+    { name: "Veloz", id: "swift", does: "Un 25 % más rápida." },
+    { name: "Acorazado", id: "armored", does: "6 de armadura, cuesta empujarla y anda algo más lenta." },
+    { name: "Regenerador", id: "regenerating", does: "Si pasa 5 segundos sin recibir daño, se cura 1 por segundo." },
+    { name: "Berserker", id: "berserker", does: "Con poca vida, más velocidad y más fuerza." },
+    { name: "Vampírico", id: "vampiric", does: "Se cura 3 de vida con cada golpe que da." },
+    { name: "Ígneo", id: "fiery", does: "Sus golpes queman, y casi no le afecta el fuego." },
+    { name: "Glaciar", id: "glacial", does: "Sus golpes te frenan, y resiste el hielo." },
+    { name: "Venenoso", id: "venomous", does: "Sus golpes envenenan." },
+    { name: "Explosivo", id: "volatile", does: "Al morir dibuja un círculo: tienes segundo y medio para salir. No rompe bloques." },
+    { name: "Espectral", id: "spectral", does: "Las flechas le hacen la mitad y, al golpearla, a veces se vuelve invisible dos segundos." },
+    { name: "Invocador", id: "summoner", does: "Dos veces por pelea llama a dos de los suyos, que no dan botín y se van con ella." },
+    { name: "Protector", id: "protector", does: "Da resistencia a los hostiles que tenga a 8 bloques; a ella no." },
+    { name: "Teletransportador", id: "blinking", does: "Aparece a tu lado cada pocos segundos, con aviso medio segundo antes." },
+    { name: "Gigante", id: "giant", does: "Más grande, con más vida y más empuje, pero más lenta." },
+    { name: "Corrupto", id: "corrupted", does: "Sus golpes descomponen y al morir deja una nube igual." },
+    { name: "Arcano", id: "arcane", does: "Un escudo de 4 de vida que vuelve a los 15 segundos, y la magia le hace la mitad." },
+  ],
+  elTitle: "Élites y dificultad (1.7.0)",
+  elIntro:
+    "Desde la 1.7.0, una criatura con rareza puede traer además modificadores: uno en 1 de cada 4 raros, uno en todos los legendarios y dos o tres en los galácticos. Sus nombres salen en la barra de vida. Hacen falta las rarezas ({rarities}) encendidas.",
+  elThName: "Modificador",
+  elThDoes: "Qué hace",
+  elLimits:
+    "Hay combinaciones que nunca salen juntas, y si una criatura fuera a aguantar más de 45 segundos de golpes con una espada de diamante, se sortea otro modificador. Todo eso, y qué rareza trae cuántos, está en {rules}. Los topes de élites vivas están en {perf}, apartado {elites}: de fábrica, 4 por jugador.",
+  elLoot:
+    "Al matarla un jugador da un premio extra por cada modificador ({loot}). No lo dan las que salen de un generador ni las que pierden la mitad de su vida o más por algo que no sea un jugador: una granja de caída no lo cobra.",
+  elMakeTitle: "Crear el tuyo",
+  elMake:
+    "Un archivo en {dir} es un modificador nuevo. Puede sumar o multiplicar atributos, resistir tipos de daño y usar habilidades de {behaviors} y rasgos de {traits}. {validate} dice qué está mal escrito.",
+  elCode: `# elites/mi_blindado.yml
+id: mi_blindado
+name: "&3Blindado"
+weight: 5                      # frente a los demás, que valen 10
+exclude-entities: [CREEPER]    # a quién no le toca
+add:
+  armor: 4
+multipliers:
+  health: 1.2
+  movement: 0.95
+resistances:
+  arrow: 30                    # %, como mucho 80
+abilities: [elite_venomous]    # de behaviors/
+particle: CRIT`,
+  diTitle: "Dificultad",
+  diBody:
+    "Aparte, {difficulty} multiplica la vida, el daño y la experiencia de los hostiles según el mundo o la dimensión, la región y el nivel de personaje de los jugadores a 48 bloques. Cuenta el nivel del medio, así que un veterano no castiga a sus amigos novatos. El nivel necesita el núcleo RPGRoll; lo demás, no. Se fija al aparecer la criatura. {here} dice cuánto vale donde estás.",
+  elUpdateTitle: "Al actualizar a la 1.7.0",
+  elUpdateBody:
+    "Las dos cosas vienen apagadas. Para encenderlas, pon {elites} o {difficulty} en {config} y usa {reload}. En una instalación nueva, las élites vienen encendidas y la dificultad apagada. No hay modelos nuevos: no hace falta volver a publicar el paquete de recursos.",
   orUpdateTitle: "Al actualizar a la 1.6.0",
   orUpdateBody:
     "Las originales vienen apagadas: el plugin escribe {key} en tu {config}. Para que salgan, ponlo en {value} y usa {reload}; no dependen de {replace}. Hay modelos nuevos: después del primer arranque, vuelve a publicar el paquete de recursos ({srp}).",
@@ -455,6 +505,8 @@ min-player-distance: 24`,
   xOverhaul: "Revisa el contenido y dice qué está mal escrito.",
   xRules: "Enseña las reglas de una variante.",
   xHere: "Dice qué variantes podrían salir donde estás y, de las demás, qué condición falla.",
+  xElites: "Lista los modificadores de élite: id, nombre, peso y a quién no le tocan.",
+  xElite: "Pone esos modificadores a la criatura que miras; con none se los quita. Necesita las élites encendidas.",
   xSet: "Cambia una estadística de una variante y la guarda; vale para las nuevas apariciones.",
   xEvent: "Activa o detiene un evento en un mundo. Las condiciones lo leen como la etiqueta event:<id>.",
   xPerf: "Variantes seguidas, rechazadas por tope y coste de la tarea periódica.",
@@ -839,6 +891,56 @@ chance: 0.02
 place: SURFACE                # SURFACE, CAVE, WATER or AIR
 group: [1, 3]
 min-player-distance: 24`,
+  elRows: [
+    { name: "Swift", id: "swift", does: "25% faster." },
+    { name: "Armored", id: "armored", does: "6 armor, hard to knock back and slightly slower." },
+    { name: "Regenerating", id: "regenerating", does: "After 5 seconds without taking damage, it heals 1 per second." },
+    { name: "Berserker", id: "berserker", does: "At low health, more speed and more strength." },
+    { name: "Vampiric", id: "vampiric", does: "Heals 3 health with every hit it lands." },
+    { name: "Fiery", id: "fiery", does: "Its hits set you on fire, and fire barely hurts it." },
+    { name: "Glacial", id: "glacial", does: "Its hits slow you down, and it resists ice." },
+    { name: "Venomous", id: "venomous", does: "Its hits poison." },
+    { name: "Volatile", id: "volatile", does: "When it dies it draws a circle: you have a second and a half to get out. It breaks no blocks." },
+    { name: "Spectral", id: "spectral", does: "Arrows deal half damage and, when hit, it sometimes turns invisible for two seconds." },
+    { name: "Summoner", id: "summoner", does: "Twice per fight it calls two of its kind, which drop nothing and leave with it." },
+    { name: "Protector", id: "protector", does: "Gives resistance to hostiles within 8 blocks, not to itself." },
+    { name: "Blinking", id: "blinking", does: "Appears next to you every few seconds, with half a second of warning." },
+    { name: "Giant", id: "giant", does: "Bigger, with more health and knockback, but slower." },
+    { name: "Corrupted", id: "corrupted", does: "Its hits wither, and it leaves a withering cloud when it dies." },
+    { name: "Arcane", id: "arcane", does: "A 4-health shield that comes back after 15 seconds, and magic deals half damage." },
+  ],
+  elTitle: "Elites and difficulty (1.7.0)",
+  elIntro:
+    "Since 1.7.0, a creature with a rarity can also carry modifiers: one on 1 in 4 rares, one on every legendary, and two or three on galactics. Their names show in the health bar. Rarities ({rarities}) must be on.",
+  elThName: "Modifier",
+  elThDoes: "What it does",
+  elLimits:
+    "Some combinations never appear together, and if a creature would survive more than 45 seconds of diamond sword hits, another modifier is drawn. All of that, and how many each rarity carries, is in {rules}. The caps on living elites are in {perf}, section {elites}: 4 per player by default.",
+  elLoot:
+    "Killed by a player, it gives an extra reward per modifier ({loot}). Spawner creatures do not, nor do those that lose half their health or more to anything other than a player: a fall farm gets nothing.",
+  elMakeTitle: "Make your own",
+  elMake:
+    "A file in {dir} is a new modifier. It can add to or multiply attributes, resist damage types, and use abilities from {behaviors} and traits from {traits}. {validate} tells you what is misspelled.",
+  elCode: `# elites/my_plated.yml
+id: my_plated
+name: "&3Plated"
+weight: 5                      # the others are worth 10
+exclude-entities: [CREEPER]    # who never gets it
+add:
+  armor: 4
+multipliers:
+  health: 1.2
+  movement: 0.95
+resistances:
+  arrow: 30                    # %, 80 at most
+abilities: [elite_venomous]    # from behaviors/
+particle: CRIT`,
+  diTitle: "Difficulty",
+  diBody:
+    "Separately, {difficulty} multiplies the health, damage and experience of hostiles by world or dimension, region, and the character level of players within 48 blocks. The middle level counts, so a veteran does not punish their newer friends. The level needs the RPGRoll core; the rest does not. It is set when the creature spawns. {here} tells you its value where you stand.",
+  elUpdateTitle: "When you update to 1.7.0",
+  elUpdateBody:
+    "Both come turned off. To turn them on, set {elites} or {difficulty} in {config} and run {reload}. On a fresh install, elites are on and difficulty is off. There are no new models: you do not need to publish the resource pack again.",
   orUpdateTitle: "When you update to 1.6.0",
   orUpdateBody:
     "Original creatures come turned off: the plugin writes {key} in your {config}. To let them spawn, set it to {value} and use {reload}; they do not depend on {replace}. There are new models: after the first start, publish the resource pack again ({srp}).",
@@ -953,6 +1055,8 @@ min-player-distance: 24`,
   xOverhaul: "Checks the content and reports what is misspelled.",
   xRules: "Shows the rules of a variant.",
   xHere: "Tells which variants could spawn where you stand and, for the rest, which condition fails.",
+  xElites: "Lists the elite modifiers: id, name, weight and who never gets them.",
+  xElite: "Puts those modifiers on the creature you look at; none removes them. Elites must be on.",
   xSet: "Changes a stat of a variant and saves it; it applies to new spawns.",
   xEvent: "Starts or stops an event in a world. Conditions read it as the tag event:<id>.",
   xPerf: "Tracked variants, rejected by cap, and the cost of the periodic task.",
@@ -1335,6 +1439,56 @@ chance: 0.02
 place: SURFACE                # SURFACE, CAVE, WATER ou AIR
 group: [1, 3]
 min-player-distance: 24`,
+  elRows: [
+    { name: "Veloz", id: "swift", does: "25% mais rápida." },
+    { name: "Blindado", id: "armored", does: "6 de armadura, difícil de empurrar e um pouco mais lenta." },
+    { name: "Regenerador", id: "regenerating", does: "Se passar 5 segundos sem receber dano, cura 1 por segundo." },
+    { name: "Berserker", id: "berserker", does: "Com pouca vida, mais velocidade e mais força." },
+    { name: "Vampírico", id: "vampiric", does: "Cura 3 de vida a cada golpe que acerta." },
+    { name: "Ígneo", id: "fiery", does: "Seus golpes queimam, e o fogo quase não a afeta." },
+    { name: "Glacial", id: "glacial", does: "Seus golpes deixam você lento, e ela resiste ao gelo." },
+    { name: "Venenoso", id: "venomous", does: "Seus golpes envenenam." },
+    { name: "Explosivo", id: "volatile", does: "Ao morrer desenha um círculo: você tem um segundo e meio para sair. Não quebra blocos." },
+    { name: "Espectral", id: "spectral", does: "Flechas causam metade do dano e, ao ser golpeada, às vezes fica invisível por dois segundos." },
+    { name: "Invocador", id: "summoner", does: "Duas vezes por luta chama dois dos seus, que não dão itens e vão embora com ela." },
+    { name: "Protetor", id: "protector", does: "Dá resistência aos hostis a até 8 blocos; a si mesma, não." },
+    { name: "Teleportador", id: "blinking", does: "Aparece ao seu lado a cada poucos segundos, com meio segundo de aviso." },
+    { name: "Gigante", id: "giant", does: "Maior, com mais vida e mais empurrão, mas mais lenta." },
+    { name: "Corrompido", id: "corrupted", does: "Seus golpes causam decomposição e, ao morrer, deixa uma nuvem igual." },
+    { name: "Arcano", id: "arcane", does: "Um escudo de 4 de vida que volta em 15 segundos, e a magia causa metade do dano." },
+  ],
+  elTitle: "Elites e dificuldade (1.7.0)",
+  elIntro:
+    "Desde a 1.7.0, uma criatura com raridade também pode trazer modificadores: um em 1 de cada 4 raros, um em todos os lendários e dois ou três nos galácticos. Os nomes aparecem na barra de vida. As raridades ({rarities}) precisam estar ligadas.",
+  elThName: "Modificador",
+  elThDoes: "O que faz",
+  elLimits:
+    "Há combinações que nunca saem juntas, e se uma criatura fosse aguentar mais de 45 segundos de golpes com uma espada de diamante, outro modificador é sorteado. Tudo isso, e quantos cada raridade traz, está em {rules}. Os limites de elites vivas estão em {perf}, seção {elites}: de fábrica, 4 por jogador.",
+  elLoot:
+    "Morta por um jogador, dá um prêmio extra por modificador ({loot}). Não dão as que saem de um gerador nem as que perdem metade da vida ou mais por algo que não seja um jogador: uma farm de queda não recebe nada.",
+  elMakeTitle: "Criar o seu",
+  elMake:
+    "Um arquivo em {dir} é um modificador novo. Pode somar ou multiplicar atributos, resistir a tipos de dano e usar habilidades de {behaviors} e traços de {traits}. {validate} diz o que está escrito errado.",
+  elCode: `# elites/meu_blindado.yml
+id: meu_blindado
+name: "&3Couraçado"
+weight: 5                      # os outros valem 10
+exclude-entities: [CREEPER]    # quem nunca recebe
+add:
+  armor: 4
+multipliers:
+  health: 1.2
+  movement: 0.95
+resistances:
+  arrow: 30                    # %, no máximo 80
+abilities: [elite_venomous]    # de behaviors/
+particle: CRIT`,
+  diTitle: "Dificuldade",
+  diBody:
+    "À parte, {difficulty} multiplica a vida, o dano e a experiência dos hostis conforme o mundo ou a dimensão, a região e o nível de personagem dos jogadores a até 48 blocos. Conta o nível do meio, então um veterano não castiga os amigos novatos. O nível precisa do núcleo RPGRoll; o resto, não. É fixado quando a criatura aparece. {here} diz quanto vale onde você está.",
+  elUpdateTitle: "Ao atualizar para a 1.7.0",
+  elUpdateBody:
+    "As duas coisas vêm desligadas. Para ligá-las, ponha {elites} ou {difficulty} em {config} e use {reload}. Em uma instalação nova, as elites vêm ligadas e a dificuldade desligada. Não há modelos novos: não é preciso publicar o pacote de recursos de novo.",
   orUpdateTitle: "Ao atualizar para a 1.6.0",
   orUpdateBody:
     "As originais vêm desligadas: o plugin escreve {key} no seu {config}. Para que surjam, coloque {value} e use {reload}; não dependem de {replace}. Há modelos novos: depois da primeira inicialização, publique de novo o pacote de recursos ({srp}).",
@@ -1449,6 +1603,8 @@ min-player-distance: 24`,
   xOverhaul: "Revisa o conteúdo e diz o que está escrito errado.",
   xRules: "Mostra as regras de uma variante.",
   xHere: "Diz quais variantes poderiam surgir onde você está e, das demais, qual condição falha.",
+  xElites: "Lista os modificadores de elite: id, nome, peso e quem nunca os recebe.",
+  xElite: "Põe esses modificadores na criatura que você olha; com none, tira. As elites precisam estar ligadas.",
   xSet: "Muda um atributo de uma variante e o salva; vale para as novas aparições.",
   xEvent: "Inicia ou para um evento em um mundo. As condições o leem como a etiqueta event:<id>.",
   xPerf: "Variantes acompanhadas, rejeitadas por limite e custo da tarefa periódica.",
