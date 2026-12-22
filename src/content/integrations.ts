@@ -192,7 +192,7 @@ export const addonDependencies: AddonDependencies[] = [
   {
     slug: "dungeons",
     hard: ["RPGRoll-Lib", "RPGRoll-Mobs", "RPGRoll-Guilds"],
-    soft: ["RPGRoll", "Vault", "RPGRoll-Items", "RPGRoll-Quests", "PlaceholderAPI", "WorldEdit"],
+    soft: ["SackResourcePack", "RPGRoll", "Vault", "RPGRoll-Items", "RPGRoll-Quests", "PlaceholderAPI", "WorldEdit"],
   },
   { slug: "rpgroll-particles", hard: ["RPGRoll-Lib"], soft: ["RPGRoll"] },
   { slug: "rpgroll-effects", hard: ["RPGRoll-Lib"], soft: ["RPGRoll", "RPGRoll-FX", "RPGRoll-Guilds", "PlaceholderAPI"] },

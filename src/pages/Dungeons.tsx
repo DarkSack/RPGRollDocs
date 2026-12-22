@@ -78,7 +78,7 @@ export function Dungeons({ onNavigate }: { onNavigate: (slug: string) => void })
       <SectionHeading id="requisitos">{c.reqTitle}</SectionHeading>
       <CodeBlock
         language="yaml"
-        code={"depend: [RPGRoll-Lib, RPGRoll-Mobs, RPGRoll-Guilds]\nsoftdepend: [RPGRoll, Vault, RPGRoll-Items, RPGRoll-Quests, PlaceholderAPI, WorldEdit]"}
+        code={"depend: [RPGRoll-Lib, RPGRoll-Mobs, RPGRoll-Guilds]\nsoftdepend: [SackResourcePack, RPGRoll, Vault, RPGRoll-Items, RPGRoll-Quests, PlaceholderAPI, WorldEdit]"}
       />
       <Callout tone="warning" title={c.hardTitle}>
         {fill(c.hardBody, { not: <strong>{c.notWord}</strong>, mobDef: <code>MobDefinition</code> })}
