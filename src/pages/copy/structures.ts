@@ -7,7 +7,7 @@ const es = {
   intro: "Mesas de construcción para tus jugadores: una mesa con tres niveles (Constructor, Ingeniero y Arquitecto) que levanta estructuras bloque a bloque desde un catálogo. Eliges la estructura, la colocas con una vista previa, depositas los materiales y la obra se construye sola. Las construcciones se reparan y se mejoran a otras más grandes.",
 
   storeTitle: "En la tienda",
-  storeBody: "Se compra en la tienda por 12 USD (240 MXN), pago único con todas las actualizaciones incluidas: {link}.",
+  storeBody: "Se compra en la tienda por 11.99 USD (239.99 MXN), pago único con todas las actualizaciones incluidas: {link}.",
 
   factoryTitle: "Estructuras de fábrica",
   factoryLead: "El plugin trae cinco estructuras listas para el catálogo. Al arrancar copia su YAML a {dir} y su esquemático a {schem}. Cada una se ofrece una sola vez (queda apuntada en {marker}): si borras una, no vuelve, y un archivo que ya existe nunca se pisa.",
@@ -245,7 +245,7 @@ const en: StructuresCopy = {
   intro: "Building tables for your players: a three-tier table (Builder, Engineer and Architect) that raises structures block by block from a catalog. Pick the structure, place it with a preview, deposit the materials and the build rises on its own. Builds can be repaired and upgraded to bigger ones.",
 
   storeTitle: "In the store",
-  storeBody: "Buy it in the store for 12 USD (240 MXN), one-time payment with all updates included: {link}.",
+  storeBody: "Buy it in the store for 11.99 USD (239.99 MXN), one-time payment with all updates included: {link}.",
 
   factoryTitle: "Built-in structures",
   factoryLead: "The plugin ships five structures ready for the catalog. On startup it copies their YAML to {dir} and their schematic to {schem}. Each one is offered only once (it is noted in {marker}): if you delete one, it does not come back, and an existing file is never overwritten.",
@@ -481,7 +481,7 @@ const pt: StructuresCopy = {
   intro: "Mesas de construção para seus jogadores: uma mesa de três níveis (Construtor, Engenheiro e Arquiteto) que ergue estruturas bloco a bloco a partir de um catálogo. Você escolhe a estrutura, posiciona com uma pré-visualização, deposita os materiais e a obra se constrói sozinha. As construções podem ser reparadas e melhoradas para outras maiores.",
 
   storeTitle: "Na loja",
-  storeBody: "Compre na loja por 12 USD (240 MXN), pagamento único com todas as atualizações incluídas: {link}.",
+  storeBody: "Compre na loja por 11.99 USD (239.99 MXN), pagamento único com todas as atualizações incluídas: {link}.",
 
   factoryTitle: "Estruturas de fábrica",
   factoryLead: "O plugin traz cinco estruturas prontas para o catálogo. Ao iniciar, copia o YAML delas para {dir} e o esquemático para {schem}. Cada uma é oferecida uma só vez (fica anotada em {marker}): se você apagar uma, ela não volta, e um arquivo que já existe nunca é sobrescrito.",
