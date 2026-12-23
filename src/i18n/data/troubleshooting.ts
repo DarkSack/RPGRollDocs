@@ -25,7 +25,7 @@ const diagEn: Record<string, { symptom: string; causes: string[]; fix: string }>
   "lib-vieja": {
     symptom: "An addon says “necesita RPGRoll-Lib 1.1.16 o más; hay …” and disables itself",
     causes: [
-      "The server's RPGRoll-Lib is older than the one the addon asks for. Since Dungeons 1.4.1, Structures 1.3.7, Extras 1.1.13, Guilds 1.1.13, Items 1.1.14, Machines 1.1.14, Pass 1.1.12, Quests 1.1.12 and NPCs 1.1.11, version 1.1.16 is required.",
+      "The server's RPGRoll-Lib is older than the one the addon asks for. Since Dungeons 1.4.1, Structures 1.3.7, Extras 1.1.13, Guilds 1.1.13, Items 1.1.14, Machines 1.1.14, Pass 1.1.12, Quests 1.1.12, NPCs 1.1.11 and Mobs 1.8.0, version 1.1.16 is required.",
       "There are two RPGRoll-Lib jars in plugins/ and the old one is the one that loads.",
     ],
     fix: "Download the latest RPGRoll-Lib (free, no license) from https://shop.sackito.online/api/rpgroll-lib, delete the old one from plugins/ and restart. If you have 1.1.15, replace it even without this message: with it, players could place furniture or create warps in other people's territory.",
@@ -273,7 +273,7 @@ const diagPt: Record<string, { symptom: string; causes: string[]; fix: string }>
   "lib-vieja": {
     symptom: "Um addon diz “necesita RPGRoll-Lib 1.1.16 o más; hay …” e se desativa",
     causes: [
-      "O RPGRoll-Lib do servidor é anterior ao que o addon pede. Desde Dungeons 1.4.1, Structures 1.3.7, Extras 1.1.13, Guilds 1.1.13, Items 1.1.14, Machines 1.1.14, Pass 1.1.12, Quests 1.1.12 e NPCs 1.1.11 é preciso o 1.1.16.",
+      "O RPGRoll-Lib do servidor é anterior ao que o addon pede. Desde Dungeons 1.4.1, Structures 1.3.7, Extras 1.1.13, Guilds 1.1.13, Items 1.1.14, Machines 1.1.14, Pass 1.1.12, Quests 1.1.12, NPCs 1.1.11 e Mobs 1.8.0 é preciso o 1.1.16.",
       "Há dois jars do RPGRoll-Lib em plugins/ e o antigo é o que carrega.",
     ],
     fix: "Baixe o último RPGRoll-Lib (grátis, sem licença) em https://shop.sackito.online/api/rpgroll-lib, apague o antigo de plugins/ e reinicie. Se você tem o 1.1.15, troque mesmo sem ver este aviso: com ele dava para colocar móveis ou criar warps em território alheio.",

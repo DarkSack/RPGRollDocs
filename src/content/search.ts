@@ -261,6 +261,8 @@ export const searchIndex: SearchEntry[] = [
   h("mobs", "Reglas de spawn natural", "spawn"),
   h("mobs", "Criaturas originales", "originales"),
   h("mobs", "Élites y dificultad", "elites"),
+  h("mobs", "Jefes con altar", "jefes"),
+  h("mobs", "IA de las criaturas", "ia"),
   h("mobs", "Regiones de mob (MobRegion)", "regiones"),
   h("mobs", "Tamaño aleatorio de los mobs", "tamano-aleatorio"),
   h("mobs", "GUI: navegador y editor", "gui"),

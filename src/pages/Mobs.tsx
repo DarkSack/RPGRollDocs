@@ -17,6 +17,7 @@ import {
 import { useI18n, fill } from "../i18n";
 import { MOBS_COPY, type MobsCopy } from "./copy/mobs";
 import { Novedades119 } from "./Novedades119";
+import { LibMinima } from "./LibMinima";
 
 const mobFields = (c: MobsCopy): YamlField[] => [
   { key: "id", label: c.mfId, type: "string", default: "nuevo_mob", placeholder: "forest_goblin" },
@@ -870,6 +871,71 @@ export function Mobs({ onNavigate }: { onNavigate: (slug: string) => void }) {
         })}
       </Callout>
 
+      <SectionHeading id="jefes" level={3}>{c.jfTitle}</SectionHeading>
+      <p>{fill(c.jfIntro, { altars: <Kbd>/altares</Kbd> })}</p>
+      <Table>
+        <Thead>
+          {c.jfHead.map((head) => <Th key={head}>{head}</Th>)}
+        </Thead>
+        <tbody>
+          {c.jfRows.map((row) => (
+            <Tr key={row[0]}>
+              {row.map((cell, i) => <Td key={i}>{cell}</Td>)}
+            </Tr>
+          ))}
+        </tbody>
+      </Table>
+      <p>{c.jfFight}</p>
+      <p>
+        <strong>{c.jfMakeTitle}.</strong>{" "}
+        {fill(c.jfMake, {
+          mobs: <code>mobs/</code>,
+          attacks: <code>attacks</code>,
+          phases: <code>phases</code>,
+          enc: <code>encounters/</code>,
+          val: <Kbd>/mobadmin overhaul validate</Kbd>,
+          cmd: <Kbd>/mobadmin encounter</Kbd>,
+        })}
+      </p>
+      <CodeBlock language="yaml" code={c.jfCode} />
+
+      <SectionHeading id="ia" level={3}>{c.pfTitle}</SectionHeading>
+      <p>{fill(c.pfIntro, { dir: <code>ai/</code> })}</p>
+      <Table>
+        <Thead>
+          {c.pfHead.map((head) => <Th key={head}>{head}</Th>)}
+        </Thead>
+        <tbody>
+          {c.pfRows.map((row) => (
+            <Tr key={row[0]}>
+              {row.map((cell, i) => <Td key={i} className={i === 0 ? "font-mono text-xs" : undefined}>{cell}</Td>)}
+            </Tr>
+          ))}
+        </tbody>
+      </Table>
+      <p>{c.pfAll}</p>
+      <p>
+        {fill(c.pfWho, {
+          rules: <code>ai/_rules.yml</code>,
+          mobs: <code>mobs/</code>,
+          prof: <code>ai.profile</code>,
+          vprof: <code>ai-profile</code>,
+          none: <code>none</code>,
+          cmd: <Kbd>/mobadmin ai</Kbd>,
+        })}
+      </p>
+      <Callout tone="warning" title={c.jfUpdateTitle}>
+        {fill(c.jfUpdateBody, {
+          bosses: <code>overhaul.bosses: true</code>,
+          ai: <code>overhaul.ai: true</code>,
+          config: <code>config.yml</code>,
+          reload: <Kbd>/mobadmin reload</Kbd>,
+          srp: <Kbd>/srp publish</Kbd>,
+        })}
+      </Callout>
+
+      <LibMinima version="1.8.0" />
+
       <SectionHeading id="crear-criaturas">{c.ccTitle}</SectionHeading>
       <p>
         {fill(c.ccIntro, {
@@ -1146,6 +1212,9 @@ public void onEnable() {
           <Tr><Td className="font-mono text-xs">{"/mobadmin overhaul elite <id…|none>"}</Td><Td>{c.xElite}</Td></Tr>
           <Tr><Td className="font-mono text-xs">{"/mobadmin overhaul set <id> <stat> <valor>"}</Td><Td>{c.xSet}</Td></Tr>
           <Tr><Td className="font-mono text-xs">{"/mobadmin overhaul event start|stop <id> [mundo]"}</Td><Td>{c.xEvent}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">{"/mobadmin encounter list|start <id>|stop"}</Td><Td>{c.xEncounter}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">/mobadmin ai</Td><Td>{c.xAi}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">/altares</Td><Td>{c.xAltars}</Td></Tr>
           <Tr><Td className="font-mono text-xs">/mobadmin perf</Td><Td>{c.xPerf}</Td></Tr>
         </tbody>
       </Table>
