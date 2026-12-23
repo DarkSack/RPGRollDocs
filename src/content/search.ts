@@ -275,6 +275,7 @@ export const searchIndex: SearchEntry[] = [
   h("magic", "Anatomía de un hechizo", "hechizos"),
   h("magic", "Triggers de cast", "triggers"),
   h("magic", "Componentes del pipeline (Spell Engine)", "componentes"),
+  h("magic", "Hechizos en manos de criaturas", "criaturas"),
   h("magic", "Runas", "runas"),
   h("magic", "Catalizadores", "catalizadores"),
   h("magic", "Grimorios", "grimorios"),

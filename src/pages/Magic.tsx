@@ -178,6 +178,20 @@ export function Magic({ onNavigate }: { onNavigate: (slug: string) => void }) {
         })}
       </p>
 
+      <SectionHeading id="criaturas">{c.crTitle}</SectionHeading>
+      <p>
+        {fill(c.crBody, {
+          mobs: <a href="/mobs#jefes" className="underline">RPGRoll-Mobs</a>,
+          ignored: <code>BREAK_BLOCK, PLACE_BLOCK, FREEZE_WATER, SUMMON, MESSAGE, COMMAND</code>,
+          ignite: <code>IGNITE</code>,
+          void: <code>void</code>,
+          spells: <code>ice_spear, spectral_wave, void_rift</code>,
+          projectile: <code>PROJECTILE</code>,
+          pierce: <code>pierce</code>,
+          api: <code>MagicAPI.castAs</code>,
+        })}
+      </p>
+
       <SectionHeading id="runas">{c.runesTitle}</SectionHeading>
       <p>{fill(c.runesBody, { learned: <strong>{c.learned}</strong> })}</p>
       <Table>

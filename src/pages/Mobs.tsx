@@ -898,6 +898,20 @@ export function Mobs({ onNavigate }: { onNavigate: (slug: string) => void }) {
         })}
       </p>
       <CodeBlock language="yaml" code={c.jfCode} />
+      <p>
+        <strong>{c.jfMagicTitle}.</strong>{" "}
+        {fill(c.jfMagic, {
+          magic: <a href="/magic#criaturas" className="underline">RPGRoll-Magic</a>,
+          mobs: <code>mobs/</code>,
+          cast: <code>CAST_SPELL</code>,
+          from: <code>from</code>,
+          self: <code>SELF</code>,
+          at: <code>AT</code>,
+          power: <code>power</code>,
+        })}
+      </p>
+      <CodeBlock language="yaml" code={c.jfMagicCode} />
+      <p>{fill(c.jfUpdate190, { srp: <Kbd>/srp publish</Kbd> })}</p>
 
       <SectionHeading id="ia" level={3}>{c.pfTitle}</SectionHeading>
       <p>{fill(c.pfIntro, { dir: <code>ai/</code> })}</p>
