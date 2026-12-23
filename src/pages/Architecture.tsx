@@ -23,7 +23,7 @@ export function Architecture({ onNavigate }: { onNavigate: (slug: string) => voi
       <SectionHeading id="modulos">{c.modulesTitle}</SectionHeading>
       <p>{c.modulesLead}</p>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Card>
           <h3 className="mb-1 font-mono font-semibold" style={{ color: "var(--ruby)" }}>
             api

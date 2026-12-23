@@ -380,6 +380,9 @@
   .prose-doc {
     font-size: 15px;
     line-height: 1.7;
+    /* Las rutas y claves largas se parten en vez de ensanchar la página. No usar
+       `anywhere`: estrecharía las columnas de las tablas. */
+    overflow-wrap: break-word;
   }
   .prose-doc p {
     @apply mb-4;

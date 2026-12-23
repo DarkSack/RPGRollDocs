@@ -125,12 +125,12 @@ export function Troubleshooting({ onNavigate }: { onNavigate: (slug: string) => 
               className="border border-l-2 px-4 py-3"
               style={{ borderColor: "var(--line)", borderLeftColor: color }}
             >
-              <div className="mb-1.5 flex items-start gap-2">
+              <div className="mb-1.5 flex flex-wrap items-start gap-2 sm:flex-nowrap">
                 <Icon size={13} className="mt-0.5 shrink-0" style={{ color }} />
                 <p className="flex-1 text-[14px] font-medium" style={{ color: "var(--text)" }}>
                   {localizedCaveatTitle(caveat.slug, caveat.title, locale)}
                 </p>
-                <a href={pagePath(caveat.slug)} className="shrink-0">
+                <a href={pagePath(caveat.slug)} className="shrink-0 max-sm:basis-full max-sm:pl-5">
                   <Badge>{label(caveat.slug)}</Badge>
                 </a>
               </div>
