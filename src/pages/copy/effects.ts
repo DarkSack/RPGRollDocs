@@ -125,7 +125,11 @@ const es = {
   gComponentsBody: "Lista de componentes, agregados por chat con {syntax}.",
   gStacking: "Stacking / Tags / Conflictos",
   gStackingBody:
-    "Modo de acumulación, tope de stacks, a qué efecto se transforma, tags y conflictos (listas separadas por comas).",
+    "Modo de acumulación, tope de stacks, a qué efecto se transforma, tags y conflictos (listas separadas por comas). El clic derecho vacía estos tres últimos.",
+  guiMenusBody:
+    "Con SackResourcePack instalado, los 5 menús llevan su propio fondo dibujado: el arte viene en el jar y se registra solo. Tras instalar o actualizar, ejecuta {publish}; hasta entonces, y a quien no acepte el paquete, se le ven los menús de cofre normales. {pack} en {config}: {empty} los deja siempre de cofre. Desde la 1.1.10.",
+  guiSaveBody:
+    "Cada cambio se guarda al momento en el archivo del que se cargó el efecto y conserva su bloque {translations}, pero se pierden los comentarios que tuviera.",
   testBody: "El botón «▶ Probar en ti mismo» del hub aplica el efecto directamente, {ignoring} — es una previsualización, no un uso real.",
   ignoringWord: "ignorando las condiciones",
 
@@ -287,7 +291,11 @@ const en: EffectsCopy = {
   gComponentsBody: "The list of components, added in chat with {syntax}.",
   gStacking: "Stacking / Tags / Conflicts",
   gStackingBody:
-    "The stacking mode, stack cap, which effect it turns into, tags and conflicts (comma-separated lists).",
+    "The stacking mode, stack cap, which effect it turns into, tags and conflicts (comma-separated lists). Right-click clears the last three.",
+  guiMenusBody:
+    "With SackResourcePack installed, the 5 menus have their own drawn background: the art ships in the jar and registers itself. After installing or updating, run {publish}; until then, and for anyone who does not accept the pack, the regular chest menus are shown. {pack} in {config}: {empty} always keeps the chest menus. Since 1.1.10.",
+  guiSaveBody:
+    "Every change is saved right away to the file the effect was loaded from and keeps its {translations} block, but any comments in it are lost.",
   testBody: "The hub's “▶ Test on yourself” button applies the effect directly, {ignoring} — it is a preview, not real use.",
   ignoringWord: "ignoring the conditions",
 
@@ -446,7 +454,11 @@ const pt: EffectsCopy = {
   gComponentsBody: "Lista de componentes, adicionados pelo chat com {syntax}.",
   gStacking: "Stacking / Tags / Conflitos",
   gStackingBody:
-    "Modo de acumulação, teto de stacks, em qual efeito se transforma, tags e conflitos (listas separadas por vírgulas).",
+    "Modo de acumulação, teto de stacks, em qual efeito se transforma, tags e conflitos (listas separadas por vírgulas). O clique direito esvazia estes três últimos.",
+  guiMenusBody:
+    "Com o SackResourcePack instalado, os 5 menus têm seu próprio fundo desenhado: a arte vem no jar e se registra sozinha. Depois de instalar ou atualizar, execute {publish}; até lá, e para quem não aceitar o pacote, aparecem os menus de baú normais. {pack} no {config}: {empty} mantém sempre os de baú. Desde a 1.1.10.",
+  guiSaveBody:
+    "Cada mudança é salva na hora no arquivo de onde o efeito foi carregado e mantém seu bloco {translations}, mas os comentários dele se perdem.",
   testBody: "O botão «▶ Testar em você mesmo» do hub aplica o efeito diretamente, {ignoring} — é uma pré-visualização, não um uso real.",
   ignoringWord: "ignorando as condições",
 

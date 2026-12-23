@@ -16,6 +16,7 @@ import {
 } from "../components/ui";
 import { placeholders } from "../content/placeholders";
 import { useI18n, fill } from "../i18n";
+import { LibMinima } from "./LibMinima";
 import { EFFECTS_COPY, type EffectsCopy } from "./copy/effects";
 
 const mono = "font-mono text-xs";
@@ -70,8 +71,9 @@ export function Effects({
       <SectionHeading id="requisitos">{c.reqTitle}</SectionHeading>
       <CodeBlock
         language="yaml"
-        code={"depend: [RPGRoll-Lib]\nsoftdepend: [RPGRoll, RPGRoll-FX, RPGRoll-Guilds, PlaceholderAPI]"}
+        code={"depend: [RPGRoll-Lib]\nsoftdepend: [SackResourcePack, RPGRoll, RPGRoll-FX, RPGRoll-Guilds, PlaceholderAPI]"}
       />
+      <LibMinima version="1.1.10" />
       <p>
         {fill(c.reqBody, {
           fx: (
@@ -359,7 +361,7 @@ export function Effects({
 
       <Callout tone="tip" title={c.refTitle}>
         {fill(c.refBody, {
-          file: <code>effects/reference_full.yml</code>,
+          file: <code>effects/_reference_full.yml</code>,
           upgrade: <code>UPGRADE</code>,
         })}
       </Callout>
@@ -394,6 +396,15 @@ export function Effects({
           <Tr><Td>{c.gStacking}</Td><Td>{c.gStackingBody}</Td></Tr>
         </tbody>
       </Table>
+      <p>
+        {fill(c.guiMenusBody, {
+          publish: <Kbd>/srp publish</Kbd>,
+          pack: <code>menus.pack</code>,
+          config: <code>config.yml</code>,
+          empty: <code>""</code>,
+        })}
+      </p>
+      <p>{fill(c.guiSaveBody, { translations: <code>translations</code> })}</p>
       <p>{fill(c.testBody, { ignoring: <strong>{c.ignoringWord}</strong> })}</p>
 
       <SectionHeading id="api">{c.apiTitle}</SectionHeading>
