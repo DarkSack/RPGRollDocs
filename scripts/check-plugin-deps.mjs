@@ -66,6 +66,7 @@ const MODULES = {
   disasters: "disasters",
   machines: "machines",
   structures: "structures",
+  traders: "traders",
   worldforge: "worldforge",
 };
 

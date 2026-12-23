@@ -12,7 +12,7 @@ type Map_ = Record<string, string>;
 
 const summariesEn: Map_ = {
   placeholderapi:
-    "Ten expansions register 57 placeholders across the ecosystem. Without PlaceholderAPI everything still works: there are simply no placeholders for other plugins.",
+    "Eleven expansions register 60 placeholders across the ecosystem. Without PlaceholderAPI everything still works: there are simply no placeholders for other plugins.",
   vault:
     "RPGRoll-Economy does not consume Vault: it registers as the provider of the Economy service. On the other side, the addons that charge or pay take Vault's economy through RPGRoll-Lib, without going through the core — so they work the same with RPGRoll-Economy, EssentialsX or any other provider.",
   protocollib:
@@ -39,6 +39,7 @@ const notesEn: Map_ = {
   "placeholderapi:extras": "Exposes the survival bars as placeholders.",
   "placeholderapi:traps": "Placeholder-based trap conditions.",
   "placeholderapi:rpgroll-effects": "rpgrolleffects expansion.",
+  "placeholderapi:traders": "rpgtraders expansion.",
 
   "vault:economy": "Registers as the provider of Vault's Economy service — it implements it, it does not consume it.",
   "vault:items": "Money costs for upgrading and repairing.",
@@ -52,6 +53,7 @@ const notesEn: Map_ = {
   "vault:pass": "money: rewards from the pass, the daily reward and votes. Without an economy the payment stays pending and is retried while the player is online.",
   "vault:furniture": "Carpenter recipes that cost money. Without an economy those recipes cannot be crafted.",
   "vault:structures": "Optional money when upgrading the table (upgrade-money) and when building (each structure's money:, charged in full on confirm). Without an economy the table charges no money and a structure with money: cannot be confirmed.",
+  "vault:traders": "Money for trades when RPGRoll-Economy is not installed. With neither, only barter works.",
   "vault:crates": "MONEY action of lucky blocks. Without an economy that action pays nothing.",
   "votifier:pass": "Rewards, streak and pass points for voting. Without Votifier, /votar still shows the links and /passadmin vote simulates a vote.",
 
@@ -74,7 +76,7 @@ const nonEn: Map_ = {
 
 const summariesPt: Map_ = {
   placeholderapi:
-    "Dez expansões registram 57 placeholders do ecossistema. Sem o PlaceholderAPI tudo continua funcionando: simplesmente não há placeholders para outros plugins.",
+    "Onze expansões registram 60 placeholders do ecossistema. Sem o PlaceholderAPI tudo continua funcionando: simplesmente não há placeholders para outros plugins.",
   vault:
     "O RPGRoll-Economy não consome o Vault: ele se registra como provedor do serviço Economy. Do outro lado, os addons que cobram ou pagam pegam a economia do Vault através do RPGRoll-Lib, sem passar pelo núcleo — então funcionam igual com RPGRoll-Economy, EssentialsX ou qualquer outro provedor.",
   protocollib:
@@ -101,6 +103,7 @@ const notesPt: Map_ = {
   "placeholderapi:extras": "Expõe as barras de sobrevivência como placeholders.",
   "placeholderapi:traps": "Condições de armadilha baseadas em placeholders.",
   "placeholderapi:rpgroll-effects": "Expansão rpgrolleffects.",
+  "placeholderapi:traders": "Expansão rpgtraders.",
 
   "vault:economy": "Registra-se como provedor do serviço Economy do Vault — implementa-o, não o consome.",
   "vault:items": "Custos monetários de melhoria e reparo.",
@@ -114,6 +117,7 @@ const notesPt: Map_ = {
   "vault:pass": "Recompensas money: do passe, do diário e dos votos. Sem economia, o pagamento fica pendente e é tentado de novo enquanto o jogador estiver online.",
   "vault:furniture": "Receitas do carpinteiro que cobram dinheiro. Sem economia, essas receitas não podem ser fabricadas.",
   "vault:structures": "Dinheiro opcional ao melhorar a mesa (upgrade-money) e ao construir (money: de cada estrutura, cobrado inteiro ao confirmar). Sem economia, a mesa não cobra dinheiro e uma estrutura com money: não pode ser confirmada.",
+  "vault:traders": "O dinheiro das trocas quando o RPGRoll-Economy não está. Sem nenhum dos dois só funcionam as trocas de itens.",
   "vault:crates": "Ação MONEY dos lucky blocks. Sem economia, essa ação não paga nada.",
   "votifier:pass": "Recompensas, sequência e pontos de passe por votar. Sem Votifier, /votar continua mostrando os links e /passadmin vote simula um voto.",
 

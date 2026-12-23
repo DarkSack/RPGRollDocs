@@ -85,6 +85,9 @@ const en: Map_ = {
   "%rpgrolleffects_has_<id>%": "true/false: whether they have that effect.",
   "%rpgrolleffects_time_<id>%": "Seconds left on that effect (0 if they do not have it; -1 if permanent).",
   "%rpgrolleffects_stacks_<id>%": "Stacks of that effect (0 if they do not have it).",
+  "%rpgtraders_rep_<id>%": "Reputation points with that trader or faction.",
+  "%rpgtraders_level_<id>%": "Reputation level with that trader or faction.",
+  "%rpgtraders_contracts_active%": "Contracts in progress.",
 };
 
 const pt: Map_ = {
@@ -164,6 +167,9 @@ const pt: Map_ = {
   "%rpgrolleffects_has_<id>%": "true/false: se tem esse efeito.",
   "%rpgrolleffects_time_<id>%": "Segundos restantes desse efeito (0 se não o tem; -1 se for permanente).",
   "%rpgrolleffects_stacks_<id>%": "Cargas desse efeito (0 se não o tem).",
+  "%rpgtraders_rep_<id>%": "Pontos de reputação com esse comerciante ou facção.",
+  "%rpgtraders_level_<id>%": "Nível de reputação com esse comerciante ou facção.",
+  "%rpgtraders_contracts_active%": "Encomendas em andamento.",
 };
 
 const MAP: Partial<Record<Locale, Map_>> = { en, pt };

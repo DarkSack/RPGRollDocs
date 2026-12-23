@@ -36,7 +36,7 @@ export const integrations: Integration[] = [
     name: "PlaceholderAPI",
     requirement: "optional",
     summary:
-      "Diez expansiones registran 57 placeholders del ecosistema. Sin PlaceholderAPI todo sigue funcionando: simplemente no hay placeholders para otros plugins.",
+      "Once expansiones registran 60 placeholders del ecosistema. Sin PlaceholderAPI todo sigue funcionando: simplemente no hay placeholders para otros plugins.",
     usedBy: [
       { slug: "jugadores", requirement: "optional", note: "Expansión rpgroll: nivel, raza, clase, stats, salud/maná, XP." },
       { slug: "items", requirement: "optional", note: "Expansión rpgrollitems: stats agregados y datos del ítem en mano." },
@@ -52,6 +52,7 @@ export const integrations: Integration[] = [
       { slug: "extras", requirement: "optional", note: "Expone las barras de supervivencia como placeholders." },
       { slug: "traps", requirement: "optional", note: "Condiciones de trampa basadas en placeholders." },
       { slug: "rpgroll-effects", requirement: "optional", note: "Expansión rpgrolleffects." },
+      { slug: "traders", requirement: "optional", note: "Expansión rpgtraders." },
     ],
   },
   {
@@ -73,6 +74,7 @@ export const integrations: Integration[] = [
       { slug: "pass", requirement: "optional", note: "Recompensas money: del pase, el diario y los votos. Sin economía, el pago queda pendiente y se reintenta mientras el jugador esté conectado." },
       { slug: "furniture", requirement: "optional", note: "Recetas del carpintero que cobran dinero. Sin economía, esas recetas no se pueden fabricar." },
       { slug: "structures", requirement: "optional", note: "Dinero opcional al mejorar la mesa (upgrade-money) y al construir (money: de cada estructura, cobrado entero al confirmar). Sin economía, la mesa no cobra dinero y una estructura con money: no se puede confirmar." },
+      { slug: "traders", requirement: "optional", note: "El dinero de los intercambios cuando no está RPGRoll-Economy. Sin ninguno de los dos solo funcionan los trueques." },
       { slug: "crates", requirement: "optional", note: "Acción MONEY de los lucky blocks. Sin economía, esa acción no paga nada." },
     ],
   },
@@ -220,6 +222,11 @@ export const addonDependencies: AddonDependencies[] = [
   { slug: "recipes", hard: ["RPGRoll-Lib"], soft: ["RPGRoll", "RPGRoll-Crafting", "RPGRoll-Items", "RPGRoll-Furniture", "RPGRoll-Extras"] },
   { slug: "machines", hard: ["RPGRoll-Lib"], soft: ["Vault", "GriefPrevention", "RPGRoll-Items", "RPGRoll-Crates", "SackResourcePack"] },
   { slug: "structures", hard: ["RPGRoll-Lib"], soft: ["SackResourcePack", "WorldEdit", "FastAsyncWorldEdit", "WorldGuard", "GriefPrevention", "Vault", "floodgate", "RPGRoll-Items", "RPGRoll-Furniture", "MythicMobs"] },
+  {
+    slug: "traders",
+    hard: ["RPGRoll-Lib"],
+    soft: ["SackResourcePack", "RPGRoll-Economy", "Vault", "RPGRoll-Items", "RPGRoll-NPCs", "RPGRoll-Mobs", "RPGRoll-Ascension", "RPGRoll-Quests", "RPGRoll-Crafting", "RPGRoll-Seasons", "RPGRoll-Dungeons", "RPGRoll-Structures", "FreeMinecraftModels", "PlaceholderAPI", "ItemsAdder", "Oraxen", "Nexo"],
+  },
   { slug: "worldforge", hard: [], soft: [] },
   {
     slug: "pass",

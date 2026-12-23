@@ -85,6 +85,9 @@ export const placeholders: PlaceholderInfo[] = [
   { name: "%rpgrolleffects_has_<id>%", description: "true/false: si tiene ese efecto.", expansion: "rpgrolleffects", slug: "rpgroll-effects" },
   { name: "%rpgrolleffects_time_<id>%", description: "Segundos que le quedan a ese efecto (0 si no lo tiene; -1 si es permanente).", expansion: "rpgrolleffects", slug: "rpgroll-effects" },
   { name: "%rpgrolleffects_stacks_<id>%", description: "Cargas de ese efecto (0 si no lo tiene).", expansion: "rpgrolleffects", slug: "rpgroll-effects" },
+  { name: "%rpgtraders_rep_<id>%", description: "Puntos de reputación con ese comerciante o facción.", expansion: "rpgtraders", slug: "traders" },
+  { name: "%rpgtraders_level_<id>%", description: "Nivel de reputación con ese comerciante o facción.", expansion: "rpgtraders", slug: "traders" },
+  { name: "%rpgtraders_contracts_active%", description: "Encargos en marcha.", expansion: "rpgtraders", slug: "traders" },
 ];
 
 /** Expansiones presentes, ordenadas alfabéticamente. */
