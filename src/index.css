@@ -225,6 +225,8 @@
 
   html {
     scroll-behavior: smooth;
+    /* Hueco de la barra superior para todas las anclas. No añadir scroll-margin
+       a los títulos: se sumaría a este. */
     scroll-padding-top: 7rem;
   }
 
@@ -378,12 +380,6 @@
   .prose-doc {
     font-size: 15px;
     line-height: 1.7;
-  }
-  .prose-doc h2 {
-    scroll-margin-top: 7rem;
-  }
-  .prose-doc h3 {
-    scroll-margin-top: 7rem;
   }
   .prose-doc p {
     @apply mb-4;

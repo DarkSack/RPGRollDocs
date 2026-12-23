@@ -23,7 +23,7 @@ export function SectionHeading({
     <Tag
       id={id}
       className={
-        "group scroll-mt-28 font-semibold tracking-tight " +
+        "group font-semibold tracking-tight " +
         (level === 2 ? "mb-4 mt-12 border-t pt-6 text-[22px] leading-snug" : "mb-2 mt-8 text-[16px]")
       }
       style={{ color: "var(--text)", borderColor: level === 2 ? "var(--line)" : "transparent" }}

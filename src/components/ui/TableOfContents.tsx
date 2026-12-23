@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { useI18n } from "../../i18n";
 import { ChevronDownIcon, ArrowUpIcon } from "../icons/Icon";
 
@@ -22,19 +22,18 @@ export function TableOfContents({ route, variant = "rail" }: { route: string; va
   const [headings, setHeadings] = useState<Heading[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
 
-  useEffect(() => {
-    const raf = requestAnimationFrame(() => {
-      const nodes = Array.from(document.querySelectorAll<HTMLElement>(".prose-doc h2[id], .prose-doc h3[id]"));
-      setHeadings(
-        nodes.map((el) => ({
-          id: el.id,
-          text: el.textContent?.replace(/#$/, "").trim() ?? "",
-          level: el.tagName === "H3" ? 3 : 2,
-        })),
-      );
-      setActiveId(nodes[0]?.id ?? null);
-    });
-    return () => cancelAnimationFrame(raf);
+  // Antes de pintar: la versión plegable va encima del contenido y, si
+  // apareciera después del salto a una sección, la empujaría hacia abajo.
+  useLayoutEffect(() => {
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>(".prose-doc h2[id], .prose-doc h3[id]"));
+    setHeadings(
+      nodes.map((el) => ({
+        id: el.id,
+        text: el.textContent?.replace(/#$/, "").trim() ?? "",
+        level: el.tagName === "H3" ? 3 : 2,
+      })),
+    );
+    setActiveId(nodes[0]?.id ?? null);
   }, [route, locale]);
 
   useEffect(() => {
