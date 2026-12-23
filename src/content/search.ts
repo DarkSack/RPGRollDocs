@@ -604,7 +604,7 @@ export const searchIndex: SearchEntry[] = [
   h("worldforge", "Regeneración de chunks — plan, confirmación, respaldo", "regeneracion"),
   h("worldforge", "Zonas protegidas", "zonas-protegidas"),
   h("worldforge", "Si el servidor se apaga a mitad — NEEDS_RECOVERY", "recuperacion"),
-  h("worldforge", "Menú /wf gui", "menu"),
+  h("worldforge", "Menú /wf gui — fondos dibujados con SackResourcePack", "menu"),
   h("worldforge", "Folia", "folia"),
   h("worldforge", "Comandos — /wf", "comandos"),
   h("worldforge", "Permisos", "permisos"),

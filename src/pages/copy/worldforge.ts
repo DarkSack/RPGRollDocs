@@ -7,7 +7,7 @@ const es = {
   intro:
     "Generación y administración de mundos: mundos vacíos, planos, vanilla o híbridos a partir de presets versionados; varios mundos a la vez como con Multiverse; terrenos al estilo Tectonic o Terralith (más altos, más llanos, continentes enormes, archipiélagos); menas y plantillas en los chunks nuevos; dimensiones nuevas por datapack; y regeneración de chunks con plan, confirmación, respaldo y recuperación. Todo desde comandos o desde un menú en el juego.",
 
-  versionTitle: "Versión 1.0.0",
+  versionTitle: "Versión 1.1.0",
   versionBody:
     "Todo lo que describe esta página está probado en un servidor real, en Paper 26.1.2 y en Folia 26.1.2, con jugadores de prueba conectados. Lo que no está probado lo dice {limits}.",
   limitsLink: "Límites",
@@ -18,7 +18,7 @@ const es = {
   foliaLink: "Folia",
   rJava: "Java",
   rDeps: "Dependencias",
-  rDepsVal: "Ninguna: SQLite y YAML vienen con Paper.",
+  rDepsVal: "Ninguna: SQLite y YAML vienen con Paper. SackResourcePack es opcional, solo para ver los menús dibujados.",
   noLibTitle: "No necesita RPGRoll-Lib",
   noLibBody:
     "WorldForge funciona solo: no depende de RPGRoll-Lib ni de RPGRoll. Puedes instalarlo en un servidor sin nada más de RPGRoll.",
@@ -200,6 +200,8 @@ const es = {
   menuTitle: "Menú",
   menuBody:
     "{cmd} abre mundos (cargar, descargar, inspeccionar, cambiar de preset, regenerar o proteger alrededor de ti), presets (validar, duplicar, semilla, publicar, exportar, crear mundo), regeneración (confirmar, cancelar, restaurar, aceptar), zonas protegidas y diagnóstico. Cada botón pide su permiso al pulsarlo, lo destructivo pide confirmación y, si otro admin cambia lo que estás viendo, el menú no guarda encima. Plantillas, dimensiones, terrenos, {worldImport} y {worldTp} van solo por comandos.",
+  menuArtBody:
+    "Con SackResourcePack instalado, los 13 menús llevan fondo e iconos dibujados: el arte viene en el jar y se registra solo. Tras instalar o actualizar, ejecuta {publish}; hasta entonces, y a quien no acepte el paquete, se le ven los menús de cofre normales. En Folia son siempre de cofre, porque SackResourcePack no carga ahí. {pack} en {config}: {empty} los deja siempre de cofre. Desde la 1.1.0; al actualizar desde la 1.0.0 no hace falta tocar la configuración.",
 
   foliaTitle: "Folia",
   foliaBody:
@@ -301,7 +303,7 @@ const en: WorldForgeCopy = {
   intro:
     "World generation and management: void, flat, vanilla or hybrid worlds from versioned presets; several worlds at once like with Multiverse; Tectonic- or Terralith-style terrains (taller, flatter, huge continents, archipelagos); ores and templates in new chunks; new dimensions via datapack; and chunk regeneration with a plan, confirmation, backup and recovery. All from commands or from an in-game menu.",
 
-  versionTitle: "Version 1.0.0",
+  versionTitle: "Version 1.1.0",
   versionBody:
     "Everything this page describes has been tested on a real server, on Paper 26.1.2 and on Folia 26.1.2, with test players connected. What is untested is listed under {limits}.",
   limitsLink: "Limits",
@@ -312,7 +314,7 @@ const en: WorldForgeCopy = {
   foliaLink: "Folia",
   rJava: "Java",
   rDeps: "Dependencies",
-  rDepsVal: "None: SQLite and YAML ship with Paper.",
+  rDepsVal: "None: SQLite and YAML ship with Paper. SackResourcePack is optional, only to show the drawn menus.",
   noLibTitle: "It does not need RPGRoll-Lib",
   noLibBody:
     "WorldForge works on its own: it does not depend on RPGRoll-Lib or RPGRoll. You can install it on a server with nothing else from RPGRoll.",
@@ -492,6 +494,8 @@ const en: WorldForgeCopy = {
   menuTitle: "Menu",
   menuBody:
     "{cmd} opens worlds (load, unload, inspect, change preset, regenerate or protect around you), presets (validate, duplicate, seed, publish, export, create world), regeneration (confirm, cancel, restore, accept), protected areas and diagnostics. Each button asks for its permission when pressed, destructive things ask for confirmation and, if another admin changes what you are looking at, the menu does not save over it. Templates, dimensions, terrains, {worldImport} and {worldTp} are command-only.",
+  menuArtBody:
+    "With SackResourcePack installed, the 13 menus have their own drawn background and icons: the art ships in the jar and registers itself. After installing or updating, run {publish}; until then, and for anyone who does not accept the pack, the regular chest menus are shown. On Folia they are always chest menus, because SackResourcePack does not load there. {pack} in {config}: {empty} always keeps the chest menus. Since 1.1.0; updating from 1.0.0 needs no configuration changes.",
 
   foliaTitle: "Folia",
   foliaBody:
@@ -591,7 +595,7 @@ const pt: WorldForgeCopy = {
   intro:
     "Geração e administração de mundos: mundos vazios, planos, vanilla ou híbridos a partir de presets versionados; vários mundos ao mesmo tempo como com o Multiverse; terrenos no estilo Tectonic ou Terralith (mais altos, mais planos, continentes enormes, arquipélagos); minérios e modelos nos chunks novos; dimensões novas por datapack; e regeneração de chunks com plano, confirmação, backup e recuperação. Tudo por comandos ou por um menu no jogo.",
 
-  versionTitle: "Versão 1.0.0",
+  versionTitle: "Versão 1.1.0",
   versionBody:
     "Tudo o que esta página descreve está testado num servidor real, no Paper 26.1.2 e no Folia 26.1.2, com jogadores de teste conectados. O que não está testado está em {limits}.",
   limitsLink: "Limites",
@@ -602,7 +606,7 @@ const pt: WorldForgeCopy = {
   foliaLink: "Folia",
   rJava: "Java",
   rDeps: "Dependências",
-  rDepsVal: "Nenhuma: SQLite e YAML vêm com o Paper.",
+  rDepsVal: "Nenhuma: SQLite e YAML vêm com o Paper. O SackResourcePack é opcional, só para ver os menus desenhados.",
   noLibTitle: "Não precisa do RPGRoll-Lib",
   noLibBody:
     "O WorldForge funciona sozinho: não depende do RPGRoll-Lib nem do RPGRoll. Você pode instalá-lo num servidor sem mais nada do RPGRoll.",
@@ -782,6 +786,8 @@ const pt: WorldForgeCopy = {
   menuTitle: "Menu",
   menuBody:
     "{cmd} abre mundos (carregar, descarregar, inspecionar, trocar de preset, regenerar ou proteger ao seu redor), presets (validar, duplicar, semente, publicar, exportar, criar mundo), regeneração (confirmar, cancelar, restaurar, aceitar), zonas protegidas e diagnóstico. Cada botão pede a sua permissão ao ser pressionado, o destrutivo pede confirmação e, se outro admin mudar o que você está vendo, o menu não salva por cima. Modelos, dimensões, terrenos, {worldImport} e {worldTp} são só por comandos.",
+  menuArtBody:
+    "Com o SackResourcePack instalado, os 13 menus têm fundo e ícones desenhados: a arte vem no jar e se registra sozinha. Depois de instalar ou atualizar, execute {publish}; até lá, e para quem não aceitar o pacote, aparecem os menus de baú normais. No Folia são sempre de baú, porque o SackResourcePack não carrega lá. {pack} no {config}: {empty} mantém sempre os de baú. Desde a 1.1.0; ao atualizar da 1.0.0 não é preciso mexer na configuração.",
 
   foliaTitle: "Folia",
   foliaBody:

@@ -451,6 +451,14 @@ export function WorldForge({ onNavigate }: { onNavigate: (slug: string) => void 
           worldTp: <code>world tp</code>,
         })}
       </p>
+      <p>
+        {fill(c.menuArtBody, {
+          publish: <Kbd>/srp publish</Kbd>,
+          pack: <code>menus.pack</code>,
+          config: <code>config.yml</code>,
+          empty: <code>""</code>,
+        })}
+      </p>
 
       <SectionHeading id="folia">{c.foliaTitle}</SectionHeading>
       <p>{fill(c.foliaBody, { build: <strong>{c.foliaBuild}</strong> })}</p>
