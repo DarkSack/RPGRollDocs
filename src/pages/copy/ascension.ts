@@ -101,7 +101,11 @@ const es = {
 
   guiTitle: "GUI: navegador y editor para los 10 tipos de contenido",
   guiBody:
-    "{cmd} abre un navegador gráfico con botón «Crear nuevo» para cada uno de los 10 tipos de esta página — {types} (por defecto, sin argumento, abre {def}). Clic sobre un ítem abre su editor: campos simples se editan con clic derecho/izquierdo o un prompt de chat; los mapas (stats, afinidades, resistencias, debilidades, reputación) usan una sintaxis compacta {syntax} por chat.",
+    "{cmd} abre un navegador gráfico con botón «Crear nuevo» para cada uno de los 10 tipos de esta página — {types} (por defecto, sin argumento, abre {def}). Clic sobre un ítem abre su editor: campos simples se editan con clic derecho/izquierdo o un prompt de chat; los mapas (stats, afinidades, resistencias, debilidades, reputación) usan una sintaxis compacta {syntax} por chat. El menú se cierra para que escribas y vuelve solo. El clic derecho vacía las listas, los mapas, la afinidad opuesta y la descripción del logro.",
+  guiMenusBody:
+    "Con SackResourcePack instalado, los 20 menús llevan su propio fondo dibujado: el arte viene en el jar y se registra solo. Tras instalar o actualizar, ejecuta {publish}; hasta entonces, y a quien no acepte el paquete, se le ven los menús de cofre normales. {pack} en {config}: {empty} los deja siempre de cofre. Desde la 1.1.10.",
+  guiSaveBody:
+    "Cada cambio se guarda al momento en el archivo del que se cargó el contenido, aunque no se llame como su id, y conserva su bloque {translations} y lo que solo se escribe a mano (rangos, criterios, recompensas).",
   guiWarnTitle: "El árbol de talentos no tiene grilla visual",
   guiWarnBody:
     "{cls} edita sus talentos con una línea de chat compacta ({syntax}) en vez de un editor de árbol — igual que el constructor web de esta página, que directamente no lo expone y te manda a copiar un ejemplo YAML a mano para esa parte.",
@@ -290,7 +294,11 @@ const en: AscensionCopy = {
 
   guiTitle: "GUI: browser and editor for the 10 content types",
   guiBody:
-    "{cmd} opens a graphical browser with a “Create new” button for each of this page's 10 types — {types} (by default, with no argument, it opens {def}). Clicking an item opens its editor: simple fields are edited with a right/left click or a chat prompt; the maps (stats, affinities, resistances, weaknesses, reputation) use a compact {syntax} syntax in chat.",
+    "{cmd} opens a graphical browser with a “Create new” button for each of this page's 10 types — {types} (by default, with no argument, it opens {def}). Clicking an item opens its editor: simple fields are edited with a right/left click or a chat prompt; the maps (stats, affinities, resistances, weaknesses, reputation) use a compact {syntax} syntax in chat. The menu closes so you can type and comes back by itself. Right-click clears the lists, the maps, the opposing affinity and the achievement description.",
+  guiMenusBody:
+    "With SackResourcePack installed, the 20 menus have their own drawn background: the art ships in the jar and registers itself. After installing or updating, run {publish}; until then, and for anyone who does not accept the pack, the regular chest menus are shown. {pack} in {config}: {empty} always keeps the chest menus. Since 1.1.10.",
+  guiSaveBody:
+    "Every change is saved right away to the file the content was loaded from, even if it is not named after its id, and keeps its {translations} block and whatever is only written by hand (ranks, criteria, rewards).",
   guiWarnTitle: "The talent tree has no visual grid",
   guiWarnBody:
     "{cls} edits its talents with a compact chat line ({syntax}) instead of a tree editor — just like this page's web builder, which does not expose it at all and sends you to copy a YAML example by hand for that part.",
@@ -476,7 +484,11 @@ const pt: AscensionCopy = {
 
   guiTitle: "GUI: navegador e editor para os 10 tipos de conteúdo",
   guiBody:
-    "{cmd} abre um navegador gráfico com botão «Criar novo» para cada um dos 10 tipos desta página — {types} (por padrão, sem argumento, abre {def}). Clique sobre um item abre o editor dele: campos simples são editados com clique direito/esquerdo ou um prompt de chat; os mapas (stats, afinidades, resistências, fraquezas, reputação) usam uma sintaxe compacta {syntax} pelo chat.",
+    "{cmd} abre um navegador gráfico com botão «Criar novo» para cada um dos 10 tipos desta página — {types} (por padrão, sem argumento, abre {def}). Clique sobre um item abre o editor dele: campos simples são editados com clique direito/esquerdo ou um prompt de chat; os mapas (stats, afinidades, resistências, fraquezas, reputação) usam uma sintaxe compacta {syntax} pelo chat. O menu se fecha para você escrever e volta sozinho. O clique direito esvazia as listas, os mapas, a afinidade oposta e a descrição da conquista.",
+  guiMenusBody:
+    "Com o SackResourcePack instalado, os 20 menus têm seu próprio fundo desenhado: a arte vem no jar e se registra sozinha. Depois de instalar ou atualizar, execute {publish}; até lá, e para quem não aceitar o pacote, aparecem os menus de baú normais. {pack} no {config}: {empty} mantém sempre os de baú. Desde a 1.1.10.",
+  guiSaveBody:
+    "Cada mudança é salva na hora no arquivo de onde o conteúdo foi carregado, mesmo que não tenha o nome do id, e mantém seu bloco {translations} e o que só se escreve à mão (patentes, critérios, recompensas).",
   guiWarnTitle: "A árvore de talentos não tem grade visual",
   guiWarnBody:
     "{cls} edita os seus talentos com uma linha de chat compacta ({syntax}) em vez de um editor de árvore — igual ao construtor web desta página, que diretamente não o expõe e manda você copiar um exemplo YAML à mão para essa parte.",

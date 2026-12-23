@@ -16,6 +16,7 @@ import {
 } from "../components/ui";
 import { useI18n, fill } from "../i18n";
 import { ASCENSION_COPY, type AscensionCopy } from "./copy/ascension";
+import { LibMinima } from "./LibMinima";
 
 const mono = "font-mono text-xs";
 
@@ -140,7 +141,8 @@ export function Ascension({ onNavigate }: { onNavigate: (slug: string) => void }
       </Callout>
 
       <SectionHeading id="requisitos">{c.reqTitle}</SectionHeading>
-      <CodeBlock language="yaml" code={"depend: [RPGRoll-Lib, RPGRoll]\nsoftdepend: [RPGRoll-Enchantments, RPGRoll-Quests, RPGRoll-Mobs, RPGRoll-Items, Vault, PlaceholderAPI]"} />
+      <CodeBlock language="yaml" code={"depend: [RPGRoll-Lib, RPGRoll]\nsoftdepend: [SackResourcePack, RPGRoll-Enchantments, RPGRoll-Quests, RPGRoll-Mobs, RPGRoll-Items, Vault, PlaceholderAPI]"} />
+      <LibMinima version="1.1.10" />
       <p>{c.reqBody}</p>
 
       <SectionHeading id="race-evolution">{c.raceTitle}</SectionHeading>
@@ -343,7 +345,7 @@ export function Ascension({ onNavigate }: { onNavigate: (slug: string) => void }
 
       <Callout tone="tip" title={c.specRefTitle}>
         {fill(c.specRefBody, {
-          file: <code>specializations/reference_full.yml</code>,
+          file: <code>specializations/_reference_full.yml</code>,
           fields: (
             <>
               <code>requirements.prestige</code>, <code>requirements.completed-quests</code>,{" "}
@@ -653,6 +655,15 @@ export function Ascension({ onNavigate }: { onNavigate: (slug: string) => void }
           syntax: <code>clave=valor,clave2=valor2</code>,
         })}
       </p>
+      <p>
+        {fill(c.guiMenusBody, {
+          publish: <Kbd>/srp publish</Kbd>,
+          pack: <code>menus.pack</code>,
+          config: <code>config.yml</code>,
+          empty: <code>""</code>,
+        })}
+      </p>
+      <p>{fill(c.guiSaveBody, { translations: <code>translations</code> })}</p>
       <Callout tone="warning" title={c.guiWarnTitle}>
         {fill(c.guiWarnBody, {
           cls: <code>ClassSpecialization</code>,
