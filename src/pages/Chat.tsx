@@ -17,6 +17,7 @@ import {
 import { placeholders } from "../content/placeholders";
 import { useI18n, fill, localizedPlaceholder } from "../i18n";
 import { ADDONS_A_COPY, type AddonsACopy } from "./copy/addonsA";
+import { LibMinima } from "./LibMinima";
 import { Novedades119 } from "./Novedades119";
 
 type ChatCopy = AddonsACopy["chat"];
@@ -111,7 +112,8 @@ export function Chat({ onNavigate }: { onNavigate: (slug: string) => void }) {
       </PageHeader>
 
       <SectionHeading id="requisitos">{c.reqTitle}</SectionHeading>
-      <CodeBlock language="yaml" code={"depend: [RPGRoll-Lib]\nsoftdepend: [RPGRoll, RPGRoll-Guilds, PlaceholderAPI]"} />
+      <CodeBlock language="yaml" code={"depend: [RPGRoll-Lib]\nsoftdepend: [SackResourcePack, RPGRoll, RPGRoll-Guilds, PlaceholderAPI]"} />
+      <LibMinima version="1.1.12" />
       <p>{fill(c.reqBody, { guild: <code>scope: GUILD</code>, team: <code>scope: TEAM</code> })}</p>
 
       <SectionHeading id="canales">{c.channelsTitle}</SectionHeading>
@@ -262,6 +264,15 @@ export function Chat({ onNavigate }: { onNavigate: (slug: string) => void }) {
           browser: <Kbd>{"/chatadmin browser [channel|language|role|emote]"}</Kbd>,
           channel: <code>channel</code>,
           editor: <Kbd>{"/chatadmin editor <canal>"}</Kbd>,
+        })}
+      </p>
+      <p>{fill(c.guiEditBody, { message: <code>{"{message}"}</code>, translations: <code>translations</code> })}</p>
+      <p>
+        {fill(c.guiMenusBody, {
+          publish: <Kbd>/srp publish</Kbd>,
+          pack: <code>menus.pack</code>,
+          config: <code>config.yml</code>,
+          empty: <code>""</code>,
         })}
       </p>
 

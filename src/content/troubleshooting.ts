@@ -38,11 +38,11 @@ export const diagnostics: Diagnostic[] = [
     id: "lib-vieja",
     symptom: "Un addon dice «necesita RPGRoll-Lib 1.1.16 o más; hay …» y se desactiva",
     causes: [
-      "La RPGRoll-Lib del servidor es anterior a la que pide el addon. Desde Dungeons 1.4.1, Structures 1.3.7, Extras 1.1.13, Guilds 1.1.13, Items 1.1.14, Machines 1.1.14, Pass 1.1.12, Quests 1.1.12, NPCs 1.1.11, Mobs 1.8.0, Effects 1.1.10, Ascension 1.1.10 y Seasons 1.1.10 hace falta la 1.1.16.",
+      "La RPGRoll-Lib del servidor es anterior a la que pide el addon. Desde Dungeons 1.4.1, Structures 1.3.7, Extras 1.1.13, Guilds 1.1.13, Items 1.1.14, Machines 1.1.14, Pass 1.1.12, Quests 1.1.12, NPCs 1.1.11, Mobs 1.8.0, Effects 1.1.10, Ascension 1.1.10, Seasons 1.1.10 y Chat 1.1.12 hace falta la 1.1.16.",
       "Hay dos jars de RPGRoll-Lib en plugins/ y arranca el viejo.",
     ],
     fix: "Bajá la última RPGRoll-Lib (gratis, sin licencia) de https://shop.sackito.online/api/rpgroll-lib, borrá la vieja de plugins/ y reiniciá. Si tenés la 1.1.15, cambiala aunque no salga el aviso: con ella se podían poner muebles o crear warps en territorios ajenos.",
-    slugs: ["dungeons", "structures", "extras", "guilds", "items", "machines", "pass", "quests", "npcs", "rpgroll-effects", "ascension", "seasons"],
+    slugs: ["dungeons", "structures", "extras", "guilds", "items", "machines", "pass", "quests", "npcs", "rpgroll-effects", "ascension", "seasons", "chat"],
   },
   {
     id: "licencia-mal-empaquetada",

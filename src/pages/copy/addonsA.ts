@@ -103,6 +103,10 @@ const es = {
     guiTitle: "GUI: navegador y editor para los 4 tipos de contenido",
     guiBody:
       "{browser} (por defecto {channel}) abre un navegador con botón “Crear nuevo” para cada uno de los 4 tipos de esta página. {editor} abre el editor de un canal existente directamente (sin pasar por el navegador) — no hay atajo equivalente para language/role/emote, esos siempre se editan desde su navegador.",
+    guiEditBody:
+      "El menú se cierra para que escribas en el chat y vuelve solo. El clic derecho vacía los campos opcionales, y un valor mal escrito avisa sin cambiar nada; el formato de un canal tiene que llevar {message}. Cada cambio se guarda al momento en el archivo del que se cargó el contenido, aunque no se llame como su id, y conserva su bloque {translations}.",
+    guiMenusBody:
+      "Con SackResourcePack instalado, los 8 menús llevan su propio fondo dibujado: el arte viene en el jar y se registra solo. Tras instalar o actualizar, ejecuta {publish}; hasta entonces, y a quien no acepte el paquete, se le ven los menús de cofre normales. {pack} en {config}: {empty} los deja siempre de cofre. Desde la 1.1.12.",
 
     playerCmdTitle: "Comandos de jugador",
     adminCmdTitle: "Comandos de administrador",
@@ -258,6 +262,10 @@ const en: AddonsACopy = {
     guiTitle: "GUI: browser and editor for the 4 content types",
     guiBody:
       "{browser} (defaults to {channel}) opens a browser with a “Create new” button for each of the 4 types on this page. {editor} opens an existing channel's editor directly (skipping the browser) — there is no equivalent shortcut for language/role/emote, those are always edited from their browser.",
+    guiEditBody:
+      "The menu closes so you can type in chat and comes back by itself. Right-click clears the optional fields, and a mistyped value shows a warning and changes nothing; a channel format must contain {message}. Every change is saved right away to the file the content was loaded from, even if it is not named after its id, and keeps its {translations} block.",
+    guiMenusBody:
+      "With SackResourcePack installed, the 8 menus have their own drawn background: the art ships in the jar and registers itself. After installing or updating, run {publish}; until then, and for anyone who does not accept the pack, the regular chest menus are shown. {pack} in {config}: {empty} always keeps the chest menus. Since 1.1.12.",
 
     playerCmdTitle: "Player commands",
     adminCmdTitle: "Admin commands",
@@ -411,6 +419,10 @@ const pt: AddonsACopy = {
     guiTitle: "GUI: navegador e editor para os 4 tipos de conteúdo",
     guiBody:
       "{browser} (por padrão {channel}) abre um navegador com botão “Criar novo” para cada um dos 4 tipos desta página. {editor} abre o editor de um canal existente diretamente (sem passar pelo navegador) — não há atalho equivalente para language/role/emote, esses sempre se editam a partir do seu navegador.",
+    guiEditBody:
+      "O menu se fecha para você escrever no chat e volta sozinho. O clique direito esvazia os campos opcionais, e um valor mal escrito avisa sem mudar nada; o formato de um canal precisa ter {message}. Cada mudança é salva na hora no arquivo de onde o conteúdo foi carregado, mesmo que não tenha o nome do id, e mantém seu bloco {translations}.",
+    guiMenusBody:
+      "Com o SackResourcePack instalado, os 8 menus têm seu próprio fundo desenhado: a arte vem no jar e se registra sozinha. Depois de instalar ou atualizar, execute {publish}; até lá, e para quem não aceitar o pacote, aparecem os menus de baú normais. {pack} no {config}: {empty} mantém sempre os de baú. Desde a 1.1.12.",
 
     playerCmdTitle: "Comandos de jogador",
     adminCmdTitle: "Comandos de administrador",
