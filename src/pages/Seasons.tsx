@@ -18,6 +18,7 @@ import { pageTitle } from "../content/nav";
 import { pagePath } from "../content/seo";
 import { useI18n, fill, localizedPageLabel, localizedCaveatTitle, localizedCaveatBody } from "../i18n";
 import { ADDONS_C_COPY, type AddonsCCopy } from "./copy/addonsC";
+import { LibMinima } from "./LibMinima";
 
 type SeasonsCopy = AddonsCCopy["seasons"];
 
@@ -91,9 +92,10 @@ export function Seasons({
       <CodeBlock
         language="yaml"
         code={
-          "depend: [RPGRoll-Lib]\nsoftdepend: [RPGRoll, RPGRoll-FX, RPGRoll-Effects, RPGRoll-Mobs]"
+          "depend: [RPGRoll-Lib]\nsoftdepend: [SackResourcePack, RPGRoll, RPGRoll-FX, RPGRoll-Effects, RPGRoll-Mobs]"
         }
       />
+      <LibMinima version="1.1.10" />
       <p>
         {fill(c.reqBody1, {
           mobMods: (
@@ -349,6 +351,15 @@ export function Seasons({
       <p>
         {fill(c.guiBody, { browser: <Kbd>/seasonsadmin browser</Kbd> })}
       </p>
+      <p>
+        {fill(c.guiMenusBody, {
+          publish: <Kbd>/srp publish</Kbd>,
+          pack: <code>menus.pack</code>,
+          config: <code>config.yml</code>,
+          empty: <code>""</code>,
+        })}
+      </p>
+      <p>{fill(c.guiSaveBody, { translations: <code>translations</code> })}</p>
 
       <SectionHeading id="api">{c.apiTitle}</SectionHeading>
       <CodeBlock

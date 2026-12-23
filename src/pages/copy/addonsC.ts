@@ -190,7 +190,11 @@ const es = {
 
     guiTitle: "GUI: Season Studio",
     guiBody:
-      "{browser} abre un hub que enlaza a 4 navegadores — Calendarios, Estaciones, Eventos Mundiales y Regiones. El editor de una estación agrupa identidad/duración/clima/tags/modificadores de bioma/vegetación/eventos elegibles en un solo hub vía chat, y separa subestaciones y mobs de temporada en sus propias pantallas (listas con alta/baja).",
+      "{browser} abre un hub que enlaza a 4 navegadores — Calendarios, Estaciones, Eventos Mundiales y Regiones. El editor de una estación agrupa identidad/duración/clima/tags/modificadores de bioma/vegetación/eventos elegibles en un solo hub vía chat, y separa subestaciones y mobs de temporada en sus propias pantallas (listas con alta/baja). El menú se cierra para que escribas y vuelve solo. El clic derecho vacía los campos opcionales, y un valor mal escrito avisa sin cambiar nada.",
+    guiMenusBody:
+      "Con SackResourcePack instalado, los 12 menús llevan su propio fondo dibujado: el arte viene en el jar y se registra solo. Tras instalar o actualizar, ejecuta {publish}; hasta entonces, y a quien no acepte el paquete, se le ven los menús de cofre normales. {pack} en {config}: {empty} los deja siempre de cofre. Desde la 1.1.10.",
+    guiSaveBody:
+      "Cada cambio se guarda al momento en el archivo del que se cargó el contenido, aunque no se llame como su id, y conserva su bloque {translations}.",
 
     apiTitle: "API para addons — SeasonsAPI",
     apiTipTitle: "isSeasonAllowed no sabe nada de cultivos ni peces",
@@ -399,7 +403,11 @@ const en: AddonsCCopy = {
 
     guiTitle: "GUI: Season Studio",
     guiBody:
-      "{browser} opens a hub linking to 4 browsers — Calendars, Seasons, World Events and Regions. A season's editor groups identity/duration/weather/tags/biome modifiers/vegetation/eligible events into a single chat-driven hub, and splits sub-seasons and seasonal mobs into their own screens (lists with add/remove).",
+      "{browser} opens a hub linking to 4 browsers — Calendars, Seasons, World Events and Regions. A season's editor groups identity/duration/weather/tags/biome modifiers/vegetation/eligible events into a single chat-driven hub, and splits sub-seasons and seasonal mobs into their own screens (lists with add/remove). The menu closes so you can type and comes back by itself. Right-click clears the optional fields, and a mistyped value shows a warning and changes nothing.",
+    guiMenusBody:
+      "With SackResourcePack installed, the 12 menus have their own drawn background: the art ships in the jar and registers itself. After installing or updating, run {publish}; until then, and for anyone who does not accept the pack, the regular chest menus are shown. {pack} in {config}: {empty} always keeps the chest menus. Since 1.1.10.",
+    guiSaveBody:
+      "Every change is saved right away to the file the content was loaded from, even if it is not named after its id, and keeps its {translations} block.",
 
     apiTitle: "Addon API — SeasonsAPI",
     apiTipTitle: "isSeasonAllowed knows nothing about crops or fish",
@@ -606,7 +614,11 @@ const pt: AddonsCCopy = {
 
     guiTitle: "GUI: Season Studio",
     guiBody:
-      "{browser} abre um hub que liga a 4 navegadores — Calendários, Estações, Eventos Mundiais e Regiões. O editor de uma estação agrupa identidade/duração/clima/tags/modificadores de bioma/vegetação/eventos elegíveis num só hub via chat, e separa subestações e mobs de temporada nas suas próprias telas (listas com inclusão/remoção).",
+      "{browser} abre um hub que liga a 4 navegadores — Calendários, Estações, Eventos Mundiais e Regiões. O editor de uma estação agrupa identidade/duração/clima/tags/modificadores de bioma/vegetação/eventos elegíveis num só hub via chat, e separa subestações e mobs de temporada nas suas próprias telas (listas com inclusão/remoção). O menu se fecha para você escrever e volta sozinho. O clique direito esvazia os campos opcionais, e um valor mal escrito avisa sem mudar nada.",
+    guiMenusBody:
+      "Com o SackResourcePack instalado, os 12 menus têm seu próprio fundo desenhado: a arte vem no jar e se registra sozinha. Depois de instalar ou atualizar, execute {publish}; até lá, e para quem não aceitar o pacote, aparecem os menus de baú normais. {pack} no {config}: {empty} mantém sempre os de baú. Desde a 1.1.10.",
+    guiSaveBody:
+      "Cada mudança é salva na hora no arquivo de onde o conteúdo foi carregado, mesmo que não tenha o nome do id, e mantém seu bloco {translations}.",
 
     apiTitle: "API para addons — SeasonsAPI",
     apiTipTitle: "isSeasonAllowed não sabe nada de plantações nem peixes",
