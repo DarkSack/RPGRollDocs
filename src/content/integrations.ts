@@ -212,7 +212,7 @@ export const addonDependencies: AddonDependencies[] = [
   },
   { slug: "economy", hard: ["RPGRoll-Lib"], soft: ["SackResourcePack", "RPGRoll", "Vault", "PlaceholderAPI", "RPGRoll-Guilds", "RPGRoll-Seasons", "RPGRoll-Items", "RPGRoll-Enchantments", "RPGRoll-Furniture", "RPGRoll-Machines"] },
   { slug: "crafting", hard: ["RPGRoll-Lib"], soft: ["RPGRoll", "RPGRoll-Items", "RPGRoll-Economy", "RPGRoll-Guilds", "RPGRoll-Seasons", "SackResourcePack"] },
-  { slug: "tab", hard: ["RPGRoll-Lib"], soft: ["RPGRoll", "ProtocolLib", "PlaceholderAPI"] },
+  { slug: "tab", hard: ["RPGRoll-Lib"], soft: ["RPGRoll", "ProtocolLib", "PlaceholderAPI", "SackResourcePack"] },
   { slug: "extras", hard: ["RPGRoll-Lib"], soft: ["SackResourcePack", "RPGRoll", "RPGRoll-TAB", "RPGRoll-Seasons", "RPGRoll-Items", "PlaceholderAPI", "Vault"] },
   {
     slug: "traps",
@@ -220,7 +220,7 @@ export const addonDependencies: AddonDependencies[] = [
     soft: ["RPGRoll", "RPGRoll-Items", "RPGRoll-Effects", "RPGRoll-Mobs", "RPGRoll-FX", "RPGRoll-Guilds", "PlaceholderAPI", "SackResourcePack"],
   },
   { slug: "furniture", hard: ["RPGRoll-Lib"], soft: ["SackResourcePack", "Vault"] },
-  { slug: "recipes", hard: ["RPGRoll-Lib"], soft: ["RPGRoll", "RPGRoll-Crafting", "RPGRoll-Items", "RPGRoll-Furniture", "RPGRoll-Extras"] },
+  { slug: "recipes", hard: ["RPGRoll-Lib"], soft: ["RPGRoll", "RPGRoll-Crafting", "RPGRoll-Items", "RPGRoll-Furniture", "RPGRoll-Extras", "SackResourcePack"] },
   { slug: "machines", hard: ["RPGRoll-Lib"], soft: ["Vault", "GriefPrevention", "RPGRoll-Items", "RPGRoll-Crates", "SackResourcePack"] },
   { slug: "structures", hard: ["RPGRoll-Lib"], soft: ["SackResourcePack", "WorldEdit", "FastAsyncWorldEdit", "WorldGuard", "GriefPrevention", "Vault", "floodgate", "RPGRoll-Items", "RPGRoll-Furniture", "MythicMobs"] },
   {
@@ -233,7 +233,7 @@ export const addonDependencies: AddonDependencies[] = [
   {
     slug: "pass",
     hard: ["RPGRoll-Lib"],
-    soft: ["RPGRoll", "RPGRoll-Quests", "RPGRoll-Mobs", "RPGRoll-Crates", "RPGRoll-Items", "Votifier", "Vault"],
+    soft: ["RPGRoll", "RPGRoll-Quests", "RPGRoll-Mobs", "RPGRoll-Crates", "RPGRoll-Items", "Votifier", "Vault", "SackResourcePack"],
   },
   // SackResourcePack es un pipeline independiente: no depende de RPGRoll; solo
   // arranca después de FreeMinecraftModels si está.

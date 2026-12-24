@@ -15,6 +15,8 @@ import {
 import type { ReactNode } from "react";
 import { useI18n, fill } from "../i18n";
 import { EMOTES_COPY } from "./copy/emotes";
+import { LibMinima } from "./LibMinima";
+import { MenusDibujados } from "./MenusDibujados";
 
 const EMOTE_YAML =
   "id: saludar                 # opcional: si falta, se usa el nombre del archivo\n" +
@@ -88,7 +90,7 @@ export function Emotes({ onNavigate }: { onNavigate: (slug: string) => void }) {
     ["magic.enabled", "true", c.cfMagic],
     ["magic.cast.default / magic.channel.default", "conjurar / canalizar", c.cfDefaults],
     ["magic.cast.schools / magic.channel.schools", c.vEmpty, c.cfSchools],
-    ["menus.pack", c.vEmpty, c.cfMenus],
+    ["menus.pack", "auto", c.cfMenus],
     ["resource-pack.register-in-sackresourcepack", "true", c.cfSrp],
   ];
 
@@ -108,6 +110,8 @@ export function Emotes({ onNavigate }: { onNavigate: (slug: string) => void }) {
           magic: <strong>RPGRoll-Magic</strong>,
         })}
       </p>
+      <LibMinima version="1.1.13" />
+      <MenusDibujados module="emotes" version="1.1.13" />
       <Callout tone="warning">{c.reqJava}</Callout>
 
       <SectionHeading id="instalacion">{c.installTitle}</SectionHeading>

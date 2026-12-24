@@ -16,6 +16,8 @@ import type { ReactNode } from "react";
 import { useI18n, fill } from "../i18n";
 import { RECIPES_COPY } from "./copy/recipes";
 import { Novedades119 } from "./Novedades119";
+import { LibMinima } from "./LibMinima";
+import { MenusDibujados } from "./MenusDibujados";
 
 const EXTRA_YAML =
   'source: "MiPlugin"                   # nombre del origen (por defecto, el del archivo)\n' +
@@ -118,9 +120,11 @@ export function Recipes({ onNavigate }: { onNavigate: (slug: string) => void }) 
       <SectionHeading id="requisitos">{c.reqTitle}</SectionHeading>
       <CodeBlock
         language="yaml"
-        code={"depend: [RPGRoll-Lib]\nsoftdepend: [RPGRoll, RPGRoll-Crafting, RPGRoll-Items, RPGRoll-Furniture, RPGRoll-Extras]"}
+        code={"depend: [RPGRoll-Lib]\nsoftdepend: [RPGRoll, RPGRoll-Crafting, RPGRoll-Items, RPGRoll-Furniture, RPGRoll-Extras, SackResourcePack]"}
       />
       <p>{fill(c.reqBody, { lib: <strong>RPGRoll-Lib</strong>, soft: <code>softdepend</code> })}</p>
+      <LibMinima version="1.1.10" />
+      <MenusDibujados module="recipes" version="1.1.10" />
 
       <SectionHeading id="que-lee">{c.readsTitle}</SectionHeading>
       <p>{c.readsLead}</p>

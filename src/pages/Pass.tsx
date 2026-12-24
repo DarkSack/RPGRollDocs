@@ -16,6 +16,7 @@ import { useI18n, fill } from "../i18n";
 import { PASS_COPY } from "./copy/pass";
 import { Novedades119 } from "./Novedades119";
 import { LibMinima } from "./LibMinima";
+import { MenusDibujados } from "./MenusDibujados";
 
 export function Pass({ onNavigate }: { onNavigate: (slug: string) => void }) {
   const { locale } = useI18n();
@@ -66,7 +67,7 @@ export function Pass({ onNavigate }: { onNavigate: (slug: string) => void }) {
       <CodeBlock
         language="yaml"
         code={
-          "depend: [RPGRoll-Lib]\nsoftdepend: [RPGRoll, RPGRoll-Quests, RPGRoll-Mobs, RPGRoll-Crates, RPGRoll-Items, Votifier, Vault]"
+          "depend: [RPGRoll-Lib]\nsoftdepend: [RPGRoll, RPGRoll-Quests, RPGRoll-Mobs, RPGRoll-Crates, RPGRoll-Items, Votifier, Vault, SackResourcePack]"
         }
       />
       <p>
@@ -80,6 +81,7 @@ export function Pass({ onNavigate }: { onNavigate: (slug: string) => void }) {
         })}
       </p>
       <LibMinima version="1.1.12" />
+      <MenusDibujados module="pass" version="1.1.13" />
 
       <SectionHeading id="como-funciona">{c.howTitle}</SectionHeading>
       <p>{fill(c.howBody1, { xp: <code>xp-per-level</code> })}</p>

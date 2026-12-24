@@ -16,6 +16,8 @@ import {
 import { useI18n, fill } from "../i18n";
 import { TAB_COPY, type TabCopy } from "./copy/tab";
 import { Novedades119 } from "./Novedades119";
+import { LibMinima } from "./LibMinima";
+import { MenusDibujados } from "./MenusDibujados";
 
 const profileFields = (c: TabCopy): YamlField[] => [
   { key: "id", label: c.pfId, type: "string", default: "nuevo_perfil", placeholder: "default" },
@@ -50,7 +52,7 @@ export function Tab({ onNavigate }: { onNavigate: (slug: string) => void }) {
       </PageHeader>
 
       <SectionHeading id="requisitos">{c.reqTitle}</SectionHeading>
-      <CodeBlock language="yaml" code={"depend: [RPGRoll-Lib]\nsoftdepend: [RPGRoll, ProtocolLib, PlaceholderAPI]"} />
+      <CodeBlock language="yaml" code={"depend: [RPGRoll-Lib]\nsoftdepend: [RPGRoll, ProtocolLib, PlaceholderAPI, SackResourcePack]"} />
       <p>
         {fill(c.reqBody, {
           indep: <em>{c.indepWord}</em>,
@@ -62,6 +64,8 @@ export function Tab({ onNavigate }: { onNavigate: (slug: string) => void }) {
           ext: <code>{"%addon_x%"}</code>,
         })}
       </p>
+      <LibMinima version="1.1.13" />
+      <MenusDibujados module="tab" version="1.1.13" />
 
       <SectionHeading id="filosofia">{c.philTitle}</SectionHeading>
       <p>

@@ -17,6 +17,7 @@ import { useI18n, fill } from "../i18n";
 import { MACHINES_COPY } from "./copy/machines";
 import { Novedades119 } from "./Novedades119";
 import { LibMinima } from "./LibMinima";
+import { MenusDibujados } from "./MenusDibujados";
 
 const FURNACE_YAML =
   "tiers:\n" +
@@ -122,6 +123,7 @@ export function Machines({ onNavigate }: { onNavigate: (slug: string) => void })
         })}
       </p>
       <LibMinima version="1.1.14" />
+      <MenusDibujados module="machines" version="1.1.17" />
 
       <SectionHeading id="hornos">{c.furnTitle}</SectionHeading>
       <p>{fill(c.furnLead, { sneak })}</p>
