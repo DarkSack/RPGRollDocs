@@ -22,6 +22,7 @@ const es = {
   rSeasons:
     "Integración activa: modificadores de precio de mercado por estación (ver «Economías regionales» más abajo).",
   rFurniture: "Líneas {furniture} de la tienda del servidor (ver «Tienda del servidor»).",
+  rPack: "Dibujos de los menús (ver «GUI: Economy Studio»).",
 
   currTitle: "Monedas",
   currBody:
@@ -142,7 +143,7 @@ const es = {
 
   compTitle: "Empresas",
   compBody:
-    "Un jugador puede fundar una {company}, que crea automáticamente su propia cuenta bancaria de tesorería. El dueño (o un {manager}) puede contratar empleados con un salario cada uno, depositar/retirar de la tesorería, y pagar todos los salarios pendientes con un solo clic. No incluye acciones ni bolsa de valores en esta versión.",
+    "Un jugador puede fundar una {company}, que crea automáticamente su propia cuenta bancaria de tesorería. El dueño (o un {manager}) puede contratar empleados con un salario cada uno, depositar/retirar de la tesorería, y pagar todos los salarios pendientes con un solo clic. Un empleado no puede contratar, despedir ni pagar, y al dueño no lo contrata ni lo despide nadie (desde la 1.1.11). No incluye acciones ni bolsa de valores en esta versión.",
 
   taxTitle: "Impuestos",
   taxBody:
@@ -176,6 +177,8 @@ const es = {
   guiTitle: "GUI: Economy Studio",
   guiBody:
     "{browser} abre un hub que enlaza a 3 navegadores de contenido (Monedas, Mercado, Impuestos). Del lado del jugador, {bank}, {shop}, {auction} y {company} abren sus propias GUIs — depósitos/retiros y montos siempre se piden por chat (mismo patrón de {prompt} que el resto del ecosistema), no hay un teclado numérico en inventario.",
+  guiArt:
+    "Con SackResourcePack instalado, los 21 menús (tienda del servidor, tiendas de jugadores, subastas, banco, empresas, comprador y Economy Studio) llevan su propio fondo dibujado: el arte viene en el jar y se registra solo. Al actualizar desde una versión anterior a la 1.1.11, pon {pack} en {config} a {auto} (el archivo que ya tenías lo trae vacío), reinicia y ejecuta {publish}; hasta entonces, y a quien no acepte el paquete, se le ven los menús de cofre normales. {empty} los deja siempre de cofre. Si usas un paquete tuyo, tiene que traer todos los fondos y modelos de {assets}.",
 
   apiTitle: "API para addons — EconomyAPI",
   apiBody:
@@ -287,6 +290,7 @@ const en: EconomyCopy = {
   rSeasons:
     "Active integration: market price modifiers per season (see “Regional economies” further down).",
   rFurniture: "{furniture} lines of the server shop (see “Server shop”).",
+  rPack: "Drawn menus (see “GUI: Economy Studio”).",
 
   currTitle: "Currencies",
   currBody:
@@ -407,7 +411,7 @@ const en: EconomyCopy = {
 
   compTitle: "Companies",
   compBody:
-    "A player can found a {company}, which automatically creates its own treasury bank account. The owner (or a {manager}) can hire employees each with a salary, deposit/withdraw from the treasury, and pay every pending salary with a single click. It does not include shares or a stock market in this version.",
+    "A player can found a {company}, which automatically creates its own treasury bank account. The owner (or a {manager}) can hire employees each with a salary, deposit/withdraw from the treasury, and pay every pending salary with a single click. An employee cannot hire, fire or pay, and nobody can hire or fire the owner (since 1.1.11). It does not include shares or a stock market in this version.",
 
   taxTitle: "Taxes",
   taxBody:
@@ -441,6 +445,8 @@ const en: EconomyCopy = {
   guiTitle: "GUI: Economy Studio",
   guiBody:
     "{browser} opens a hub linking to 3 content browsers (Currencies, Market, Taxes). On the player's side, {bank}, {shop}, {auction} and {company} open their own GUIs — deposits/withdrawals and amounts are always asked for in chat (the same {prompt} pattern as the rest of the ecosystem), there is no numeric keypad in an inventory.",
+  guiArt:
+    "With SackResourcePack installed, all 21 menus (server shop, player shops, auctions, bank, companies, buyer and Economy Studio) have their own drawn background: the art ships in the jar and registers itself. When updating from a version older than 1.1.11, set {pack} in {config} to {auto} (the file you already have leaves it empty), restart and run {publish}; until then, and for anyone who does not accept the pack, the regular chest menus are shown. {empty} always keeps the chest menus. If you use your own pack, it must include every background and model in {assets}.",
 
   apiTitle: "API for addons — EconomyAPI",
   apiBody:
@@ -549,6 +555,7 @@ const pt: EconomyCopy = {
   rSeasons:
     "Integração ativa: modificadores de preço de mercado por estação (ver «Economias regionais» mais abaixo).",
   rFurniture: "Linhas {furniture} da loja do servidor (ver «Loja do servidor»).",
+  rPack: "Desenhos dos menus (ver «GUI: Economy Studio»).",
 
   currTitle: "Moedas",
   currBody:
@@ -669,7 +676,7 @@ const pt: EconomyCopy = {
 
   compTitle: "Empresas",
   compBody:
-    "Um jogador pode fundar uma {company}, que cria automaticamente a sua própria conta bancária de tesouraria. O dono (ou um {manager}) pode contratar empregados com um salário cada, depositar/retirar da tesouraria, e pagar todos os salários pendentes com um só clique. Não inclui ações nem bolsa de valores nesta versão.",
+    "Um jogador pode fundar uma {company}, que cria automaticamente a sua própria conta bancária de tesouraria. O dono (ou um {manager}) pode contratar empregados com um salário cada, depositar/retirar da tesouraria, e pagar todos os salários pendentes com um só clique. Um empregado não pode contratar, demitir nem pagar, e ninguém contrata nem demite o dono (desde a 1.1.11). Não inclui ações nem bolsa de valores nesta versão.",
 
   taxTitle: "Impostos",
   taxBody:
@@ -703,6 +710,8 @@ const pt: EconomyCopy = {
   guiTitle: "GUI: Economy Studio",
   guiBody:
     "{browser} abre um hub que liga a 3 navegadores de conteúdo (Moedas, Mercado, Impostos). Do lado do jogador, {bank}, {shop}, {auction} e {company} abrem as suas próprias GUIs — depósitos/retiradas e valores são sempre pedidos pelo chat (mesmo padrão de {prompt} que o resto do ecossistema), não há um teclado numérico em inventário.",
+  guiArt:
+    "Com o SackResourcePack instalado, os 21 menus (loja do servidor, lojas de jogadores, leilões, banco, empresas, comprador e Economy Studio) têm seu próprio fundo desenhado: a arte vem no jar e se registra sozinha. Ao atualizar de uma versão anterior à 1.1.11, coloque {pack} no {config} em {auto} (o arquivo que você já tem o traz vazio), reinicie e execute {publish}; até lá, e para quem não aceitar o pacote, aparecem os menus de baú normais. {empty} mantém sempre os de baú. Se você usa um pacote próprio, ele precisa trazer todos os fundos e modelos de {assets}.",
 
   apiTitle: "API para addons — EconomyAPI",
   apiBody:

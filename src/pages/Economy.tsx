@@ -101,6 +101,7 @@ export function Economy({ onNavigate }: { onNavigate: (slug: string) => void }) 
             <Td><Badge>softdepend</Badge></Td>
             <Td>{fill(c.rFurniture, { furniture: <code>furniture:</code> })}</Td>
           </Tr>
+          <Tr><Td>SackResourcePack</Td><Td><Badge>softdepend</Badge></Td><Td>{c.rPack}</Td></Tr>
         </tbody>
       </Table>
 
@@ -579,6 +580,16 @@ export function Economy({ onNavigate }: { onNavigate: (slug: string) => void }) 
           auction: <Kbd>/economy auction</Kbd>,
           company: <Kbd>/economy company</Kbd>,
           prompt: <code>ChatPromptManager</code>,
+        })}
+      </p>
+      <p>
+        {fill(c.guiArt, {
+          publish: <Kbd>/srp publish</Kbd>,
+          pack: <code>menus.pack</code>,
+          config: <code>config.yml</code>,
+          auto: <code>auto</code>,
+          empty: <code>""</code>,
+          assets: <code>resourcepack/assets/rpgroll_economy</code>,
         })}
       </p>
 
