@@ -18,6 +18,7 @@ import { useI18n, fill } from "../i18n";
 import { MOBS_COPY, type MobsCopy } from "./copy/mobs";
 import { Novedades119 } from "./Novedades119";
 import { LibMinima } from "./LibMinima";
+import { MenusDibujados } from "./MenusDibujados";
 
 const mobFields = (c: MobsCopy): YamlField[] => [
   { key: "id", label: c.mfId, type: "string", default: "nuevo_mob", placeholder: "forest_goblin" },
@@ -1222,6 +1223,7 @@ public void onEnable() {
 
       <SectionHeading id="gui">{c.guiTitle}</SectionHeading>
       <p>{fill(c.guiBody, { browser: <Kbd>/mobadmin browser</Kbd> })}</p>
+      <MenusDibujados module="mobs" version="1.11.1" />
       <ul>
         <li>{c.liGuiIdentity}</li>
         <li>{c.liGuiAi}</li>
