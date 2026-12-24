@@ -179,6 +179,15 @@ export function Items({ onNavigate }: { onNavigate: (slug: string) => void }) {
         })}
       </p>
 
+      <p>
+        {fill(c.combatBody, {
+          speed: <code>attack_speed</code>,
+          pen: <code>armor_penetration</code>,
+          defense: <code>defense</code>,
+          combat: <a href="/combat" className="underline">RPGRoll-Combat</a>,
+        })}
+      </p>
+
       <SectionHeading id="sockets">{c.socketsTitle}</SectionHeading>
       <p>
         {fill(c.socketsBody, {

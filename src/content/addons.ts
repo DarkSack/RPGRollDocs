@@ -79,6 +79,7 @@ export const addons: AddonMeta[] = [
   { slug: "machines", icon: FactoryIcon, blurb: "Hornos por niveles, spawners con mejoras y pila, y canteras que excavan solas.", tone: "neutral" },
   { slug: "structures", icon: HardHatIcon, blurb: "Mesa de construcción de tres niveles (Constructor, Ingeniero, Arquitecto): se fabrica, se mejora en el sitio y se comparte con jugadores de confianza.", tone: "amber" },
   { slug: "traders", icon: CoinsIcon, blurb: "Veinte comerciantes con stock, precios que se mueven, reputación y encargos, y puestos para que vendan los jugadores.", tone: "amber" },
+  { slug: "combat", icon: SwordIcon, blurb: "Combate sin mods: 25 familias de armas con combos, técnicas, guardia, parry, esquiva y maestrías, y 34 armas con modelo propio.", tone: "red" },
   { slug: "worldforge", icon: GridIcon, blurb: "Mundos como Multiverse, terrenos al estilo Terralith, dimensiones nuevas y regeneración con respaldo. Sin RPGRoll-Lib.", tone: "green" },
 ];
 

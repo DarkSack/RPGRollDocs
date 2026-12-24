@@ -40,6 +40,7 @@ const notesEn: Map_ = {
   "placeholderapi:traps": "Placeholder-based trap conditions.",
   "placeholderapi:rpgroll-effects": "rpgrolleffects expansion.",
   "placeholderapi:traders": "rpgtraders expansion.",
+  "placeholderapi:combat": "rpgrollcombat expansion: mastery and stamina.",
 
   "vault:economy": "Registers as the provider of Vault's Economy service — it implements it, it does not consume it.",
   "vault:items": "Money costs for upgrading and repairing.",
@@ -104,6 +105,7 @@ const notesPt: Map_ = {
   "placeholderapi:traps": "Condições de armadilha baseadas em placeholders.",
   "placeholderapi:rpgroll-effects": "Expansão rpgrolleffects.",
   "placeholderapi:traders": "Expansão rpgtraders.",
+  "placeholderapi:combat": "Expansão rpgrollcombat: maestria e stamina.",
 
   "vault:economy": "Registra-se como provedor do serviço Economy do Vault — implementa-o, não o consome.",
   "vault:items": "Custos monetários de melhoria e reparo.",

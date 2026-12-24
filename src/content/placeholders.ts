@@ -88,6 +88,12 @@ export const placeholders: PlaceholderInfo[] = [
   { name: "%rpgtraders_rep_<id>%", description: "Puntos de reputación con ese comerciante o facción.", expansion: "rpgtraders", slug: "traders" },
   { name: "%rpgtraders_level_<id>%", description: "Nivel de reputación con ese comerciante o facción.", expansion: "rpgtraders", slug: "traders" },
   { name: "%rpgtraders_contracts_active%", description: "Encargos en marcha.", expansion: "rpgtraders", slug: "traders" },
+  { name: "%rpgrollcombat_family%", description: "Familia del arma de la mano.", expansion: "rpgrollcombat", slug: "combat" },
+  { name: "%rpgrollcombat_level%", description: "Nivel de maestría de esa familia.", expansion: "rpgrollcombat", slug: "combat" },
+  { name: "%rpgrollcombat_xp%", description: "Experiencia de esa familia.", expansion: "rpgrollcombat", slug: "combat" },
+  { name: "%rpgrollcombat_points%", description: "Puntos del árbol sin gastar.", expansion: "rpgrollcombat", slug: "combat" },
+  { name: "%rpgrollcombat_stamina%", description: "Stamina del jugador en combate.", expansion: "rpgrollcombat", slug: "combat" },
+  { name: "%rpgrollcombat_level_<familia>%", description: "Nivel de una familia concreta. También xp_ y points_.", expansion: "rpgrollcombat", slug: "combat" },
 ];
 
 /** Expansiones presentes, ordenadas alfabéticamente. */

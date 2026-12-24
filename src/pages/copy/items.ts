@@ -36,6 +36,7 @@ const es = {
     "La detección de equipar/desequipar es {polling}, cada 10 ticks, sobre las 6 ranuras relevantes (mano, offhand, casco, pechera, piernas, botas) — Bukkit no tiene un solo evento que cubra todos los casos (comandos, dispensadores, clics de inventario…).",
   pollingWord: "por polling",
   statsListBody: "18 stats conocidos de fábrica: {list} — otros addons pueden sumar más.",
+  combatBody: "Desde la 1.1.15, {speed} y {pen} actúan con {combat}: el primero acorta o alarga los ataques y el segundo ignora parte de la armadura, los dos en %. La penetración también ignora la {defense} de otros ítems, sin necesidad de Combat.",
 
   socketsTitle: "Sockets y gemas",
   socketsBody:
@@ -277,6 +278,7 @@ const en: ItemsCopy = {
     "Equip/unequip detection is {polling}, every 10 ticks, over the 6 relevant slots (hand, offhand, helmet, chestplate, leggings, boots) — Bukkit has no single event covering every case (commands, dispensers, inventory clicks…).",
   pollingWord: "by polling",
   statsListBody: "18 stats known out of the box: {list} — other addons can add more.",
+  combatBody: "Since 1.1.15, {speed} and {pen} work with {combat}: the first shortens or lengthens attacks and the second ignores part of the armour, both in %. Penetration also ignores the {defense} of other items, with no need for Combat.",
 
   socketsTitle: "Sockets and gems",
   socketsBody:
@@ -515,6 +517,7 @@ const pt: ItemsCopy = {
     "A detecção de equipar/desequipar é {polling}, a cada 10 ticks, sobre as 6 ranhuras relevantes (mão, offhand, capacete, peitoral, calças, botas) — o Bukkit não tem um só evento que cubra todos os casos (comandos, dispensers, cliques de inventário…).",
   pollingWord: "por polling",
   statsListBody: "18 stats conhecidos de fábrica: {list} — outros addons podem somar mais.",
+  combatBody: "Desde a 1.1.15, {speed} e {pen} atuam com {combat}: o primeiro encurta ou alonga os ataques e o segundo ignora parte da armadura, os dois em %. A penetração também ignora a {defense} de outros itens, sem precisar do Combat.",
 
   socketsTitle: "Sockets e gemas",
   socketsBody:

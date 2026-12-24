@@ -88,6 +88,12 @@ const en: Map_ = {
   "%rpgtraders_rep_<id>%": "Reputation points with that trader or faction.",
   "%rpgtraders_level_<id>%": "Reputation level with that trader or faction.",
   "%rpgtraders_contracts_active%": "Contracts in progress.",
+  "%rpgrollcombat_family%": "Family of the weapon in hand.",
+  "%rpgrollcombat_level%": "Mastery level of that family.",
+  "%rpgrollcombat_xp%": "Experience of that family.",
+  "%rpgrollcombat_points%": "Unspent tree points.",
+  "%rpgrollcombat_stamina%": "The player's combat stamina.",
+  "%rpgrollcombat_level_<familia>%": "Level of one given family. Also xp_ and points_.",
 };
 
 const pt: Map_ = {
@@ -170,6 +176,12 @@ const pt: Map_ = {
   "%rpgtraders_rep_<id>%": "Pontos de reputação com esse comerciante ou facção.",
   "%rpgtraders_level_<id>%": "Nível de reputação com esse comerciante ou facção.",
   "%rpgtraders_contracts_active%": "Encomendas em andamento.",
+  "%rpgrollcombat_family%": "Família da arma na mão.",
+  "%rpgrollcombat_level%": "Nível de maestria dessa família.",
+  "%rpgrollcombat_xp%": "Experiência dessa família.",
+  "%rpgrollcombat_points%": "Pontos da árvore sem gastar.",
+  "%rpgrollcombat_stamina%": "Stamina do jogador em combate.",
+  "%rpgrollcombat_level_<familia>%": "Nível de uma família específica. Também xp_ e points_.",
 };
 
 const MAP: Partial<Record<Locale, Map_>> = { en, pt };

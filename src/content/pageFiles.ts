@@ -30,6 +30,7 @@ export const PAGE_FILES: Record<string, string> = {
   "machines": "Machines.tsx",
   "structures": "Structures.tsx",
   "traders": "Traders.tsx",
+  "combat": "Combat.tsx",
   "worldforge": "WorldForge.tsx",
   "rpgroll-particles": "Particles.tsx",
   "rpgroll-effects": "Effects.tsx",

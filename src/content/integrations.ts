@@ -53,6 +53,7 @@ export const integrations: Integration[] = [
       { slug: "traps", requirement: "optional", note: "Condiciones de trampa basadas en placeholders." },
       { slug: "rpgroll-effects", requirement: "optional", note: "Expansión rpgrolleffects." },
       { slug: "traders", requirement: "optional", note: "Expansión rpgtraders." },
+      { slug: "combat", requirement: "optional", note: "Expansión rpgrollcombat: maestría y stamina." },
     ],
   },
   {
@@ -227,6 +228,7 @@ export const addonDependencies: AddonDependencies[] = [
     hard: ["RPGRoll-Lib"],
     soft: ["SackResourcePack", "RPGRoll-Economy", "Vault", "RPGRoll-Items", "RPGRoll-NPCs", "RPGRoll-Mobs", "RPGRoll-Ascension", "RPGRoll-Quests", "RPGRoll-Crafting", "RPGRoll-Seasons", "RPGRoll-Dungeons", "RPGRoll-Structures", "FreeMinecraftModels", "PlaceholderAPI", "ItemsAdder", "Oraxen", "Nexo"],
   },
+  { slug: "combat", hard: ["RPGRoll-Lib"], soft: ["SackResourcePack", "RPGRoll-Items", "RPGRoll-Extras", "RPGRoll-Effects", "RPGRoll-Guilds", "RPGRoll-Magic", "PlaceholderAPI"] },
   { slug: "worldforge", hard: [], soft: [] },
   {
     slug: "pass",

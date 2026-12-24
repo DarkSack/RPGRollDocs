@@ -68,6 +68,7 @@ export const nav: NavSection[] = [
       { slug: "machines", label: "Máquinas" },
       { slug: "structures", label: "Estructuras" },
       { slug: "traders", label: "Comerciantes" },
+      { slug: "combat", label: "Combate" },
       { slug: "worldforge", label: "WorldForge" },
     ],
   },

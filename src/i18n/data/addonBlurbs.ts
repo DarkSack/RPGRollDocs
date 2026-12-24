@@ -43,6 +43,7 @@ const en: BlurbMap = {
   machines: "Tiered furnaces, spawners with upgrades and stacking, and quarries that dig on their own.",
   structures: "Three-level building table (Builder, Engineer, Architect): crafted, upgraded in place and shared with trusted players.",
   traders: "Twenty traders with stock, moving prices, reputation and contracts, plus stalls where players sell.",
+  combat: "Mod-free combat: 25 weapon families with combos, techniques, guard, parry, dodge and mastery, plus 34 weapons with their own models.",
   worldforge: "Multiverse-style worlds, Terralith-style terrains, new dimensions and regeneration with backups. No RPGRoll-Lib needed.",
 };
 
@@ -78,6 +79,7 @@ const pt: BlurbMap = {
   machines: "Fornalhas por níveis, spawners com melhorias e empilhamento, e pedreiras que escavam sozinhas.",
   structures: "Mesa de construção de três níveis (Construtor, Engenheiro, Arquiteto): fabricada, melhorada no lugar e compartilhada com jogadores de confiança.",
   traders: "Vinte comerciantes com estoque, preços que se movem, reputação e encomendas, e bancas para os jogadores venderem.",
+  combat: "Combate sem mods: 25 famílias de armas com combos, técnicas, guarda, aparo, esquiva e maestrias, e 34 armas com modelo próprio.",
   worldforge: "Mundos como no Multiverse, terrenos no estilo Terralith, dimensões novas e regeneração com backup. Sem RPGRoll-Lib.",
 };
 
