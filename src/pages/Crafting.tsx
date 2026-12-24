@@ -16,6 +16,8 @@ import {
 } from "../components/ui";
 import { useI18n, fill } from "../i18n";
 import { CRAFTING_COPY, type CraftingCopy } from "./copy/crafting";
+import { LibMinima } from "./LibMinima";
+import { MenusDibujados } from "./MenusDibujados";
 
 const mono = "font-mono text-xs";
 
@@ -460,6 +462,7 @@ export function Crafting({
           "  - dx: 1\n    dy: 0\n    dz: 1\n    material: IRON_BLOCK\n"
         }
       />
+      <LibMinima version="1.1.14" />
 
       <SectionHeading id="niveles-de-estacion" level={3}>
         {c.tiersTitle}
@@ -823,6 +826,7 @@ export function Crafting({
           book: <Kbd>/crafting book</Kbd>,
         })}
       </p>
+      <MenusDibujados module="crafting" version="1.1.14" />
 
       <SectionHeading id="api">{c.apiTitle}</SectionHeading>
       <p>
