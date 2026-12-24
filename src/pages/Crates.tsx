@@ -14,6 +14,7 @@ import {
   YamlBuilder,
   type YamlField,
 } from "../components/ui";
+import { LibMinima } from "./LibMinima";
 import { useI18n, fill, localizedCaveatTitle, localizedCaveatBody } from "../i18n";
 import { ADDONS_A_COPY, type AddonsACopy } from "./copy/addonsA";
 import { LUCKY_COPY } from "./copy/lucky";
@@ -70,7 +71,8 @@ export function Crates({ onNavigate }: { onNavigate: (slug: string) => void }) {
       </PageHeader>
 
       <SectionHeading id="requisitos">{c.reqTitle}</SectionHeading>
-      <CodeBlock language="yaml" code={"depend: [RPGRoll-Lib]\nsoftdepend: [RPGRoll, DecentHolograms, Vault, RPGRoll-Items, RPGRoll-Mobs]"} />
+      <CodeBlock language="yaml" code={"depend: [RPGRoll-Lib]\nsoftdepend: [SackResourcePack, RPGRoll, DecentHolograms, Vault, RPGRoll-Items, RPGRoll-Mobs]"} />
+      <LibMinima version="1.1.14" />
       <p>{c.reqBody}</p>
 
       <SectionHeading id="modelo">{c.modelTitle}</SectionHeading>
@@ -213,6 +215,16 @@ export function Crates({ onNavigate }: { onNavigate: (slug: string) => void }) {
           browser: <Kbd>/crate browser</Kbd>,
           format: <code>{"id;nombre;material;peso;item-material,cantidad"}</code>,
           spin: <code>CrateSpinGUI</code>,
+        })}
+      </p>
+      <p>{fill(c.guiEditBody, { translations: <code>translations</code> })}</p>
+      <p>
+        {fill(c.guiMenusBody, {
+          publish: <Kbd>/srp publish</Kbd>,
+          pack: <code>menus.pack</code>,
+          config: <code>config.yml</code>,
+          auto: <code>auto</code>,
+          empty: <code>""</code>,
         })}
       </p>
 

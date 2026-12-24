@@ -54,6 +54,10 @@ const es = {
     guiTitle: "GUI: navegador, editor y ruleta",
     guiBody:
       "{browser} abre un navegador con botón “Crear nuevo”. El editor cubre identidad, llave y holograma, más alta/actualización rápida de recompensas por chat ({format}). Al abrir un crate físico (click derecho sobre el bloque registrado), {spin} anima la ruleta y termina en la recompensa sorteada.",
+    guiEditBody:
+      "El menú se cierra para que escribas en el chat y vuelve solo. Un id, un material, un peso o un premio no válidos avisan y no cambian nada. El clic derecho sobre el holograma lo vacía, y los hologramas ya puestos cambian al momento. Cada cambio se guarda en el archivo del que salió la caja, aunque no se llame como su id, y conserva su bloque {translations}.",
+    guiMenusBody:
+      "Con SackResourcePack instalado, la ruleta, los cofres de tesoro y los 2 menús del editor llevan su propio fondo dibujado: el arte viene en el jar y se registra solo. Al actualizar desde una versión anterior a la 1.1.14, pon {pack} en {config} a {auto} (el archivo que ya tenías lo trae vacío), reinicia y ejecuta {publish}; hasta entonces, y a quien no acepte el paquete, se le ven los menús de cofre normales. {empty} los deja siempre de cofre.",
 
     cmdTitle: "Comandos",
     thCommand: "Comando",
@@ -213,6 +217,10 @@ const en: AddonsACopy = {
     guiTitle: "GUI: browser, editor and roulette",
     guiBody:
       "{browser} opens a browser with a “Create new” button. The editor covers identity, key and hologram, plus quick reward add/update through chat ({format}). When a physical crate is opened (right click on the registered block), {spin} animates the roulette and lands on the drawn reward.",
+    guiEditBody:
+      "The menu closes so you can type in chat and comes back by itself. An invalid id, material, weight or prize shows a warning and changes nothing. Right-click clears the hologram, and holograms already placed change right away. Every change is saved to the file the crate was loaded from, even if it is not named after its id, and keeps its {translations} block.",
+    guiMenusBody:
+      "With SackResourcePack installed, the roulette, the treasure chests and the 2 editor menus have their own drawn background: the art ships in the jar and registers itself. When updating from a version older than 1.1.14, set {pack} in {config} to {auto} (the file you already have leaves it empty), restart and run {publish}; until then, and for anyone who does not accept the pack, the regular chest menus are shown. {empty} always keeps the chest menus.",
 
     cmdTitle: "Commands",
     thCommand: "Command",
@@ -370,6 +378,10 @@ const pt: AddonsACopy = {
     guiTitle: "GUI: navegador, editor e roleta",
     guiBody:
       "{browser} abre um navegador com botão “Criar novo”. O editor cobre identidade, chave e holograma, mais inclusão/atualização rápida de recompensas pelo chat ({format}). Ao abrir um crate físico (clique direito sobre o bloco registrado), {spin} anima a roleta e termina na recompensa sorteada.",
+    guiEditBody:
+      "O menu se fecha para você escrever no chat e volta sozinho. Um id, um material, um peso ou um prêmio inválido avisa e não muda nada. O clique direito no holograma o esvazia, e os hologramas já colocados mudam na hora. Cada mudança é salva no arquivo de onde o crate veio, mesmo que não tenha o nome do id, e mantém o bloco {translations}.",
+    guiMenusBody:
+      "Com o SackResourcePack instalado, a roleta, os baús de tesouro e os 2 menus do editor têm seu próprio fundo desenhado: a arte vem no jar e se registra sozinha. Ao atualizar de uma versão anterior à 1.1.14, coloque {pack} no {config} em {auto} (o arquivo que você já tem o traz vazio), reinicie e execute {publish}; até lá, e para quem não aceitar o pacote, aparecem os menus de baú normais. {empty} mantém sempre os de baú.",
 
     cmdTitle: "Comandos",
     thCommand: "Comando",
