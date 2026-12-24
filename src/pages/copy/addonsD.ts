@@ -44,6 +44,14 @@ const es = {
       "Menú del servidor (brújula)",
     menuBody:
       "Un ítem —una brújula por defecto— que abre el menú del servidor con cualquier clic: en el aire, sobre un bloque o una entidad, o sobre él en el inventario. Se configura en {section} de {config} y viene apagado ({enabled}). Con {locked} no se puede tirar, guardar en cofres ni cambiar de mano; con {keep} no cae al morir y vuelve al reaparecer; con {join} se entrega al entrar en su casilla de la barra.",
+    artTitle:
+      "Menús dibujados",
+    artBody:
+      "Con SackResourcePack instalado, el menú del servidor, los warps, las cerraduras, las mochilas y {panel} llevan su propio fondo dibujado: el arte viene en el jar y se registra solo. Al actualizar desde una versión anterior a la 1.1.14, pon {pack} en {config} a {auto} (el archivo que ya tenías lo trae vacío), reinicia y ejecuta {publish}; hasta entonces, y a quien no acepte el paquete, se le ven los menús de cofre normales. {empty} los deja siempre de cofre.",
+    artYaml:
+      "Cada menú de {dir} elige su fondo con {key}: {auto} (o sin ponerlo) usa el de su número de filas, con hueco en todas las casillas; {none}, un cofre normal; {server} y {travel} están hechos para los dos menús de fábrica, así que si cambias botones de sitio usa {auto}; y {other} es el fondo de otro paquete de recursos.",
+    artOwn:
+      "En las mochilas, los cristales de {file} se cambian por su dibujo; con otro material se ve el tuyo. Si usas un paquete tuyo, tiene que traer todos los fondos y modelos de {assets}.",
     menuFilesBody:
       "Los menús son YAML en {dir}, con el mismo formato que los de RPGRoll-NPCs: el motor vive en RPGRoll-Lib, así que Extras no depende de NPCs. {main} abre el principal, {item} devuelve la brújula y {any} abre cualquier menú por su id (solo con {perm}, porque un menú puede llevar comandos de consola). Los botones de un módulo que no tengas instalado dan \"comando desconocido\": bórralos o cámbialos.",
 
@@ -352,6 +360,14 @@ const en: AddonsDCopy = {
       "Server menu (compass)",
     menuBody:
       "An item — a compass by default — that opens the server menu on any click: in the air, on a block or an entity, or on the item itself in the inventory. It is configured in {section} of {config} and ships off ({enabled}). With {locked} it cannot be dropped, stored in chests or swapped between hands; with {keep} it does not drop on death and comes back on respawn; with {join} it is handed out on join in its hotbar slot.",
+    artTitle:
+      "Drawn menus",
+    artBody:
+      "With SackResourcePack installed, the server menu, warps, locks, backpacks and {panel} have their own drawn background: the art ships in the jar and registers itself. When updating from a version older than 1.1.14, set {pack} in {config} to {auto} (the file you already have leaves it empty), restart and run {publish}; until then, and for anyone who does not accept the pack, the regular chest menus are shown. {empty} always keeps the chest menus.",
+    artYaml:
+      "Each menu in {dir} picks its background with {key}: {auto} (or leaving it out) uses the one for its row count, with a hole in every slot; {none}, a regular chest; {server} and {travel} are made for the two factory menus, so if you move buttons around use {auto}; and {other} is the background of another resource pack.",
+    artOwn:
+      "In backpacks, the glass panes of {file} are replaced by their drawing; with another material, yours is shown. If you use your own pack, it must include every background and model in {assets}.",
     menuFilesBody:
       "Menus are YAML files in {dir}, with the same format as RPGRoll-NPCs menus: the engine lives in RPGRoll-Lib, so Extras does not depend on NPCs. {main} opens the main one, {item} gives the compass back and {any} opens any menu by id (only with {perm}, because a menu can run console commands). Buttons for a module you do not have installed give \"unknown command\": remove or change them.",
 
@@ -658,6 +674,14 @@ const pt: AddonsDCopy = {
       "Menu do servidor (bússola)",
     menuBody:
       "Um item — uma bússola por padrão — que abre o menu do servidor com qualquer clique: no ar, num bloco ou numa entidade, ou sobre ele no inventário. Configura-se em {section} do {config} e vem desligado ({enabled}). Com {locked} não dá para jogar fora, guardar em baús nem trocar de mão; com {keep} não cai ao morrer e volta ao renascer; com {join} é entregue ao entrar no seu espaço da barra.",
+    artTitle:
+      "Menus desenhados",
+    artBody:
+      "Com o SackResourcePack instalado, o menu do servidor, os warps, as fechaduras, as mochilas e {panel} têm seu próprio fundo desenhado: a arte vem no jar e se registra sozinha. Ao atualizar de uma versão anterior à 1.1.14, coloque {pack} no {config} em {auto} (o arquivo que você já tem o traz vazio), reinicie e execute {publish}; até lá, e para quem não aceitar o pacote, aparecem os menus de baú normais. {empty} mantém sempre os de baú.",
+    artYaml:
+      "Cada menu de {dir} escolhe seu fundo com {key}: {auto} (ou sem colocá-lo) usa o do seu número de linhas, com espaço em todas as casas; {none}, um baú normal; {server} e {travel} foram feitos para os dois menus de fábrica, então se você mudar botões de lugar use {auto}; e {other} é o fundo de outro pacote de recursos.",
+    artOwn:
+      "Nas mochilas, os vidros de {file} são trocados pelo desenho; com outro material aparece o seu. Se você usa um pacote próprio, ele precisa trazer todos os fundos e modelos de {assets}.",
     menuFilesBody:
       "Os menus são YAML em {dir}, com o mesmo formato dos do RPGRoll-NPCs: o motor vive no RPGRoll-Lib, então o Extras não depende do NPCs. {main} abre o principal, {item} devolve a bússola e {any} abre qualquer menu pelo id (só com {perm}, porque um menu pode rodar comandos de console). Botões de um módulo que você não tem instalado dão \"comando desconhecido\": apague-os ou troque-os.",
 

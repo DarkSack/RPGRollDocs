@@ -100,7 +100,7 @@ export function Extras({ onNavigate }: { onNavigate: (slug: string) => void }) {
       <CodeBlock
         language="yaml"
         code={
-          "depend: [RPGRoll-Lib]\nsoftdepend: [RPGRoll, RPGRoll-TAB, RPGRoll-Seasons, RPGRoll-Items, PlaceholderAPI, Vault]"
+          "depend: [RPGRoll-Lib]\nsoftdepend: [SackResourcePack, RPGRoll, RPGRoll-TAB, RPGRoll-Seasons, RPGRoll-Items, PlaceholderAPI, Vault]"
         }
       />
       <p>
@@ -267,6 +267,7 @@ export function Extras({ onNavigate }: { onNavigate: (slug: string) => void }) {
         filename="menus/servidor.yml"
         code={
           "id: servidor\n" +
+          "background: servidor             # el fondo dibujado\n" +
           'title: "&c&l✦ Brújula del Nether"\n' +
           "rows: 5\n" +
           "filler: GRAY_STAINED_GLASS_PANE   # rellena los huecos\n" +
@@ -304,6 +305,32 @@ export function Extras({ onNavigate }: { onNavigate: (slug: string) => void }) {
           '        value: ""\n'
         }
       />
+
+      <SectionHeading id="menus-dibujados">{c.artTitle}</SectionHeading>
+      <p>
+        {fill(c.artBody, {
+          publish: <Kbd>/srp publish</Kbd>,
+          pack: <code>menus.pack</code>,
+          config: <code>config.yml</code>,
+          auto: <code>auto</code>,
+          empty: <code>""</code>,
+          panel: <Kbd>/extrasadmin menu</Kbd>,
+        })}
+      </p>
+      <p>
+        {fill(c.artYaml, {
+          dir: <code>menus/</code>,
+          key: <code>background:</code>,
+          auto: <code>auto</code>,
+          none: <code>none</code>,
+          server: <code>servidor</code>,
+          travel: <code>destinos</code>,
+          other: <code>namespace:ruta</code>,
+        })}
+      </p>
+      <p>
+        {fill(c.artOwn, { file: <code>backpacks.yml</code>, assets: <code>resourcepack/assets/rpgroll_extras</code> })}
+      </p>
 
       <SectionHeading id="mochilas">{c.bpTitle}</SectionHeading>
       <p>
