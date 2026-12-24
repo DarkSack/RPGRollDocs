@@ -939,7 +939,7 @@ export function Mobs({ onNavigate }: { onNavigate: (slug: string) => void }) {
         })}
       </p>
       <p>{fill(c.pfBoss, { lead: <code>lead</code>, kiting: <code>kiting</code> })}</p>
-      <p>{fill(c.pfUpdate, { dirs: <code>ai/ elites/ variants/ mobs/bosses/</code> })}</p>
+      <p>{fill(c.pfUpdate, { dirs: <code>ai/ elites/ variants/ mobs/bosses/</code>, updates: <code>.rpgroll/actualizaciones/</code> })}</p>
       <Callout tone="warning" title={c.jfUpdateTitle}>
         {fill(c.jfUpdateBody, {
           bosses: <code>overhaul.bosses: true</code>,
