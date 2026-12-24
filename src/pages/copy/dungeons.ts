@@ -277,7 +277,7 @@ const es = {
   aNpcCreate: "Pone en tu posición un maniquí que abre el menú de entrada.",
   aNpcRemove: "Quita el maniquí que estás mirando.",
   protectNote:
-    "Durante una corrida nadie puede romper ni colocar bloques, salvo los que pida un objetivo ({destroy}, {collect}); en creativo no se aplica. Se apaga con {flag} en {config}. Los {bounds} se aplican si todas las salas caen dentro: quien sale vuelve a la entrada de su sala.",
+    "Durante una corrida nadie puede romper ni colocar bloques, salvo los que pida un objetivo ({destroy}, {collect}); en creativo no se aplica. Se apaga con {flag} en {config}. Los {bounds} se aplican si todas las salas caen dentro: quien sale vuelve a la entrada de su sala, y desde la 1.4.2 las criaturas también. Con RPGRoll-Mobs 1.10.0, las de una sala saben dónde está cada vivo del grupo y las de una ruina natural la defienden.",
 };
 
 export type DungeonsCopy = typeof es;
@@ -556,7 +556,7 @@ const en: DungeonsCopy = {
   aNpcCreate: "Places a mannequin at your position that opens the entry menu.",
   aNpcRemove: "Removes the mannequin you are looking at.",
   protectNote:
-    "During a run nobody can break or place blocks, except the ones an objective asks for ({destroy}, {collect}); it does not apply in creative. Turn it off with {flag} in {config}. {bounds} apply when every room is inside them: whoever walks out goes back to their room's entrance.",
+    "During a run nobody can break or place blocks, except the ones an objective asks for ({destroy}, {collect}); it does not apply in creative. Turn it off with {flag} in {config}. {bounds} apply when every room is inside them: whoever walks out goes back to their room's entrance, and since 1.4.2 so do creatures. With RPGRoll-Mobs 1.10.0, those in a room know where every living party member is, and those in a natural ruin defend it.",
 };
 
 const pt: DungeonsCopy = {
@@ -833,7 +833,7 @@ const pt: DungeonsCopy = {
   aNpcCreate: "Coloca na sua posição um manequim que abre o menu de entrada.",
   aNpcRemove: "Remove o manequim que você está olhando.",
   protectNote:
-    "Durante uma corrida ninguém pode quebrar nem colocar blocos, exceto os que um objetivo pede ({destroy}, {collect}); no criativo não se aplica. Desliga com {flag} no {config}. Os {bounds} se aplicam se todas as salas estão dentro: quem sai volta à entrada da sua sala.",
+    "Durante uma corrida ninguém pode quebrar nem colocar blocos, exceto os que um objetivo pede ({destroy}, {collect}); no criativo não se aplica. Desliga com {flag} no {config}. Os {bounds} se aplicam se todas as salas estão dentro: quem sai volta à entrada da sua sala, e desde a 1.4.2 as criaturas também. Com o RPGRoll-Mobs 1.10.0, as de uma sala sabem onde está cada membro vivo do grupo e as de uma ruína natural a defendem.",
 };
 
 export const DUNGEONS_COPY: Record<Locale, DungeonsCopy> = { es, en, pt };
