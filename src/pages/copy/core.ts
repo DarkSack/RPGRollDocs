@@ -236,7 +236,7 @@ const es = {
     bonusPerm:
       "El bono base sale de los permisos {perm}: {example} da +10 %. Si el jugador tiene varios gana el mayor, no se suman, así un rango que hereda de otro no cobra los dos. Encima se suma lo que registren los addons: RPGRoll-Ascension aporta el bono de prestigio y el permanente de legado.",
     formulaTitle: "Fórmula de experiencia requerida",
-    formula: "XP requerida para nivel N = base_exp × N ^ exp_multiplier   (100 × N^1.5 por defecto)",
+    formula: "Nivel con exp_required en levelup-rewards.yml: la XP que pone\nNivel sin él: se calcula entre el anterior y el siguiente que sí la tienen\nPor encima del último: sigue creciendo con 100 × (N − 1)^1.5",
 
     whatTitle: "Qué se aplica exactamente al subir de nivel",
     whatLead:
@@ -493,7 +493,7 @@ const en: CoreCopy = {
     bonusPerm:
       "The base bonus comes from {perm} permissions: {example} gives +10%. If the player has several, the highest wins — they do not add up — so a rank inheriting from another does not collect both. On top of that comes whatever addons register: RPGRoll-Ascension contributes the prestige bonus and the permanent legacy bonus.",
     formulaTitle: "Required experience formula",
-    formula: "XP required for level N = base_exp × N ^ exp_multiplier   (100 × N^1.5 by default)",
+    formula: "Level with exp_required in levelup-rewards.yml: the XP it sets\nLevel without it: worked out between the previous and next ones that have it\nAbove the last one: keeps growing with 100 × (N − 1)^1.5",
 
     whatTitle: "What exactly is applied on level up",
     whatLead:
@@ -748,7 +748,7 @@ const pt: CoreCopy = {
     bonusPerm:
       "O bônus base vem das permissões {perm}: {example} dá +10%. Se o jogador tiver várias, vale a maior — não se somam —, então um rank que herda de outro não recebe as duas. Por cima soma-se o que os addons registrarem: o RPGRoll-Ascension contribui com o bônus de prestígio e o permanente de legado.",
     formulaTitle: "Fórmula de experiência necessária",
-    formula: "XP necessária para o nível N = base_exp × N ^ exp_multiplier   (100 × N^1.5 por padrão)",
+    formula: "Nível com exp_required em levelup-rewards.yml: a XP que ele define\nNível sem ele: calculada entre o anterior e o seguinte que a têm\nAcima do último: continua crescendo com 100 × (N − 1)^1.5",
 
     whatTitle: "O que exatamente é aplicado ao subir de nível",
     whatLead:

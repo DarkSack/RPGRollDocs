@@ -16,6 +16,7 @@ import {
 } from "../components/ui";
 import { useI18n, fill } from "../i18n";
 import { ADDONS_F_COPY, type AddonsFCopy } from "./copy/addonsF";
+import { LibMinima } from "./LibMinima";
 
 type WorkersCopy = AddonsFCopy["workers"];
 
@@ -83,6 +84,7 @@ export function Workers({ onNavigate }: { onNavigate: (slug: string) => void }) 
           entityType: <code>entity-type</code>,
         })}
       </p>
+      <LibMinima version="1.1.14" />
 
       <SectionHeading id="reskin">{c.reskinTitle}</SectionHeading>
       <p>

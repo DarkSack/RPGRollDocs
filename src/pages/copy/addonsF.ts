@@ -305,7 +305,7 @@ const es = {
 
     ecoTitle: "Economía: salarios, contratos y moral",
     ecoBody:
-      "El worker en sí no tiene cuenta — “cobrar” es, en la práctica, un costo de mantenimiento que el empleador paga con su saldo real de Vault (vía {vault} de RPGRoll-Lib, sea cual sea el proveedor — no se inventó una economía propia). {hourly} se cobra en un tick periódico; {perTask} se cobra en el momento exacto de entregar en un almacén.",
+      "El worker en sí no tiene cuenta — “cobrar” es, en la práctica, un costo de mantenimiento que el empleador paga con su saldo real de Vault (vía {vault} de RPGRoll-Lib, sea cual sea el proveedor — no se inventó una economía propia). {hourly} se cobra en un tick periódico; {perTask} se cobra en el momento exacto de entregar en un almacén, y si no se puede pagar los objetos no se quedan en él. Sin Vault o sin economía, los salarios son gratis.",
     moralBody:
       "La moral general (promedio de las 7 necesidades) modula la velocidad de trabajo y, si está muy baja durante mucho tiempo, una chance periódica de que el worker renuncie a su contrato solo.",
 
@@ -682,7 +682,7 @@ const en: AddonsFCopy = {
 
     ecoTitle: "Economy: wages, contracts and morale",
     ecoBody:
-      "The worker itself has no account — “getting paid” is, in practice, an upkeep cost the employer pays from their real Vault balance (via RPGRoll-Lib's {vault}, whatever the provider — no custom economy was invented). {hourly} is charged on a periodic tick; {perTask} is charged at the exact moment of delivering to a warehouse.",
+      "The worker itself has no account — “getting paid” is, in practice, an upkeep cost the employer pays from their real Vault balance (via RPGRoll-Lib's {vault}, whatever the provider — no custom economy was invented). {hourly} is charged on a periodic tick; {perTask} is charged at the exact moment of delivering to a warehouse, and if it cannot be paid the items do not stay there. Without Vault or an economy, wages are free.",
     moralBody:
       "Overall morale (the average of the 7 needs) modulates work speed and, if it stays very low for a long time, a periodic chance that the worker quits its contract on its own.",
 
@@ -1057,7 +1057,7 @@ const pt: AddonsFCopy = {
 
     ecoTitle: "Economia: salários, contratos e moral",
     ecoBody:
-      "O worker em si não tem conta — “receber” é, na prática, um custo de manutenção que o empregador paga com o seu saldo real de Vault (via {vault} do RPGRoll-Lib, qualquer que seja o provedor — não se inventou uma economia própria). {hourly} é cobrado num tick periódico; {perTask} é cobrado no momento exato da entrega num armazém.",
+      "O worker em si não tem conta — “receber” é, na prática, um custo de manutenção que o empregador paga com o seu saldo real de Vault (via {vault} do RPGRoll-Lib, qualquer que seja o provedor — não se inventou uma economia própria). {hourly} é cobrado num tick periódico; {perTask} é cobrado no momento exato da entrega num armazém e, se não der para pagar, os itens não ficam lá. Sem Vault ou sem economia, os salários são grátis.",
     moralBody:
       "A moral geral (média das 7 necessidades) modula a velocidade de trabalho e, se ficar muito baixa por muito tempo, uma chance periódica de o worker pedir demissão do seu contrato sozinho.",
 

@@ -16,6 +16,7 @@ import {
 } from "../components/ui";
 import { useI18n, fill } from "../i18n";
 import { RANCHING_COPY, type RanchingCopy } from "./copy/ranching";
+import { LibMinima } from "./LibMinima";
 
 const mono = "font-mono text-xs";
 
@@ -106,6 +107,7 @@ export function Ranching({
           ),
         })}
       </p>
+      <LibMinima version="1.1.14" />
 
       <SectionHeading id="genetica">{c.geneticsTitle}</SectionHeading>
       <Table>
