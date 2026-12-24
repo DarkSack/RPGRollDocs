@@ -20,6 +20,7 @@ import { useI18n, fill, localizedPlaceholder, localizedCaveatTitle, localizedCav
 import { ADDONS_B_COPY, type AddonsBCopy } from "./copy/addonsB";
 import { Novedades119 } from "./Novedades119";
 import { LibMinima } from "./LibMinima";
+import { MenusDibujados } from "./MenusDibujados";
 
 type GuildsCopy = AddonsBCopy["guilds"];
 
@@ -101,7 +102,7 @@ export function Guilds({ onNavigate }: { onNavigate: (slug: string) => void }) {
       <SectionHeading id="requisitos">{c.reqTitle}</SectionHeading>
       <CodeBlock
         language="yaml"
-        code={"depend: [RPGRoll-Lib]\nsoftdepend: [RPGRoll, RPGRoll-Items, RPGRoll-Quests, Vault, PlaceholderAPI]"}
+        code={"depend: [RPGRoll-Lib]\nsoftdepend: [RPGRoll, RPGRoll-Items, RPGRoll-Quests, Vault, PlaceholderAPI, SackResourcePack]"}
       />
       <p>
         {fill(c.reqBody, {
@@ -239,6 +240,7 @@ export function Guilds({ onNavigate }: { onNavigate: (slug: string) => void }) {
           def: <code>GuildQuestDefinition</code>,
         })}
       </p>
+      <MenusDibujados module="guilds" version="1.1.14" />
 
       <SectionHeading id="comandos-team">{c.teamCmdTitle}</SectionHeading>
       <CommandTable rows={teamCommands} thCommand={c.thCommand} thWhat={c.thWhat} />
