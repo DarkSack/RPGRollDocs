@@ -17,6 +17,7 @@ import {
 import { useI18n, fill } from "../i18n";
 import { ITEMS_COPY, type ItemsCopy } from "./copy/items";
 import { LibMinima } from "./LibMinima";
+import { MenusDibujados } from "./MenusDibujados";
 
 const mono = "font-mono text-xs";
 
@@ -602,6 +603,7 @@ export function Items({ onNavigate }: { onNavigate: (slug: string) => void }) {
 
       <SectionHeading id="gui">{c.guiTitle}</SectionHeading>
       <p>{fill(c.guiBody, { cmd: <Kbd>/itemadmin browser</Kbd> })}</p>
+      <MenusDibujados module="items" version="1.1.18" />
       <ul>
         <li>{c.gui1}</li>
         <li>{c.gui2}</li>
