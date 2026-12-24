@@ -1,3 +1,4 @@
+import { LibMinima } from "./LibMinima";
 import {
   PageHeader,
   SectionHeading,
@@ -104,6 +105,7 @@ export function Economy({ onNavigate }: { onNavigate: (slug: string) => void }) 
           <Tr><Td>SackResourcePack</Td><Td><Badge>softdepend</Badge></Td><Td>{c.rPack}</Td></Tr>
         </tbody>
       </Table>
+      <LibMinima version="1.1.11" />
 
       <SectionHeading id="monedas">{c.currTitle}</SectionHeading>
       <p>
