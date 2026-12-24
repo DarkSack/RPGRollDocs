@@ -134,8 +134,6 @@ const caveatTitlesEn: Map_ = {
     "Per-biome temperature is our own table, not a real Bukkit value",
   "sackresourcepack::Implementado según spec, no probado contra un bucket real":
     "Implemented to spec, never tested against a real bucket",
-  "sackresourcepack::Preview parcial, no un render real — y sin probar contra un cliente real":
-    "Partial preview, not a real render — and untested against a real client",
   "ranching::Solo verificado por compilación, no probado en juego":
     "Verified by compilation only, never tested in game",
   "ranching::La 'limpieza' del diseño original no tiene equivalente real en Bukkit":
@@ -222,8 +220,6 @@ const caveatBodiesEn: Map_ = {
     "Bukkit does not expose a biome's real internal temperature as a double that is stable across versions — Seasons keeps its own approximate table in plugins/RPGRoll-Seasons/biome-temperatures.yml (editable), and each season adds a per-biome delta on top of that base.",
   "sackresourcepack::Implementado según spec, no probado contra un bucket real":
     "AwsSignatureV4 follows the algorithm documented by AWS to the letter (canonical request, string-to-sign, derived signing key, final signature), using only javax.crypto/java.security from the JDK — no AWS SDK. But there were no AWS credentials available in the environment where this was written: test it once against your real bucket/endpoint before trusting it in production.",
-  "sackresourcepack::Preview parcial, no un render real — y sin probar contra un cliente real":
-    "It only works with textures (not models/sounds/fonts), requires the player's client to be able to reach the plugin's HTTP host over the network, and the image is distorted by being wrapped onto a head's UV instead of shown flat. If the pack is served from an external http.public-url instead of the embedded host, there is no preview — the browser falls back to the usual icon+lore. It also could not be verified against a real Minecraft client in the environment where this was written.",
   "ranching::Solo verificado por compilación, no probado en juego":
     "As in RPGRoll-Mobs, this first version of the reskin was never tested visually against a real client (no Paper server available in the development environment).",
   "ranching::La 'limpieza' del diseño original no tiene equivalente real en Bukkit":
@@ -382,8 +378,6 @@ const caveatTitlesPt: Map_ = {
     "A temperatura por bioma é uma tabela própria, não um valor real do Bukkit",
   "sackresourcepack::Implementado según spec, no probado contra un bucket real":
     "Implementado conforme a spec, não testado contra um bucket real",
-  "sackresourcepack::Preview parcial, no un render real — y sin probar contra un cliente real":
-    "Preview parcial, não um render real — e sem teste contra um cliente real",
   "ranching::Solo verificado por compilación, no probado en juego":
     "Verificado só por compilação, não testado em jogo",
   "ranching::La 'limpieza' del diseño original no tiene equivalente real en Bukkit":
@@ -470,8 +464,6 @@ const caveatBodiesPt: Map_ = {
     "O Bukkit não expõe a temperatura interna real de um bioma como um double consultável de forma estável entre versões — o Seasons mantém a sua própria tabela aproximada em plugins/RPGRoll-Seasons/biome-temperatures.yml (editável), e cada estação soma um delta por bioma sobre essa base.",
   "sackresourcepack::Implementado según spec, no probado contra un bucket real":
     "O AwsSignatureV4 segue à risca o algoritmo documentado pela AWS (canonical request, string-to-sign, chave de assinatura derivada, assinatura final), usando só javax.crypto/java.security do JDK — sem o SDK da AWS. Mas não havia credenciais AWS disponíveis no ambiente onde isto foi escrito: teste uma vez contra o seu bucket/endpoint real antes de confiar nisto em produção.",
-  "sackresourcepack::Preview parcial, no un render real — y sin probar contra un cliente real":
-    "Só funciona com texturas (não com modelos/sons/fontes), exige que o cliente do jogador consiga alcançar o host HTTP do plugin pela rede, e a imagem se distorce ao ser envolvida sobre o UV de uma cabeça em vez de ser mostrada plana. Se o pack for servido a partir de uma http.public-url externa em vez do host embutido, não há preview — o explorador volta ao ícone+lore de sempre. Também não foi possível verificar contra um cliente real do Minecraft no ambiente onde isto foi escrito.",
   "ranching::Solo verificado por compilación, no probado en juego":
     "Igual ao RPGRoll-Mobs, esta primeira versão do reskin não foi testada visualmente contra um cliente real (sem servidor Paper disponível no ambiente de desenvolvimento).",
   "ranching::La 'limpieza' del diseño original no tiene equivalente real en Bukkit":

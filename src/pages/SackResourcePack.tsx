@@ -367,17 +367,18 @@ export function SackResourcePack({
         })}
       </p>
       <p>
-        {fill(c.guiPngBody, {
-          png: <code>.png</code>,
-          assetsCtx: <code>/assets/</code>,
-          skullFromUrl: <code>ItemBuilder.skullFromUrl(...)</code>,
-          profile: <code>PlayerProfile</code>,
-          skull: <code>ItemBuilder.skull(...)</code>,
+        {fill(c.guiItemsBody, {
+          items: <code>items/</code>,
         })}
       </p>
-      <Callout tone="warning" title={c.previewWarnTitle}>
-        {fill(c.previewWarnBody, { publicUrl: <code>http.public-url</code> })}
-      </Callout>
+      <p>
+        {fill(c.guiMenusBody, {
+          publish: <Kbd>/srp publish</Kbd>,
+          pack: <code>menus.pack</code>,
+          config: <code>config.yml</code>,
+          empty: <code>""</code>,
+        })}
+      </p>
 
       <SectionHeading id="comandos">{c.cmdsTitle}</SectionHeading>
       <Table>

@@ -126,11 +126,10 @@ const es = {
   guiBody:
     "Un {gui}/{listener} propios — copia deliberada del mismo patrón que usa el resto del ecosistema RPGRoll, pero {noImport}, porque este módulo es standalone. {srp} (sin argumentos, desde un jugador) abre el Dashboard: lista de módulos cargados, resumen de errores/warnings del último build, y botones de Reconstruir/Validar/Publicar/Modo desarrollo. Desde ahí, «Explorador de Assets» abre una lista paginada y filtrable por tipo de todo lo que entró en el pack fusionado.",
   noImportWord: "sin importar nada de RPGRoll",
-  guiPngBody:
-    "Las texturas {png} se muestran como una cabeza de jugador con esa imagen «pintada» encima — el host HTTP embebido gana un segundo contexto ({assetsCtx}) que sirve cualquier archivo suelto del árbol fusionado (con protección contra path traversal), y {skullFromUrl} arma un {profile} con el payload de textura apuntando a esa URL — el mismo truco que usa {skull} de :core, pero armando el JSON nosotros mismos en vez de partir de un base64 ya hecho.",
-  previewWarnTitle: "Preview parcial, no un render real — y sin probar contra un cliente real",
-  previewWarnBody:
-    "Solo funciona con texturas (no con modelos/sonidos/fuentes), requiere que el cliente del jugador pueda alcanzar el host HTTP del plugin por red, y la imagen se distorsiona al envolverse sobre el UV de una cabeza en vez de mostrarse plana. Si el pack se sirve desde una {publicUrl} externa en vez del host embebido, no hay preview — el explorador cae de vuelta al ícono+lore de siempre. Tampoco se pudo verificar contra un cliente de Minecraft real en el entorno donde se escribió esto.",
+  guiItemsBody:
+    "El explorador lee el índice del paquete ya construido, así que se abre sin parar el servidor aunque tenga decenas de miles de archivos. De cada archivo dice su tipo, su tamaño y de qué módulo sale. Las definiciones de ítem ({items}) se ven con su propio modelo si tienes el paquete cargado; el resto lleva un icono según su tipo.",
+  guiMenusBody:
+    "Los 2 menús llevan su propio fondo dibujado: el arte viene en el jar y entra en el paquete desde el primer arranque. Si subes el paquete a otro sitio, ejecuta {publish} tras actualizar. A quien no acepte el paquete se le ven los menús de cofre normales. {pack} en {config}: {empty} los deja siempre de cofre. Desde la 1.1.11.",
 
   cmdsTitle: "Comandos",
   thCommand: "Comando",
@@ -277,11 +276,10 @@ const en: SackResourcePackCopy = {
   guiBody:
     "Its own {gui}/{listener} — a deliberate copy of the same pattern the rest of the RPGRoll ecosystem uses, but {noImport}, because this module is standalone. {srp} (with no arguments, from a player) opens the Dashboard: the list of loaded modules, a summary of the last build's errors/warnings, and Rebuild/Validate/Publish/Development-mode buttons. From there, “Asset Explorer” opens a paginated list, filterable by type, of everything that went into the merged pack.",
   noImportWord: "without importing anything from RPGRoll",
-  guiPngBody:
-    "{png} textures are shown as a player head with that image “painted” on top — the embedded HTTP host gains a second context ({assetsCtx}) that serves any single file from the merged tree (with path-traversal protection), and {skullFromUrl} builds a {profile} with the texture payload pointing at that URL — the same trick :core's {skull} uses, but building the JSON ourselves instead of starting from a ready-made base64.",
-  previewWarnTitle: "A partial preview, not a real render — and untested against a real client",
-  previewWarnBody:
-    "It only works with textures (not with models/sounds/fonts), it requires the player's client to be able to reach the plugin's HTTP host over the network, and the image is distorted as it wraps around a head's UV instead of being shown flat. If the pack is served from an external {publicUrl} instead of the embedded host, there is no preview — the explorer falls back to the usual icon+lore. Nor could it be verified against a real Minecraft client in the environment where this was written.",
+  guiItemsBody:
+    "The explorer reads the index of the built pack, so it opens without stalling the server even with tens of thousands of files. For each file it shows its type, its size and the module it comes from. Item definitions ({items}) are shown with their own model if you have the pack loaded; everything else gets an icon by type.",
+  guiMenusBody:
+    "The 2 menus have their own drawn background: the art ships in the jar and is in the pack from the first startup. If you upload the pack elsewhere, run {publish} after updating. Anyone who does not accept the pack sees the regular chest menus. {pack} in {config}: {empty} always keeps the chest menus. Since 1.1.11.",
 
   cmdsTitle: "Commands",
   thCommand: "Command",
@@ -426,11 +424,10 @@ const pt: SackResourcePackCopy = {
   guiBody:
     "Um {gui}/{listener} próprios — cópia deliberada do mesmo padrão que o resto do ecossistema RPGRoll usa, mas {noImport}, porque este módulo é standalone. {srp} (sem argumentos, de um jogador) abre o Dashboard: lista de módulos carregados, resumo de erros/warnings do último build, e botões de Reconstruir/Validar/Publicar/Modo desenvolvimento. Dali, «Explorador de Assets» abre uma lista paginada e filtrável por tipo de tudo o que entrou no pack mesclado.",
   noImportWord: "sem importar nada do RPGRoll",
-  guiPngBody:
-    "As texturas {png} são mostradas como uma cabeça de jogador com essa imagem «pintada» em cima — o host HTTP embutido ganha um segundo contexto ({assetsCtx}) que serve qualquer arquivo solto da árvore mesclada (com proteção contra path traversal), e {skullFromUrl} monta um {profile} com o payload de textura apontando para essa URL — o mesmo truque que o {skull} do :core usa, mas montando o JSON nós mesmos em vez de partir de um base64 já feito.",
-  previewWarnTitle: "Preview parcial, não um render real — e sem testar contra um cliente real",
-  previewWarnBody:
-    "Só funciona com texturas (não com modelos/sons/fontes), requer que o cliente do jogador consiga alcançar o host HTTP do plugin pela rede, e a imagem se distorce ao se envolver sobre o UV de uma cabeça em vez de ser mostrada plana. Se o pack é servido de uma {publicUrl} externa em vez do host embutido, não há preview — o explorador volta ao ícone+lore de sempre. Também não foi possível verificar contra um cliente de Minecraft real no ambiente onde isto foi escrito.",
+  guiItemsBody:
+    "O explorador lê o índice do pacote já construído, então abre sem travar o servidor mesmo com dezenas de milhares de arquivos. De cada arquivo mostra o tipo, o tamanho e de qual módulo vem. As definições de item ({items}) aparecem com seu próprio modelo se você tiver o pacote carregado; o resto leva um ícone conforme o tipo.",
+  guiMenusBody:
+    "Os 2 menus têm seu próprio fundo desenhado: a arte vem no jar e entra no pacote desde a primeira inicialização. Se você envia o pacote para outro lugar, execute {publish} depois de atualizar. Quem não aceitar o pacote vê os menus de baú normais. {pack} no {config}: {empty} mantém sempre os de baú. Desde a 1.1.11.",
 
   cmdsTitle: "Comandos",
   thCommand: "Comando",
