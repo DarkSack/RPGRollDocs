@@ -712,7 +712,7 @@ export function Items({ onNavigate }: { onNavigate: (slug: string) => void }) {
           "hide-attributes: false\n" +
           "unbreakable: false\n" +
           'color: "#8B0000"\n' +
-          'skull-texture: "MHF_Steve"\n' +
+          'skull-texture: "eyJ0ZXh0dXJlcyI6..." # base64. minecraft-heads.com\n' +
           "\n" +
           "trim:\n" +
           "  material: REDSTONE\n" +
