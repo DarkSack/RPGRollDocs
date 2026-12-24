@@ -17,6 +17,8 @@ import {
 } from "../components/ui";
 import { useI18n, fill } from "../i18n";
 import { ADDONS_F_COPY, type AddonsFCopy } from "./copy/addonsF";
+import { LibMinima } from "./LibMinima";
+import { MenusDibujados } from "./MenusDibujados";
 
 type TrapsCopy = AddonsFCopy["traps"];
 
@@ -66,6 +68,8 @@ export function Traps({ onNavigate }: { onNavigate: (slug: string) => void }) {
           srp: <Kbd>/srp publish</Kbd>,
         })}
       </p>
+      <LibMinima version="1.2.3" />
+      <MenusDibujados module="traps" version="1.2.3" />
 
       <SectionHeading id="modelo">{c.modelTitle}</SectionHeading>
       <p>
