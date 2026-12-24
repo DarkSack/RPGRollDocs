@@ -17,6 +17,8 @@ import {
 import { pageTitle } from "../content/nav";
 import { useI18n, fill, localizedPageLabel } from "../i18n";
 import { ADDONS_D_COPY, type AddonsDCopy } from "./copy/addonsD";
+import { LibMinima } from "./LibMinima";
+import { MenusDibujados } from "./MenusDibujados";
 
 type FishingCopy = AddonsDCopy["fishing"];
 
@@ -231,6 +233,7 @@ export function Fishing({
         </a>
         {fill(c.reqBody3, { cmd: <code>model</code>, icon: <code>icon</code> })}
       </p>
+      <LibMinima version="1.1.14" />
 
       <SectionHeading id="especies">{c.speciesTitle}</SectionHeading>
       <p>
@@ -479,6 +482,7 @@ export function Fishing({
       <p>
         {fill(c.guiBody, { browser: <Kbd>/fishingadmin browser</Kbd>, enc: <Kbd>/fishing encyclopedia</Kbd> })}
       </p>
+      <MenusDibujados module="fishing" version="1.1.14" />
 
       <SectionHeading id="api">{c.apiTitle}</SectionHeading>
       <CodeBlock
