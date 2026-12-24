@@ -912,6 +912,34 @@ export function Mobs({ onNavigate }: { onNavigate: (slug: string) => void }) {
       </p>
       <CodeBlock language="yaml" code={c.jfMagicCode} />
       <p>{fill(c.jfUpdate190, { srp: <Kbd>/srp publish</Kbd> })}</p>
+      <p>
+        <strong>{c.jfFlyTitle}.</strong>{" "}
+        {fill(c.jfFly, {
+          flight: <code>flight</code>,
+          mobs: <code>mobs/</code>,
+          while: <code>while</code>,
+          ground: <code>GROUND</code>,
+          air: <code>AIR</code>,
+          any: <code>ANY</code>,
+        })}
+      </p>
+      <CodeBlock language="yaml" code={c.jfFlyCode} />
+      <p>
+        <strong>{c.jfPartsTitle}.</strong>{" "}
+        {fill(c.jfParts, { parts: <code>parts</code>, chain: <code>CHAIN</code>, fixed: <code>FIXED</code> })}
+      </p>
+      <CodeBlock language="yaml" code={c.jfPartsCode} />
+      <p>
+        <strong>{c.jfMovesTitle}.</strong>{" "}
+        {fill(c.jfMoves, {
+          safe: <code>shape: SAFE</code>,
+          burrow: <code>BURROW</code>,
+          grab: <code>GRAB</code>,
+          fly: <code>FLY</code>,
+          dive: <code>DIVE</code>,
+        })}
+      </p>
+      <p>{fill(c.jfUpdate1110, { srp: <Kbd>/srp publish</Kbd> })}</p>
 
       <SectionHeading id="ia" level={3}>{c.pfTitle}</SectionHeading>
       <p>{fill(c.pfIntro, { dir: <code>ai/</code> })}</p>
