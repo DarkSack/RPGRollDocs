@@ -16,6 +16,8 @@ import {
 } from "../components/ui";
 import { useI18n, fill } from "../i18n";
 import { ADDONS_E_COPY, type AddonsECopy } from "./copy/addonsE";
+import { LibMinima } from "./LibMinima";
+import { MenusDibujados } from "./MenusDibujados";
 
 type MagicCopy = AddonsECopy["magic"];
 
@@ -65,7 +67,7 @@ export function Magic({ onNavigate }: { onNavigate: (slug: string) => void }) {
       </Callout>
 
       <SectionHeading id="requisitos">{c.reqTitle}</SectionHeading>
-      <CodeBlock language="yaml" code={"depend: [RPGRoll-Lib, RPGRoll]\nsoftdepend: [RPGRoll-FX, RPGRoll-Effects]"} />
+      <CodeBlock language="yaml" code={"depend: [RPGRoll-Lib, RPGRoll]\nsoftdepend: [RPGRoll-FX, RPGRoll-Effects, SackResourcePack]"} />
       <p>
         {fill(c.reqBody, {
           fx: (
@@ -86,6 +88,7 @@ export function Magic({ onNavigate }: { onNavigate: (slug: string) => void }) {
           ),
         })}
       </p>
+      <LibMinima version="1.1.15" />
 
       <SectionHeading id="escuelas">{c.schoolsTitle}</SectionHeading>
       <p>
@@ -328,6 +331,7 @@ export function Magic({ onNavigate }: { onNavigate: (slug: string) => void }) {
           spellbook: <Kbd>/magic spellbook</Kbd>,
         })}
       </p>
+      <MenusDibujados module="magic" version="1.1.15" />
 
       <SectionHeading id="api">{c.apiTitle}</SectionHeading>
       <CodeBlock
