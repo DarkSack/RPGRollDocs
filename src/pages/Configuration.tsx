@@ -5,6 +5,7 @@ import { useI18n, fill, localizedConfigFile, localizedConfigKey, localizedPageLa
 import { CONFIG_DB_COPY } from "./copy/configDatabase";
 import { pagePath } from "../content/seo";
 import { Novedades119 } from "./Novedades119";
+import { MenusDibujados } from "./MenusDibujados";
 
 export function Configuration({ onNavigate }: { onNavigate: (slug: string) => void }) {
   const { locale } = useI18n();
@@ -25,6 +26,7 @@ export function Configuration({ onNavigate }: { onNavigate: (slug: string) => vo
       {configFiles.map((file) => (
         <div key={file.filename}>
           <SectionHeading id={file.filename.replace(".yml", "")}>{file.filename}</SectionHeading>
+          {file.filename === "config.yml" && <MenusDibujados module="core" version="1.1.13" />}
           <p className="text-sm" style={{ color: "var(--text-dim)" }}>
             <code className="text-xs">{file.path}</code> —{" "}
             {localizedConfigFile(file.filename, file.description, locale)}
