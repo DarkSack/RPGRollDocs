@@ -25,7 +25,7 @@ const diagEn: Record<string, { symptom: string; causes: string[]; fix: string }>
   "lib-vieja": {
     symptom: "An addon says “necesita RPGRoll-Lib 1.1.16 o más; hay …” and disables itself",
     causes: [
-      "The server's RPGRoll-Lib is older than the one the addon asks for. Since Dungeons 1.4.1, Structures 1.3.7, Extras 1.1.13, Guilds 1.1.13, Items 1.1.14, Machines 1.1.14, Pass 1.1.12, Quests 1.1.12, NPCs 1.1.11, Mobs 1.8.0, Effects 1.1.10, Ascension 1.1.10, Seasons 1.1.10, Chat 1.1.12, RPGRoll-FX 1.1.10 and Crates 1.1.14, version 1.1.16 is required.",
+      "The server's RPGRoll-Lib is older than the one the addon asks for. Since Dungeons 1.4.1, Structures 1.3.7, Extras 1.1.13, Guilds 1.1.13, Items 1.1.14, Machines 1.1.14, Pass 1.1.12, Quests 1.1.12, NPCs 1.1.11, Mobs 1.8.0, Effects 1.1.10, Ascension 1.1.10, Seasons 1.1.10, Chat 1.1.12, RPGRoll-FX 1.1.10, Crates 1.1.14 and Enchantments 1.2.0, version 1.1.16 is required.",
       "There are two RPGRoll-Lib jars in plugins/ and the old one is the one that loads.",
     ],
     fix: "Download the latest RPGRoll-Lib (free, no license) from https://shop.sackito.online/api/rpgroll-lib, delete the old one from plugins/ and restart. If you have 1.1.15, replace it even without this message: with it, players could place furniture or create warps in other people's territory.",
@@ -106,8 +106,8 @@ const caveatTitlesEn: Map_ = {
     "unlocked_skills/unlocked_traits does not validate that the content exists",
   "npcs::El orden de GIVE_ITEM y TAKE_ITEM importa": "The order of GIVE_ITEM and TAKE_ITEM matters",
   "items::Son informativos, no bloquean nada": "They are informational; they block nothing",
-  "encantamientos::No pasa por la mesa de encantar, el yunque, ni el grindstone":
-    "It does not go through the enchanting table, the anvil or the grindstone",
+  "encantamientos::No sale en la mesa de encantar vanilla":
+    "It does not come out of the vanilla enchanting table",
   "encantamientos::apply/remove no pueden fallar por conflicto silenciosamente":
     "apply/remove cannot fail silently on a conflict",
   "quests::reload no recarga las regiones": "reload does not reload the regions",
@@ -180,8 +180,8 @@ const caveatBodiesEn: Map_ = {
     "For a \"purchase\" to actually work you need two conditionals with the same condition: first the one that hands over the item, then the one that charges. If charging came first, the second conditional would re-evaluate HAS_ITEM without the gold just deducted and would never hand over the sword. There is no \"atomic transaction\" action — they are two independent checks in sequence.",
   "items::Son informativos, no bloquean nada":
     "ItemRequirementChecker only returns the list of unmet reasons — the real gear warns in chat when you equip an item whose requirements you do not meet, but it does not stop you from equipping or using it. The completed-quests field is not even evaluated yet (it parses from YAML but no code reads it).",
-  "encantamientos::No pasa por la mesa de encantar, el yunque, ni el grindstone":
-    "There is no listener for PrepareItemEnchantEvent, EnchantItemEvent or PrepareAnvilEvent. A custom enchantment is applied in only two ways: with /renchant apply|give, or programmatically from another addon (which is how RPGRoll-Items does it).",
+  "encantamientos::No sale en la mesa de encantar vanilla":
+    "There is no listener for PrepareItemEnchantEvent or EnchantItemEvent. A custom enchantment comes from the Super Enchanter, a book on the anvil, /renchant apply|give, or another addon (which is what RPGRoll-Items does).",
   "encantamientos::apply/remove no pueden fallar por conflicto silenciosamente":
     "If the enchantment exceeds its maximum level, clashes with one already on the item (via conflicts), or the item is not in an allowed category, /renchant apply responds with the exact reason instead of applying it halfway.",
   "quests::reload no recarga las regiones":
@@ -269,7 +269,7 @@ const diagPt: Record<string, { symptom: string; causes: string[]; fix: string }>
   "lib-vieja": {
     symptom: "Um addon diz “necesita RPGRoll-Lib 1.1.16 o más; hay …” e se desativa",
     causes: [
-      "O RPGRoll-Lib do servidor é anterior ao que o addon pede. Desde Dungeons 1.4.1, Structures 1.3.7, Extras 1.1.13, Guilds 1.1.13, Items 1.1.14, Machines 1.1.14, Pass 1.1.12, Quests 1.1.12, NPCs 1.1.11, Mobs 1.8.0, Effects 1.1.10, Ascension 1.1.10, Seasons 1.1.10, Chat 1.1.12, RPGRoll-FX 1.1.10 e Crates 1.1.14 é preciso o 1.1.16.",
+      "O RPGRoll-Lib do servidor é anterior ao que o addon pede. Desde Dungeons 1.4.1, Structures 1.3.7, Extras 1.1.13, Guilds 1.1.13, Items 1.1.14, Machines 1.1.14, Pass 1.1.12, Quests 1.1.12, NPCs 1.1.11, Mobs 1.8.0, Effects 1.1.10, Ascension 1.1.10, Seasons 1.1.10, Chat 1.1.12, RPGRoll-FX 1.1.10, Crates 1.1.14 e Enchantments 1.2.0 é preciso o 1.1.16.",
       "Há dois jars do RPGRoll-Lib em plugins/ e o antigo é o que carrega.",
     ],
     fix: "Baixe o último RPGRoll-Lib (grátis, sem licença) em https://shop.sackito.online/api/rpgroll-lib, apague o antigo de plugins/ e reinicie. Se você tem o 1.1.15, troque mesmo sem ver este aviso: com ele dava para colocar móveis ou criar warps em território alheio.",
@@ -350,8 +350,8 @@ const caveatTitlesPt: Map_ = {
     "unlocked_skills/unlocked_traits não valida se o conteúdo existe",
   "npcs::El orden de GIVE_ITEM y TAKE_ITEM importa": "A ordem de GIVE_ITEM e TAKE_ITEM importa",
   "items::Son informativos, no bloquean nada": "São informativos, não bloqueiam nada",
-  "encantamientos::No pasa por la mesa de encantar, el yunque, ni el grindstone":
-    "Não passa pela mesa de encantamento, bigorna nem grindstone",
+  "encantamientos::No sale en la mesa de encantar vanilla":
+    "Não sai na mesa de encantamento vanilla",
   "encantamientos::apply/remove no pueden fallar por conflicto silenciosamente":
     "apply/remove não podem falhar por conflito em silêncio",
   "quests::reload no recarga las regiones": "reload não recarrega as regiões",
@@ -424,8 +424,8 @@ const caveatBodiesPt: Map_ = {
     "Para que uma \"compra\" funcione de verdade são necessários dois condicionais com a mesma condição: primeiro o que entrega o item, depois o que cobra. Se a cobrança viesse primeiro, o segundo condicional reavaliaria HAS_ITEM já sem o ouro recém-descontado e nunca chegaria a entregar a espada. Não há uma ação de \"transação atômica\" — são duas verificações independentes em sequência.",
   "items::Son informativos, no bloquean nada":
     "O ItemRequirementChecker só devolve a lista de motivos não cumpridos — o equipamento real avisa no chat ao equipar um item cujos requisitos você não cumpre, mas não impede equipá-lo nem usá-lo. O campo completed-quests nem sequer é avaliado ainda (é parseado do YAML mas nenhum código o consulta).",
-  "encantamientos::No pasa por la mesa de encantar, el yunque, ni el grindstone":
-    "Não há nenhum listener para PrepareItemEnchantEvent, EnchantItemEvent nem PrepareAnvilEvent. Um encantamento próprio só é aplicado de duas formas: com /renchant apply|give, ou programaticamente a partir de outro addon (é assim que o RPGRoll-Items faz).",
+  "encantamientos::No sale en la mesa de encantar vanilla":
+    "Não há nenhum listener para PrepareItemEnchantEvent nem EnchantItemEvent. Um encantamento próprio se consegue no Super Encantador, com um livro na bigorna, com /renchant apply|give ou a partir de outro addon (é assim que o RPGRoll-Items faz).",
   "encantamientos::apply/remove no pueden fallar por conflicto silenciosamente":
     "Se o encantamento exceder o seu nível máximo, conflitar com um já presente no item (via conflicts), ou o item não pertencer a uma categoria permitida, /renchant apply responde com o motivo exato em vez de aplicá-lo pela metade.",
   "quests::reload no recarga las regiones":

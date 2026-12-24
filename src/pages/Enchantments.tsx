@@ -16,6 +16,7 @@ import {
 } from "../components/ui";
 import { useI18n, fill } from "../i18n";
 import { ENCHANTMENTS_COPY, type EnchantmentsCopy } from "./copy/enchantments";
+import { LibMinima } from "./LibMinima";
 import { Novedades119 } from "./Novedades119";
 
 const enchantmentFields = (c: EnchantmentsCopy): YamlField[] => [
@@ -40,6 +41,24 @@ const enchantmentFields = (c: EnchantmentsCopy): YamlField[] => [
   { key: "chance", label: c.fChance, type: "string", placeholder: c.fChancePh },
 ];
 
+/** Lo nuevo de la 1.2.0, por grupos; los parámetros de cada efecto están en _reference_full.yml. */
+const EFFECTS_120 = [
+  ["fxCombat", "DAMAGE_REDUCTION, LIFESTEAL, THORNS, BLEED, CHAIN, FREEZE, EXTINGUISH, CLEANSE, REVIVE, SUMMON, CANCEL_EVENT"],
+  ["fxMove", "PULL, LAUNCH, DASH"],
+  ["fxProj", "PROJECTILE_MODIFY, VOLLEY, HOMING, SHOOT"],
+  ["fxLoot", "DROP_MULTIPLIER, DROP_ITEM, DROP_HEAD, TELEKINESIS, GIVE_EXP, EXP_MULTIPLIER, MONEY, GROW"],
+  ["fxGear", "ATTRIBUTE, FEED, REPAIR_ITEM, KEEP_ITEM"],
+  ["fxMsg", "ACTION_BAR, TITLE"],
+] as const;
+
+const NEW_120 = [
+  ["gMelee", "backstab, beheading, berserker, bleeding, chain_lightning, execute, flame_wave, frenzy, giant_slayer, holy_strike, looter, quake, reach, shadow_step, soul_harvest, vampirism, vortex, wither_touch, wolf_pack"],
+  ["gRanged", "explosive_arrow, frost_arrow, grapple, homing, hunter_mark, sniper, storm_trident, volley"],
+  ["gArmor", "dash, dodge, gills, guardian_angel, iron_skin, last_stand, molten, night_eyes, nourishment, purity, spikes, spring_heels, stride, sun_blessing, swiftness, vitality"],
+  ["gTools", "angler_feast, bountiful, green_thumb, haste_rush, long_arm, prospector, treasure_hunter, wisdom"],
+  ["gAny", "preservation, self_repair, soulbound, telekinesis"],
+] as const;
+
 export function Enchantments({ onNavigate }: { onNavigate: (slug: string) => void }) {
   const { locale } = useI18n();
   const c = ENCHANTMENTS_COPY[locale];
@@ -54,8 +73,7 @@ export function Enchantments({ onNavigate }: { onNavigate: (slug: string) => voi
         {fill(c.noVanillaBody, {
           events: (
             <>
-              <code>PrepareItemEnchantEvent</code>, <code>EnchantItemEvent</code> &amp;{" "}
-              <code>PrepareAnvilEvent</code>
+              <code>PrepareItemEnchantEvent</code> &amp; <code>EnchantItemEvent</code>
             </>
           ),
           cmd: <Kbd>/renchant apply|give</Kbd>,
@@ -63,7 +81,8 @@ export function Enchantments({ onNavigate }: { onNavigate: (slug: string) => voi
       </Callout>
 
       <SectionHeading id="requisitos">{c.reqTitle}</SectionHeading>
-      <CodeBlock language="yaml" code={"depend: [RPGRoll-Lib]\nsoftdepend: [RPGRoll, RPGRoll-FX, PlaceholderAPI, Vault]"} />
+      <CodeBlock language="yaml" code={"depend: [RPGRoll-Lib]\nsoftdepend: [SackResourcePack, RPGRoll, RPGRoll-FX, PlaceholderAPI, Vault]"} />
+      <LibMinima version="1.2.0" />
       <p>
         {fill(c.reqBody, {
           items: <strong>{c.itemsWord}</strong>,
@@ -90,7 +109,7 @@ export function Enchantments({ onNavigate }: { onNavigate: (slug: string) => voi
           list: (
             <code>
               WEAPON, ARMOR, HELMET, CHESTPLATE, LEGGINGS, BOOTS, TOOLS, BOW, CROSSBOW, TRIDENT,
-              FISHING_ROD, SWORD, PICKAXE, AXE, SHOVEL, HOE, SHIELD, ANY
+              FISHING_ROD, SWORD, PICKAXE, AXE, SHOVEL, HOE, SHIELD, MACE, SPEAR, ANY
             </code>
           ),
           material: <code>Material</code>,
@@ -101,6 +120,7 @@ export function Enchantments({ onNavigate }: { onNavigate: (slug: string) => voi
       <SectionHeading id="niveles">{c.levelsTitle}</SectionHeading>
       <p>
         {fill(c.levelsBody, {
+          formula: <code>{'"2 + {level} * 1.5"'}</code>,
           block: <code>levels: &lt;n&gt;:</code>,
           pairs: <code>clave: número</code>,
           ph: <code>{'"{clave}"'}</code>,
@@ -126,6 +146,18 @@ export function Enchantments({ onNavigate }: { onNavigate: (slug: string) => voi
           <Tr><Td className="font-mono text-xs">SHIELD_BLOCK</Td><Td>{c.eShieldBlock}</Td></Tr>
           <Tr><Td className="font-mono text-xs">SHIELD_DISABLE</Td><Td>{c.eShieldDisable}</Td></Tr>
           <Tr><Td className="font-mono text-xs">EXP_PICKUP</Td><Td>{c.eExpPickup}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">PROJECTILE_SHOOT</Td><Td>{c.eShoot}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">PROJECTILE_HIT</Td><Td>{c.eHit}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">PROJECTILE_LAND</Td><Td>{c.eLand}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">FATAL_DAMAGE</Td><Td>{c.eFatal}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">BLOCK_DROP</Td><Td>{c.eDrop}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">RIGHT_CLICK, LEFT_CLICK</Td><Td>{c.eClicks}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">SNEAK, SPRINT</Td><Td>{c.eMoves}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">FISH</Td><Td>{c.eFish}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">CONSUME</Td><Td>{c.eConsume}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">ITEM_DAMAGE</Td><Td>{c.eItemDamage}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">POTION_GAIN</Td><Td>{c.ePotion}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">PASSIVE</Td><Td>{c.ePassive}</Td></Tr>
         </tbody>
       </Table>
       <p>
@@ -141,6 +173,7 @@ export function Enchantments({ onNavigate }: { onNavigate: (slug: string) => voi
         {fill(c.condBody, {
           fn: <code>player.hasPermission(perm)</code>,
           cmp: <code>izquierda operador derecha</code>,
+          ops: <code>{"&& ||"}</code>,
         })}
       </p>
       <Table>
@@ -159,12 +192,17 @@ export function Enchantments({ onNavigate }: { onNavigate: (slug: string) => voi
           <Tr><Td className="font-mono text-xs">weather</Td><Td>{c.tWeather}</Td></Tr>
           <Tr><Td className="font-mono text-xs">target.type</Td><Td>{c.tTargetType}</Td></Tr>
           <Tr><Td className="font-mono text-xs">target.health</Td><Td>{c.tNumber}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">level, player.maxhealth, .healthpercent, .y, .light, .biome, .gamemode, .sprinting, .swimming, .gliding, .blocking, .inwater, .burning, .falling</Td><Td>{c.vPlayer}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">target.maxhealth, .healthpercent, .distance, .player, .undead, .boss, .burning, .inwater, .behind</Td><Td>{c.vTarget}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">hit.damage, hit.final, hit.cause, hit.critical, block.type, item.type, item.durabilitypercent, potion.type, potion.harmful</Td><Td>{c.vHit}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">dimension, time</Td><Td>{c.vWorld}</Td></Tr>
+          <Tr><Td className="font-mono text-xs">player.hasEffect(…), target.hasEffect(…)</Td><Td>{c.vFx}</Td></Tr>
         </tbody>
       </Table>
       <p>
         {fill(c.cmpBody, {
           num: <code>{"== != < <= > >="}</code>,
-          txt: <code>{"== !="}</code>,
+          txt: <code>{"== != in, not in"}</code>,
         })}
       </p>
 
@@ -202,8 +240,27 @@ export function Enchantments({ onNavigate }: { onNavigate: (slug: string) => voi
       </Table>
       <p>{c.breakBody}</p>
       <p>
-        {fill(c.paramsBody, { ph: <code>{'"{clave}"'}</code>, levels: <code>levels</code> })}
+        {fill(c.paramsBody, {
+          ph: <code>{'"{clave}"'}</code>,
+          levels: <code>levels</code>,
+          formula: <code>{'"2 + {level} * 1.5"'}</code>,
+          common: <code>chance, conditions, delay, repeat, interval</code>,
+          area: <code>apply-to: self, target, nearby, nearby_monsters, nearby_players, nearby_all</code>,
+        })}
       </p>
+
+      <SectionHeading id="efectos-120">{c.fxTitle}</SectionHeading>
+      <Table>
+        <Thead>
+          <Th>{c.thFor}</Th>
+          <Th>{c.thType}</Th>
+        </Thead>
+        <tbody>
+          {EFFECTS_120.map(([k, types]) => (
+            <Tr key={k}><Td>{c[k]}</Td><Td className="font-mono text-xs">{types}</Td></Tr>
+          ))}
+        </tbody>
+      </Table>
 
       <SectionHeading id="incluidos">{c.includedTitle}</SectionHeading>
       <Table>
@@ -235,6 +292,31 @@ export function Enchantments({ onNavigate }: { onNavigate: (slug: string) => voi
               <code>thunder</code>
             </>
           ),
+        })}
+      </p>
+
+      <SectionHeading id="incluidos-120">{c.newTitle}</SectionHeading>
+      <p>{fill(c.newBody, { folder: <code>enchantments/</code>, browser: <Kbd>/renchant browser</Kbd> })}</p>
+      <Table>
+        <Thead>
+          <Th>{c.thFor}</Th>
+          <Th>{c.thId}</Th>
+        </Thead>
+        <tbody>
+          {NEW_120.map(([k, ids]) => (
+            <Tr key={k}><Td>{c[k]}</Td><Td className="font-mono text-xs">{ids}</Td></Tr>
+          ))}
+        </tbody>
+      </Table>
+
+      <SectionHeading id="maximos">{c.maxTitle}</SectionHeading>
+      <p>
+        {fill(c.maxBody, {
+          extra: <code>extra-levels: 5</code>,
+          caps: <code>caps</code>,
+          hard: <code>hard-cap: 20</code>,
+          config: <code>config.yml</code>,
+          reload: <Kbd>/renchant reload</Kbd>,
         })}
       </p>
 
@@ -308,67 +390,47 @@ export function Enchantments({ onNavigate }: { onNavigate: (slug: string) => voi
       </Callout>
 
       <Callout tone="tip" title={c.refTitle}>
-        {fill(c.refBody, { file: <code>enchantments/reference_full.yml</code> })}
+        {fill(c.refBody, { file: <code>enchantments/_reference_full.yml</code> })}
       </Callout>
       <CodeBlock
         language="yaml"
-        filename="enchantments/reference_full.yml"
+        filename="enchantments/thunder_guard.yml"
         code={
-          "id: reference_full_example\n" +
-          'display-name: "&d&lEncantamiento de Referencia"\n' +
-          "rarity: DIVINE\n" +
-          "max-level: 5\n" +
-          "\n" +
-          "categories:\n" +
-          "  - WEAPON\n" +
-          "  - BOW\n" +
-          "\n" +
-          "allowed-items:\n" +
-          "  - NETHERITE_SWORD\n" +
-          "  - DIAMOND_SWORD\n" +
-          "  - BOW\n" +
-          "\n" +
-          "conflicts:\n" +
-          "  - lifesteal\n" +
-          "  - frost\n" +
-          "\n" +
-          "trigger:\n" +
-          "  - PLAYER_ATTACK\n" +
-          "  - ENTITY_KILL\n" +
-          "\n" +
-          "conditions:\n" +
-          '  - "sneaking"\n' +
-          '  - "health-below:50%"\n' +
-          "\n" +
-          "chance: 35%\n" +
-          "\n" +
-          "levels:\n" +
-          "  1:\n" +
-          "    damage: 2\n" +
-          "    duration-ticks: 40\n" +
-          "  5:\n" +
-          "    damage: 12\n" +
-          "    duration-ticks: 140\n" +
-          "\n" +
-          "effects:\n" +
-          "  - LIGHTNING\n" +
-          "  - type: DAMAGE\n" +
-          '    amount: "4"\n' +
-          "  - type: POTION\n" +
-          "    potion: WITHER\n" +
-          '    amplifier: "1"\n' +
-          '    duration: "60"\n' +
-          "  - type: FIRE\n" +
-          '    duration: "100"\n' +
-          "  - type: PARTICLE\n" +
-          "    particle: FLAME\n" +
-          '    count: "20"\n' +
-          "  - type: SOUND\n" +
-          "    sound: ENTITY_LIGHTNING_BOLT_THUNDER\n" +
-          "  - type: MESSAGE\n" +
-          '    value: "&d¡El Encantamiento de Referencia se activó!"\n' +
-          "  - type: COMMAND\n" +
-          '    command: "give %player% diamond 1"\n'
+          'id: thunder_guard\n' +
+          'display-name: "&eGuardia del trueno"\n' +
+          'rarity: EPIC\n' +
+          'max-level: 5\n' +
+          'description:\n' +
+          '  - "&7{10 + level * 5}% de soltar un rayo"\n' +
+          '  - "&7Recarga: {10 - level} s"\n' +
+          '\n' +
+          'categories:\n' +
+          '  - WEAPON\n' +
+          '\n' +
+          'trigger:\n' +
+          '  - PLAYER_ATTACK\n' +
+          'chance: "10 + {level} * 5"\n' +
+          'cooldown: "10 - {level}"\n' +
+          'conditions:\n' +
+          '  - "target.undead == true || target.boss == true"\n' +
+          '\n' +
+          'effects:\n' +
+          '  - LIGHTNING\n' +
+          '  - type: DAMAGE\n' +
+          '    amount: "2 + {level} * 1.5"\n' +
+          '\n' +
+          'abilities:\n' +
+          '  - trigger: [ENTITY_KILL]\n' +
+          '    conditions:\n' +
+          '      - "target.type in ZOMBIE, HUSK"\n' +
+          '    effects:\n' +
+          '      - type: HEAL\n' +
+          '        amount: "{level}"\n' +
+          '      - type: DAMAGE\n' +
+          '        apply-to: nearby_monsters\n' +
+          '        radius: 4\n' +
+          '        amount: "2 + {level}"\n' +
+          '        delay: 10\n'
         }
       />
 
@@ -425,7 +487,16 @@ export function Enchantments({ onNavigate }: { onNavigate: (slug: string) => voi
       <p>
         {fill(c.guiBody, {
           browser: <Kbd>/renchant browser</Kbd>,
-          fmt: <code>{"TIPO;clave=valor,clave2=valor2"}</code>,
+          fmt: <code>{"TIPO;clave=valor;clave2=valor2"}</code>,
+        })}
+      </p>
+      <p>{c.guiEditBody}</p>
+      <p>
+        {fill(c.guiMenusBody, {
+          publish: <Kbd>/srp publish</Kbd>,
+          pack: <code>menus.pack</code>,
+          config: <code>config.yml</code>,
+          empty: <code>""</code>,
         })}
       </p>
       <Callout tone="info">

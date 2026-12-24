@@ -7,9 +7,8 @@ const es = {
   intro:
     "Sistema de encantamientos 100% personalizado — no son {ench} reales, sino datos propios guardados en el PDC del ítem, con triggers, condiciones y efectos configurables en YAML.",
 
-  noVanillaTitle: "No pasa por la mesa de encantar, el yunque, ni el grindstone",
-  noVanillaBody:
-    "No hay ningún listener para {events}. Un encantamiento propio solo se aplica de dos formas: con {cmd}, o programáticamente desde otro addon (así lo hace RPGRoll-Items).",
+  noVanillaTitle: "No sale en la mesa de encantar vanilla",
+  noVanillaBody: "No hay ningún listener para {events}. Un encantamiento propio se consigue en el Súper encantador, con un libro en el yunque, con {cmd} o desde otro addon (así lo hace RPGRoll-Items).",
 
   reqTitle: "Requisitos",
   reqBody:
@@ -24,9 +23,8 @@ const es = {
   catBody:
     "Cada definición puede restringir en qué ítems es válida vía {categories} (una o más de {list}, cada una con su propia lógica de qué {material} matchea) o, si necesitas algo más específico, una lista explícita de {allowed} que tiene prioridad sobre las categorías.",
 
-  levelsTitle: "Niveles: tabla de overrides, no fórmula",
-  levelsBody:
-    "No hay ninguna fórmula de escalado — cada nivel define su propio bloque {block} con pares {pairs} libres, y los efectos referencian esos valores con {ph}. Si un nivel no tiene bloque propio, cada placeholder cae a su valor por defecto hardcodeado en el efecto (no hay interpolación entre niveles vecinos).",
+  levelsTitle: "Niveles: fórmula o tabla",
+  levelsBody: "Lo más corto es escribir la cuenta en el propio efecto: {formula}. Admite + - * / % ^, paréntesis, min, max, floor, ceil, round, abs, sqrt, rand(a, b) y cualquier número de las condiciones. También puedes dar valores a mano: cada nivel lleva su bloque {block} con pares {pairs} libres, y los efectos los leen con {ph}. Un nivel sin bloque toma los del anterior.",
 
   triggersTitle: "Triggers",
   triggersIntro: "Fijos en un enum — no hay forma de sumar triggers custom sin tocar el código del addon:",
@@ -44,12 +42,23 @@ const es = {
     "EntityDamageEvent cuando el escudo del jugador para el golpe (objetivo = el atacante, o quien disparó el proyectil)",
   eShieldDisable: "PlayerShieldDisableEvent (Paper): un hacha le desactiva el escudo",
   eExpPickup: "PlayerExpChangeEvent al recoger experiencia (lo que sobra tras la Reparación vanilla)",
+  eShoot: "dispara un arco o una ballesta, o lanza un tridente",
+  eHit: "su proyectil le da a alguien",
+  eLand: "su proyectil se clava en un bloque",
+  eFatal: "un golpe lo mataría",
+  eDrop: "lo que suelta el bloque que rompió (con Fortuna)",
+  eClicks: "clic derecho o izquierdo, al aire o a un bloque",
+  eMoves: "empieza a agacharse o a correr",
+  eFish: "saca algo con la caña",
+  eConsume: "come o bebe",
+  eItemDamage: "el propio ítem se gasta",
+  ePotion: "va a recibir un efecto de poción",
+  ePassive: "cada segundo mientras lo lleva",
   scanBody:
     "En cada uno de estos eventos, el addon revisa mano principal, offhand, casco, pechera, piernas y botas del jugador en busca de encantamientos propios, y por cada uno: tira {chance}, evalúa {conditions}, y si todo pasa ejecuta sus {effects}. Los efectos reciben además el evento, el ítem encantado y su ranura: los de herramienta solo actúan si el ítem está en la mano principal.",
 
   condTitle: "Condiciones",
-  condBody:
-    "No es un lenguaje de expresiones completo — solo dos formas soportadas: una llamada a función (en la práctica, solo existe {fn}), o una comparación {cmp} contra una tabla fija de variables:",
+  condBody: "Dos formas: una función ({fn} y las de efectos de poción de la tabla) o una comparación {cmp}. Dentro de una misma condición puedes unir varias con {ops}.",
   thVariable: "Variable",
   thType: "Tipo",
   tNumber: "número",
@@ -60,8 +69,12 @@ const es = {
   tWorld: "texto (nombre del mundo)",
   tWeather: "texto (STORM / RAIN / CLEAR)",
   tTargetType: "texto (tipo de entidad del objetivo)",
-  cmpBody:
-    "Comparaciones numéricas admiten {num}; las de texto solo {txt} (sin distinguir mayúsculas). Todas las condiciones de la lista se combinan con Y (todas deben cumplirse) — una lista vacía siempre pasa, y cualquier variable no reconocida hace fallar la condición en silencio (sin log de error).",
+  vPlayer: "del jugador",
+  vTarget: "del objetivo",
+  vHit: "del golpe, el bloque, el ítem o la poción",
+  vWorld: "del mundo: NORMAL, NETHER, THE_END; DAY, NIGHT",
+  vFx: "tiene ese efecto de poción",
+  cmpBody: "Las comparaciones numéricas admiten {num}; las de texto, {txt} (sin distinguir mayúsculas). Tienen que cumplirse todas las condiciones de la lista; una lista vacía siempre pasa. Lo que esté mal escrito se avisa en la consola al cargar.",
 
   effectsTitle: "Efectos",
   thWhat: "Qué hace",
@@ -99,8 +112,7 @@ const es = {
     "Con SHIELD_DISABLE: multiplica el tiempo que el hacha deja el escudo desactivado por {factor}; 0 lo evita.",
   breakBody:
     "Los efectos que rompen varios bloques lo hacen como si los rompiera el jugador, uno a uno: cada bloque lanza su BlockBreakEvent, así que lo respetan GriefPrevention y WorldGuard, lo registra CoreProtect, gasta la herramienta (nunca hasta romperla: siempre le deja 2 usos) y aplica Fortuna.",
-  paramsBody:
-    "Los parámetros numéricos aceptan tanto un número literal como {ph} para leerlo del bloque {levels} del nivel actual.",
+  paramsBody: "Los parámetros numéricos aceptan un número, una fórmula ({formula}) o {ph} para leerlo del bloque {levels}. Cualquier efecto admite además {common}; los que actúan sobre alguien, {area}.",
 
   includedTitle: "Encantamientos incluidos",
   thId: "Id",
@@ -112,26 +124,41 @@ const es = {
   wSword: "espada",
   wShield: "escudo",
   wAny: "cualquiera",
-  iVeinminer: "Minero de vetas I–III (12/24/48 bloques). Agachado no se activa.",
+  iVeinminer: "Minero de vetas I–V (12/24/48/72/100 bloques). Agachado no se activa.",
   iTimber: "Leñador I–III (24/64/160 troncos), deshace las hojas. Agachado no se activa.",
   iAutosmelt: "Autofundición.",
-  iHammer: "Martillo I–II (3x3 y 5x5). Choca con el minero de vetas.",
-  iTiller: "Azada amplia I–II (3x3 y 5x5): labra, cosecha y replanta.",
-  iMending:
-    "Reparación avanzada I–III (3, 4 y 4 de durabilidad por punto; el III repara todo el equipo).",
-  iSharpness: "Filo avanzado I–V: +1 a +5 de daño encima del Filo vanilla.",
-  iReflect: "Reflejo I–III (25/50/80 %).",
+  iHammer: "Martillo I–III (3x3, 5x5 y 7x7). Choca con el minero de vetas.",
+  iTiller: "Azada amplia I–III (3x3, 5x5 y 7x7): labra, cosecha y replanta.",
+  iMending: "Reparación avanzada I–V (3, 4, 4, 5 y 6 de durabilidad por punto; desde el III repara todo el equipo).",
+  iSharpness: "Filo avanzado I–X: +1 a +10 de daño encima del Filo vanilla.",
+  iReflect: "Reflejo I–IV (25/50/80/100 %).",
   iParry: "Parada I–III: un golpe en el primer medio segundo de bloqueo aturde y empuja al atacante.",
-  iBash: "Embestida I–II: cada golpe parado empuja al atacante.",
+  iBash: "Embestida I–IV: cada golpe parado empuja al atacante.",
   iTemper: "Temple I–III: el hacha desactiva el escudo un 60 %, un 30 % o nada del tiempo.",
-  iAegis: "Égida I–III: un 30 % de las veces, parar un golpe da corazones de absorción.",
-  extraBody: "Además vienen {ids}. Todos funcionan igual en Java y en Bedrock: viven en el servidor.",
+  iAegis: "Égida I–V: un 30 % de las veces, parar un golpe da corazones de absorción.",
+  extraBody: "Además vienen {ids}. Con los de la 1.2.0 (tabla siguiente) son 72. Todos viven en el servidor.",
+  fxTitle: "Efectos nuevos en la 1.2.0",
+  fxCombat: "Combate",
+  fxMove: "Movimiento",
+  fxProj: "Proyectiles",
+  fxLoot: "Botín y mundo",
+  fxGear: "Equipo",
+  fxMsg: "Avisos",
+  newTitle: "Los 55 de la 1.2.0",
+  newBody: "Cada uno es un archivo de {folder} con su descripción por nivel, y sale en el Súper encantador y en {browser}.",
+  gMelee: "Cuerpo a cuerpo",
+  gRanged: "Arco, ballesta y tridente",
+  gArmor: "Armadura",
+  gTools: "Herramientas y caña",
+  gAny: "Cualquier ítem",
+  maxTitle: "Hasta dónde llegan los niveles",
+  maxBody: "El Súper encantador sube los encantamientos vanilla {extra} niveles por encima de su máximo (Afilado X), y {caps} da un tope propio a cada uno, hasta {hard}. Quien actualiza desde la 1.1.11 conserva su {config}, con 3 y 10: cámbialos a 5 y 20 y ejecuta {reload}. El yunque ya no recorta esos niveles; dos libros o dos ítems con el mismo nivel suben uno.",
 
   yamlTitle: "Ejemplos de archivo YAML",
   shortFormTip:
     "{effects} admite tanto la forma corta {short} (sin parámetros) como la forma detallada {long} — se pueden mezclar en la misma lista, como en el ejemplo de arriba.",
-  refTitle: "Referencia completa: todos los campos en un solo archivo",
-  refBody: "{file} (incluido en el jar) usa absolutamente todos los campos disponibles.",
+  refTitle: "Fórmulas, recarga y varias habilidades en un archivo",
+  refBody: "Este ejemplo usa lo nuevo de la 1.2.0. {file} (viene en el jar) lista todos los campos, condiciones y efectos con sus parámetros.",
 
   bTitle: "Constructor visual: Custom Enchantment",
   bDesc:
@@ -160,8 +187,9 @@ const es = {
   disConfigTitle: "Sin Vault",
   disConfig: "Sin un plugin de economía solo se puede pagar con esquirlas. {enabled} lo apaga del todo.",
   guiTitle: "GUI: navegador y editor",
-  guiBody:
-    "{browser} abre un navegador con todos los encantamientos definidos y un botón “Crear nuevo”. El editor cubre identidad, rareza, una grilla de 9 categorías y otra de 9 triggers (toggle por click), y la lista de efectos con alta rápida por chat ({fmt}).",
+  guiBody: "{browser} abre la lista de encantamientos, con su nombre y descripción, y un botón para crear uno. El editor cubre nombre, rareza, nivel máximo, probabilidad, conflictos y condiciones, las filas de categorías y de triggers (con páginas) y la lista de efectos, que se añaden por chat ({fmt}). Los niveles, la descripción, la recarga y las habilidades extra se editan en el archivo y se conservan al guardar.",
+  guiEditBody: "El menú se cierra para que escribas en el chat y vuelve solo, también al cancelar. El clic derecho sobre conflictos o condiciones los vacía.",
+  guiMenusBody: "Con SackResourcePack instalado, los 2 menús llevan su propio fondo dibujado: el arte viene en el jar y se registra solo. Tras instalar o actualizar, ejecuta {publish}; hasta entonces, y a quien no acepte el paquete, se le ven los menús de cofre normales. {pack} en {config}: {empty} los deja siempre de cofre. Desde la 1.2.0.",
   guiNote:
     "Además, la GUI de Items ({gui}) tiene su {own} editor, pero solo permite asignar {idLevel} a un ítem existente — no crea definiciones nuevas. Para eso siempre hace falta {cmd}.",
   ownWord: "propio",
@@ -209,9 +237,8 @@ const en: EnchantmentsCopy = {
   intro:
     "A 100% custom enchantment system — these are not real {ench}, but the addon's own data stored in the item's PDC, with triggers, conditions and effects configurable in YAML.",
 
-  noVanillaTitle: "It does not go through the enchanting table, the anvil, or the grindstone",
-  noVanillaBody:
-    "There is no listener for {events}. A custom enchantment is applied in only two ways: with {cmd}, or programmatically from another addon (which is what RPGRoll-Items does).",
+  noVanillaTitle: "It does not come out of the vanilla enchanting table",
+  noVanillaBody: "There is no listener for {events}. A custom enchantment comes from the Super Enchanter, a book on the anvil, {cmd}, or another addon (which is what RPGRoll-Items does).",
 
   reqTitle: "Requirements",
   reqBody:
@@ -226,9 +253,8 @@ const en: EnchantmentsCopy = {
   catBody:
     "Each definition can restrict which items it is valid on via {categories} (one or more of {list}, each with its own logic for which {material} matches) or, if you need something more specific, an explicit {allowed} list that takes precedence over the categories.",
 
-  levelsTitle: "Levels: an override table, not a formula",
-  levelsBody:
-    "There is no scaling formula — each level defines its own {block} block with free {pairs} pairs, and effects reference those values with {ph}. If a level has no block of its own, each placeholder falls back to its default hardcoded in the effect (there is no interpolation between neighboring levels).",
+  levelsTitle: "Levels: a formula or a table",
+  levelsBody: "The shortest way is to write the maths in the effect itself: {formula}. It accepts + - * / % ^, parentheses, min, max, floor, ceil, round, abs, sqrt, rand(a, b) and any number from the conditions. You can also set values by hand: each level has its {block} block with free {pairs} pairs, and effects read them with {ph}. A level without a block uses the previous one.",
 
   triggersTitle: "Triggers",
   triggersIntro: "Fixed in an enum — there is no way to add custom triggers without touching the addon's code:",
@@ -246,12 +272,23 @@ const en: EnchantmentsCopy = {
     "EntityDamageEvent when the player's shield stops the hit (target = the attacker, or whoever shot the projectile)",
   eShieldDisable: "PlayerShieldDisableEvent (Paper): an axe disables their shield",
   eExpPickup: "PlayerExpChangeEvent on picking up experience (whatever is left after vanilla Mending)",
+  eShoot: "shoots a bow or crossbow, or throws a trident",
+  eHit: "their projectile hits someone",
+  eLand: "their projectile lands in a block",
+  eFatal: "a hit would kill them",
+  eDrop: "what the broken block drops (with Fortune)",
+  eClicks: "right or left click, in the air or on a block",
+  eMoves: "starts sneaking or sprinting",
+  eFish: "catches something with the rod",
+  eConsume: "eats or drinks",
+  eItemDamage: "the item itself loses durability",
+  ePotion: "is about to get a potion effect",
+  ePassive: "every second while carried or worn",
   scanBody:
     "On each of these events, the addon scans the player's main hand, offhand, helmet, chestplate, leggings and boots for its own enchantments, and for each one: rolls {chance}, evaluates {conditions}, and if everything passes runs its {effects}. Effects also receive the event, the enchanted item and its slot: tool effects only act if the item is in the main hand.",
 
   condTitle: "Conditions",
-  condBody:
-    "It is not a full expression language — only two forms are supported: a function call (in practice, only {fn} exists), or a {cmp} comparison against a fixed table of variables:",
+  condBody: "Two forms: a function ({fn} and the potion effect ones in the table) or a {cmp} comparison. Within one condition you can join several with {ops}.",
   thVariable: "Variable",
   thType: "Type",
   tNumber: "number",
@@ -262,8 +299,12 @@ const en: EnchantmentsCopy = {
   tWorld: "text (world name)",
   tWeather: "text (STORM / RAIN / CLEAR)",
   tTargetType: "text (the target's entity type)",
-  cmpBody:
-    "Numeric comparisons accept {num}; text ones only {txt} (case-insensitive). Every condition in the list is combined with AND (all must be met) — an empty list always passes, and any unrecognized variable makes the condition fail silently (with no error log).",
+  vPlayer: "about the player",
+  vTarget: "about the target",
+  vHit: "about the hit, block, item or potion",
+  vWorld: "about the world: NORMAL, NETHER, THE_END; DAY, NIGHT",
+  vFx: "has that potion effect",
+  cmpBody: "Numeric comparisons accept {num}; text ones, {txt} (case-insensitive). Every condition in the list must be met; an empty list always passes. Anything mistyped is reported in the console on load.",
 
   effectsTitle: "Effects",
   thWhat: "What it does",
@@ -301,8 +342,7 @@ const en: EnchantmentsCopy = {
     "With SHIELD_DISABLE: multiplies how long the axe keeps the shield disabled by {factor}; 0 prevents it.",
   breakBody:
     "Effects that break several blocks do it as if the player broke them, one by one: each block fires its BlockBreakEvent, so GriefPrevention and WorldGuard are respected, CoreProtect logs it, the tool wears down (never to the point of breaking: it always leaves 2 uses) and Fortune applies.",
-  paramsBody:
-    "Numeric parameters accept either a literal number or {ph} to read it from the current level's {levels} block.",
+  paramsBody: "Numeric parameters accept a number, a formula ({formula}) or {ph} to read it from the {levels} block. Every effect also accepts {common}; those that act on someone, {area}.",
 
   includedTitle: "Bundled enchantments",
   thId: "Id",
@@ -314,26 +354,41 @@ const en: EnchantmentsCopy = {
   wSword: "sword",
   wShield: "shield",
   wAny: "any",
-  iVeinminer: "Vein Miner I–III (12/24/48 blocks). Sneaking does not trigger it.",
+  iVeinminer: "Vein Miner I–V (12/24/48/72/100 blocks). Does not trigger while sneaking.",
   iTimber: "Timber I–III (24/64/160 logs), clears the leaves. Sneaking does not trigger it.",
   iAutosmelt: "Auto-smelting.",
-  iHammer: "Hammer I–II (3x3 and 5x5). Conflicts with Vein Miner.",
-  iTiller: "Wide Hoe I–II (3x3 and 5x5): tills, harvests and replants.",
-  iMending:
-    "Advanced Mending I–III (3, 4 and 4 durability per point; III repairs all equipment).",
-  iSharpness: "Advanced Sharpness I–V: +1 to +5 damage on top of vanilla Sharpness.",
-  iReflect: "Reflect I–III (25/50/80%).",
+  iHammer: "Hammer I–III (3x3, 5x5 and 7x7). Conflicts with Vein Miner.",
+  iTiller: "Wide Hoe I–III (3x3, 5x5 and 7x7): tills, harvests and replants.",
+  iMending: "Advanced Mending I–V (3, 4, 4, 5 and 6 durability per point; from III it repairs all your gear).",
+  iSharpness: "Advanced Sharpness I–X: +1 to +10 damage on top of vanilla Sharpness.",
+  iReflect: "Reflect I–IV (25/50/80/100%).",
   iParry: "Parry I–III: a hit in the first half second of blocking stuns and pushes the attacker.",
-  iBash: "Bash I–II: every blocked hit pushes the attacker.",
+  iBash: "Bash I–IV: every blocked hit pushes the attacker back.",
   iTemper: "Temper I–III: the axe disables the shield 60%, 30% or none of the time.",
-  iAegis: "Aegis I–III: 30% of the time, blocking a hit grants absorption hearts.",
-  extraBody: "It also ships {ids}. They all work the same on Java and Bedrock: they live on the server.",
+  iAegis: "Aegis I–V: 30% of the time, blocking a hit grants absorption hearts.",
+  extraBody: "It also ships {ids}. Together with the ones from 1.2.0 (next table) that makes 72. They all live on the server.",
+  fxTitle: "New effects in 1.2.0",
+  fxCombat: "Combat",
+  fxMove: "Movement",
+  fxProj: "Projectiles",
+  fxLoot: "Loot and world",
+  fxGear: "Gear",
+  fxMsg: "Messages",
+  newTitle: "The 55 from 1.2.0",
+  newBody: "Each one is a file in {folder} with its description per level, and shows up in the Super Enchanter and in {browser}.",
+  gMelee: "Melee",
+  gRanged: "Bow, crossbow and trident",
+  gArmor: "Armor",
+  gTools: "Tools and fishing rod",
+  gAny: "Any item",
+  maxTitle: "How high levels go",
+  maxBody: "The Super Enchanter raises vanilla enchantments {extra} levels above their maximum (Sharpness X), and {caps} gives each one its own cap, up to {hard}. Servers updating from 1.1.11 keep their {config}, with 3 and 10: change them to 5 and 20 and run {reload}. The anvil no longer trims those levels; two books or two items with the same level go up one.",
 
   yamlTitle: "YAML file examples",
   shortFormTip:
     "{effects} accepts both the short form {short} (no parameters) and the detailed form {long} — they can be mixed in the same list, as in the example above.",
-  refTitle: "Full reference: every field in a single file",
-  refBody: "{file} (shipped in the jar) uses absolutely every available field.",
+  refTitle: "Formulas, cooldown and several abilities in one file",
+  refBody: "This example uses what is new in 1.2.0. {file} (shipped in the jar) lists every field, condition and effect with its parameters.",
 
   bTitle: "Visual builder: Custom Enchantment",
   bDesc:
@@ -362,8 +417,9 @@ const en: EnchantmentsCopy = {
   disConfigTitle: "Without Vault",
   disConfig: "Without an economy plugin you can only pay with shards. {enabled} turns it off completely.",
   guiTitle: "GUI: browser and editor",
-  guiBody:
-    "{browser} opens a browser with every defined enchantment and a “Create new” button. The editor covers identity, rarity, a grid of 9 categories and another of 9 triggers (click to toggle), and the effects list with quick entry via chat ({fmt}).",
+  guiBody: "{browser} opens the list of enchantments, with their name and description, and a button to create one. The editor covers name, rarity, max level, chance, conflicts and conditions, the category and trigger rows (with pages) and the effect list, added through chat ({fmt}). Levels, description, cooldown and extra abilities are edited in the file and kept when saving.",
+  guiEditBody: "The menu closes so you can type in chat and comes back by itself, also when you cancel. Right-click on conflicts or conditions clears them.",
+  guiMenusBody: "With SackResourcePack installed, the 2 menus have their own drawn background: the art ships in the jar and registers itself. After installing or updating, run {publish}; until then, and for anyone who does not accept the pack, the regular chest menus are shown. {pack} in {config}: {empty} always keeps the chest menus. Since 1.2.0.",
   guiNote:
     "The Items GUI ({gui}) also has its {own} editor, but it only lets you assign {idLevel} to an existing item — it does not create new definitions. That always needs {cmd}.",
   ownWord: "own",
@@ -409,9 +465,8 @@ const pt: EnchantmentsCopy = {
   intro:
     "Sistema de encantamentos 100% personalizado — não são {ench} reais, e sim dados próprios guardados no PDC do item, com triggers, condições e efeitos configuráveis em YAML.",
 
-  noVanillaTitle: "Não passa pela mesa de encantamento, pela bigorna nem pelo esmeril",
-  noVanillaBody:
-    "Não há nenhum listener para {events}. Um encantamento próprio é aplicado de apenas duas formas: com {cmd}, ou programaticamente de outro addon (é assim que o RPGRoll-Items faz).",
+  noVanillaTitle: "Não sai na mesa de encantamento vanilla",
+  noVanillaBody: "Não há nenhum listener para {events}. Um encantamento próprio se consegue no Super Encantador, com um livro na bigorna, com {cmd} ou a partir de outro addon (é assim que o RPGRoll-Items faz).",
 
   reqTitle: "Requisitos",
   reqBody:
@@ -426,9 +481,8 @@ const pt: EnchantmentsCopy = {
   catBody:
     "Cada definição pode restringir em quais itens é válida via {categories} (uma ou mais de {list}, cada uma com a sua própria lógica de qual {material} casa) ou, se você precisar de algo mais específico, uma lista explícita de {allowed} que tem prioridade sobre as categorias.",
 
-  levelsTitle: "Níveis: tabela de overrides, não fórmula",
-  levelsBody:
-    "Não há nenhuma fórmula de escalonamento — cada nível define o seu próprio bloco {block} com pares {pairs} livres, e os efeitos referenciam esses valores com {ph}. Se um nível não tiver bloco próprio, cada placeholder cai no seu valor padrão fixado no efeito (não há interpolação entre níveis vizinhos).",
+  levelsTitle: "Níveis: fórmula ou tabela",
+  levelsBody: "O mais curto é escrever a conta no próprio efeito: {formula}. Aceita + - * / % ^, parênteses, min, max, floor, ceil, round, abs, sqrt, rand(a, b) e qualquer número das condições. Você também pode dar valores à mão: cada nível tem o seu bloco {block} com pares {pairs} livres, e os efeitos os leem com {ph}. Um nível sem bloco usa o do anterior.",
 
   triggersTitle: "Triggers",
   triggersIntro: "Fixos num enum — não há como somar triggers customizados sem mexer no código do addon:",
@@ -446,12 +500,23 @@ const pt: EnchantmentsCopy = {
     "EntityDamageEvent quando o escudo do jogador para o golpe (alvo = o atacante, ou quem disparou o projétil)",
   eShieldDisable: "PlayerShieldDisableEvent (Paper): um machado desativa o escudo dele",
   eExpPickup: "PlayerExpChangeEvent ao recolher experiência (o que sobra depois do Reparo vanilla)",
+  eShoot: "dispara um arco ou besta, ou lança um tridente",
+  eHit: "o projétil dele acerta alguém",
+  eLand: "o projétil dele crava num bloco",
+  eFatal: "um golpe o mataria",
+  eDrop: "o que o bloco quebrado solta (com Fortuna)",
+  eClicks: "clique direito ou esquerdo, no ar ou num bloco",
+  eMoves: "começa a se agachar ou a correr",
+  eFish: "pesca algo com a vara",
+  eConsume: "come ou bebe",
+  eItemDamage: "o próprio item se desgasta",
+  ePotion: "vai receber um efeito de poção",
+  ePassive: "a cada segundo enquanto o usa",
   scanBody:
     "Em cada um desses eventos, o addon revisa mão principal, offhand, capacete, peitoral, calças e botas do jogador em busca de encantamentos próprios, e para cada um: tira {chance}, avalia {conditions}, e se tudo passar executa os seus {effects}. Os efeitos recebem também o evento, o item encantado e o seu slot: os de ferramenta só agem se o item estiver na mão principal.",
 
   condTitle: "Condições",
-  condBody:
-    "Não é uma linguagem de expressões completa — só duas formas são suportadas: uma chamada de função (na prática, só existe {fn}), ou uma comparação {cmp} contra uma tabela fixa de variáveis:",
+  condBody: "Duas formas: uma função ({fn} e as de efeitos de poção da tabela) ou uma comparação {cmp}. Dentro de uma mesma condição você pode unir várias com {ops}.",
   thVariable: "Variável",
   thType: "Tipo",
   tNumber: "número",
@@ -462,8 +527,12 @@ const pt: EnchantmentsCopy = {
   tWorld: "texto (nome do mundo)",
   tWeather: "texto (STORM / RAIN / CLEAR)",
   tTargetType: "texto (tipo de entidade do alvo)",
-  cmpBody:
-    "Comparações numéricas aceitam {num}; as de texto só {txt} (sem distinguir maiúsculas). Todas as condições da lista são combinadas com E (todas devem ser cumpridas) — uma lista vazia sempre passa, e qualquer variável não reconhecida faz a condição falhar em silêncio (sem log de erro).",
+  vPlayer: "do jogador",
+  vTarget: "do alvo",
+  vHit: "do golpe, do bloco, do item ou da poção",
+  vWorld: "do mundo: NORMAL, NETHER, THE_END; DAY, NIGHT",
+  vFx: "tem esse efeito de poção",
+  cmpBody: "As comparações numéricas aceitam {num}; as de texto, {txt} (sem distinguir maiúsculas). Todas as condições da lista precisam ser cumpridas; uma lista vazia sempre passa. O que estiver mal escrito é avisado no console ao carregar.",
 
   effectsTitle: "Efeitos",
   thWhat: "O que faz",
@@ -501,8 +570,7 @@ const pt: EnchantmentsCopy = {
     "Com SHIELD_DISABLE: multiplica o tempo que o machado deixa o escudo desativado por {factor}; 0 evita.",
   breakBody:
     "Os efeitos que quebram vários blocos fazem isso como se o jogador os quebrasse, um a um: cada bloco lança o seu BlockBreakEvent, então GriefPrevention e WorldGuard são respeitados, o CoreProtect registra, a ferramenta se gasta (nunca até quebrar: sempre deixa 2 usos) e a Fortuna se aplica.",
-  paramsBody:
-    "Os parâmetros numéricos aceitam tanto um número literal como {ph} para lê-lo do bloco {levels} do nível atual.",
+  paramsBody: "Os parâmetros numéricos aceitam um número, uma fórmula ({formula}) ou {ph} para lê-lo do bloco {levels}. Qualquer efeito aceita também {common}; os que agem sobre alguém, {area}.",
 
   includedTitle: "Encantamentos incluídos",
   thId: "Id",
@@ -514,26 +582,41 @@ const pt: EnchantmentsCopy = {
   wSword: "espada",
   wShield: "escudo",
   wAny: "qualquer",
-  iVeinminer: "Minerador de veios I–III (12/24/48 blocos). Agachado não ativa.",
+  iVeinminer: "Minerador de veios I–V (12/24/48/72/100 blocos). Agachado não ativa.",
   iTimber: "Lenhador I–III (24/64/160 troncos), desfaz as folhas. Agachado não ativa.",
   iAutosmelt: "Autofundição.",
-  iHammer: "Martelo I–II (3x3 e 5x5). Conflita com o minerador de veios.",
-  iTiller: "Enxada ampla I–II (3x3 e 5x5): ara, colhe e replanta.",
-  iMending:
-    "Reparo avançado I–III (3, 4 e 4 de durabilidade por ponto; o III repara todo o equipamento).",
-  iSharpness: "Afiação avançada I–V: +1 a +5 de dano acima da Afiação vanilla.",
-  iReflect: "Reflexo I–III (25/50/80 %).",
+  iHammer: "Martelo I–III (3x3, 5x5 e 7x7). Conflita com o minerador de veios.",
+  iTiller: "Enxada ampla I–III (3x3, 5x5 e 7x7): ara, colhe e replanta.",
+  iMending: "Reparação avançada I–V (3, 4, 4, 5 e 6 de durabilidade por ponto; a partir do III repara todo o equipamento).",
+  iSharpness: "Afiação avançada I–X: +1 a +10 de dano acima da Afiação vanilla.",
+  iReflect: "Reflexo I–IV (25/50/80/100 %).",
   iParry: "Aparar I–III: um golpe no primeiro meio segundo de bloqueio atordoa e empurra o atacante.",
-  iBash: "Investida I–II: cada golpe aparado empurra o atacante.",
+  iBash: "Investida I–IV: cada golpe bloqueado empurra o atacante.",
   iTemper: "Têmpera I–III: o machado desativa o escudo 60 %, 30 % ou nada do tempo.",
-  iAegis: "Égide I–III: 30 % das vezes, aparar um golpe dá corações de absorção.",
-  extraBody: "Além disso vêm {ids}. Todos funcionam igual no Java e no Bedrock: vivem no servidor.",
+  iAegis: "Égide I–V: 30 % das vezes, bloquear um golpe dá corações de absorção.",
+  extraBody: "Além disso vêm {ids}. Com os da 1.2.0 (tabela seguinte) são 72. Todos vivem no servidor.",
+  fxTitle: "Efeitos novos na 1.2.0",
+  fxCombat: "Combate",
+  fxMove: "Movimento",
+  fxProj: "Projéteis",
+  fxLoot: "Saque e mundo",
+  fxGear: "Equipamento",
+  fxMsg: "Avisos",
+  newTitle: "Os 55 da 1.2.0",
+  newBody: "Cada um é um arquivo de {folder} com sua descrição por nível, e aparece no Super Encantador e em {browser}.",
+  gMelee: "Corpo a corpo",
+  gRanged: "Arco, besta e tridente",
+  gArmor: "Armadura",
+  gTools: "Ferramentas e vara",
+  gAny: "Qualquer item",
+  maxTitle: "Até onde vão os níveis",
+  maxBody: "O Super Encantador sobe os encantamentos vanilla {extra} níveis acima do máximo (Afiação X), e {caps} dá um teto próprio a cada um, até {hard}. Quem atualiza da 1.1.11 mantém o seu {config}, com 3 e 10: mude para 5 e 20 e execute {reload}. A bigorna não corta mais esses níveis; dois livros ou dois itens com o mesmo nível sobem um.",
 
   yamlTitle: "Exemplos de arquivo YAML",
   shortFormTip:
     "{effects} aceita tanto a forma curta {short} (sem parâmetros) como a forma detalhada {long} — podem ser misturadas na mesma lista, como no exemplo acima.",
-  refTitle: "Referência completa: todos os campos num único arquivo",
-  refBody: "{file} (incluído no jar) usa absolutamente todos os campos disponíveis.",
+  refTitle: "Fórmulas, recarga e várias habilidades em um arquivo",
+  refBody: "Este exemplo usa as novidades da 1.2.0. {file} (vem no jar) lista todos os campos, condições e efeitos com seus parâmetros.",
 
   bTitle: "Construtor visual: Custom Enchantment",
   bDesc:
@@ -562,8 +645,9 @@ const pt: EnchantmentsCopy = {
   disConfigTitle: "Sem Vault",
   disConfig: "Sem um plugin de economia só dá para pagar com fragmentos. {enabled} o desliga de vez.",
   guiTitle: "GUI: navegador e editor",
-  guiBody:
-    "{browser} abre um navegador com todos os encantamentos definidos e um botão “Criar novo”. O editor cobre identidade, raridade, uma grade de 9 categorias e outra de 9 triggers (toggle por clique), e a lista de efeitos com cadastro rápido pelo chat ({fmt}).",
+  guiBody: "{browser} abre a lista de encantamentos, com nome e descrição, e um botão para criar um. O editor cobre nome, raridade, nível máximo, probabilidade, conflitos e condições, as linhas de categorias e de triggers (com páginas) e a lista de efeitos, adicionados pelo chat ({fmt}). Níveis, descrição, recarga e habilidades extras são editados no arquivo e mantidos ao salvar.",
+  guiEditBody: "O menu se fecha para você escrever no chat e volta sozinho, também ao cancelar. O clique direito em conflitos ou condições os esvazia.",
+  guiMenusBody: "Com o SackResourcePack instalado, os 2 menus têm seu próprio fundo desenhado: a arte vem no jar e se registra sozinha. Depois de instalar ou atualizar, execute {publish}; até lá, e para quem não aceitar o pacote, aparecem os menus de baú normais. {pack} no {config}: {empty} mantém sempre os de baú. Desde a 1.2.0.",
   guiNote:
     "Além disso, a GUI do Items ({gui}) tem o seu {own} editor, mas só permite atribuir {idLevel} a um item existente — não cria definições novas. Para isso sempre é preciso {cmd}.",
   ownWord: "próprio",

@@ -56,8 +56,8 @@ reinforcement:
     filename: "plugins/RPGRoll-Enchantments/config.yml",
     code: `super-enchanter:
   enabled: true
-  extra-levels: 3
-  hard-cap: 10
+  extra-levels: 5
+  hard-cap: 20
   base-levels: 15
   step-levels: 10
   lapis-per-level: 16
