@@ -17,6 +17,7 @@ import {
 import { pageTitle } from "../content/nav";
 import { useI18n, fill, localizedPageLabel } from "../i18n";
 import { ADDONS_B_COPY, type AddonsBCopy } from "./copy/addonsB";
+import { LibMinima } from "./LibMinima";
 
 type FxCopy = AddonsBCopy["fx"];
 
@@ -62,7 +63,8 @@ export function Particles({ onNavigate }: { onNavigate: (slug: string) => void }
       </Callout>
 
       <SectionHeading id="requisitos">{c.reqTitle}</SectionHeading>
-      <CodeBlock language="yaml" code={"depend: [RPGRoll-Lib]\nsoftdepend: [RPGRoll]"} />
+      <CodeBlock language="yaml" code={"depend: [RPGRoll-Lib]\nsoftdepend: [SackResourcePack, RPGRoll]"} />
+      <LibMinima version="1.1.10" />
       <p>{fill(c.reqBody, { cm: <code>ContentManager</code> })}</p>
 
       <SectionHeading id="modelo">{c.modelTitle}</SectionHeading>
@@ -259,6 +261,15 @@ export function Particles({ onNavigate }: { onNavigate: (slug: string) => void }
         }
       />
       <p>{c.guiAfter}</p>
+      <p>{fill(c.guiEditBody, { colors: <code>color=#FFD27A,#FF5A1F</code>, translations: <code>translations</code> })}</p>
+      <p>
+        {fill(c.guiMenusBody, {
+          publish: <Kbd>/srp publish</Kbd>,
+          pack: <code>menus.pack</code>,
+          config: <code>config.yml</code>,
+          empty: <code>""</code>,
+        })}
+      </p>
 
       <SectionHeading id="api">{c.apiTitle}</SectionHeading>
       <p>{fill(c.apiBody, { soft: <Kbd>softdepend: [RPGRoll-FX]</Kbd> })}</p>

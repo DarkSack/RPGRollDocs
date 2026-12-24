@@ -72,6 +72,10 @@ const es = {
       "{browser} abre un navegador con botón “Crear nueva”. El editor muestra la lista de steps (tipo, delay, params resumidos) con soporte para quitarlos (shift-click) y agregar nuevos escribiendo en el chat con la sintaxis {syntax}, por ejemplo:",
     guiAfter:
       "El botón “▶ Probar” dispara el efecto completo sobre ti mismo, ahí mismo, para ver/escuchar el resultado sin salir de la GUI.",
+    guiEditBody:
+      "El menú se cierra para que escribas en el chat y vuelve solo. Un valor puede llevar comas ({colors}); una partícula, un sonido o una poción que no existe avisa y no añade el paso. El clic derecho vacía la descripción. Cada cambio se guarda al momento en el archivo del que se cargó el efecto, aunque no se llame como su id, y conserva su bloque {translations}.",
+    guiMenusBody:
+      "Con SackResourcePack instalado, los 2 menús llevan su propio fondo dibujado: el arte viene en el jar y se registra solo. Tras instalar o actualizar, ejecuta {publish}; hasta entonces, y a quien no acepte el paquete, se le ven los menús de cofre normales. {pack} en {config}: {empty} los deja siempre de cofre. Desde la 1.1.10.",
 
     apiTitle: "API para addons — EffectsAPI y EffectBuilder",
     apiBody: "Cualquier addon que declare {soft} puede disparar un efecto ya definido por su id:",
@@ -260,6 +264,10 @@ const en: AddonsBCopy = {
       "{browser} opens a browser with a “Create new” button. The editor shows the step list (type, delay, summarised params) with support for removing them (shift-click) and adding new ones by typing in chat with the syntax {syntax}, for example:",
     guiAfter:
       "The “▶ Test” button fires the whole effect on yourself, right there, to see/hear the result without leaving the GUI.",
+    guiEditBody:
+      "The menu closes so you can type in chat and comes back by itself. A value may contain commas ({colors}); a particle, sound or potion that does not exist shows a warning and does not add the step. Right-click clears the description. Every change is saved right away to the file the effect was loaded from, even if it is not named after its id, and keeps its {translations} block.",
+    guiMenusBody:
+      "With SackResourcePack installed, the 2 menus have their own drawn background: the art ships in the jar and registers itself. After installing or updating, run {publish}; until then, and for anyone who does not accept the pack, the regular chest menus are shown. {pack} in {config}: {empty} always keeps the chest menus. Since 1.1.10.",
 
     apiTitle: "Addon API — EffectsAPI and EffectBuilder",
     apiBody: "Any addon that declares {soft} can fire an already-defined effect by its id:",
@@ -446,6 +454,10 @@ const pt: AddonsBCopy = {
       "{browser} abre um navegador com botão “Criar nova”. O editor mostra a lista de steps (tipo, delay, params resumidos) com suporte para removê-los (shift-clique) e adicionar novos digitando no chat com a sintaxe {syntax}, por exemplo:",
     guiAfter:
       "O botão “▶ Testar” dispara o efeito completo sobre você mesmo, ali mesmo, para ver/ouvir o resultado sem sair da GUI.",
+    guiEditBody:
+      "O menu se fecha para você escrever no chat e volta sozinho. Um valor pode ter vírgulas ({colors}); uma partícula, um som ou uma poção que não existe avisa e não adiciona o passo. O clique direito esvazia a descrição. Cada mudança é salva na hora no arquivo de onde o efeito foi carregado, mesmo que não tenha o nome do id, e mantém seu bloco {translations}.",
+    guiMenusBody:
+      "Com o SackResourcePack instalado, os 2 menus têm seu próprio fundo desenhado: a arte vem no jar e se registra sozinha. Depois de instalar ou atualizar, execute {publish}; até lá, e para quem não aceitar o pacote, aparecem os menus de baú normais. {pack} no {config}: {empty} mantém sempre os de baú. Desde a 1.1.10.",
 
     apiTitle: "API para addons — EffectsAPI e EffectBuilder",
     apiBody: "Qualquer addon que declare {soft} pode disparar um efeito já definido pelo seu id:",
