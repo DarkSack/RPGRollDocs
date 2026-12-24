@@ -125,7 +125,7 @@ export function Mobs({ onNavigate }: { onNavigate: (slug: string) => void }) {
       <SectionHeading id="requisitos">{c.reqTitle}</SectionHeading>
       <CodeBlock
         language="yaml"
-        code={"depend: [RPGRoll-Lib]\nsoftdepend: [RPGRoll, Vault, RPGRoll-Items, RPGRoll-Quests, PlaceholderAPI, SackResourcePack, FreeMinecraftModels]\nloadbefore: [RPGRoll-Combat]"}
+        code={"depend: [RPGRoll-Lib]\nsoftdepend: [RPGRoll, Vault, RPGRoll-Items, RPGRoll-Quests, RPGRoll-Magic, PlaceholderAPI, SackResourcePack, FreeMinecraftModels]\nloadbefore: [RPGRoll-Combat]"}
       />
       <p>
         {fill(c.reqBody1, {

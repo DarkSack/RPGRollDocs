@@ -186,7 +186,7 @@ export const addonDependencies: AddonDependencies[] = [
   {
     slug: "mobs",
     hard: ["RPGRoll-Lib"],
-    soft: ["RPGRoll", "Vault", "RPGRoll-Items", "RPGRoll-Quests", "PlaceholderAPI", "SackResourcePack", "FreeMinecraftModels"],
+    soft: ["RPGRoll", "Vault", "RPGRoll-Items", "RPGRoll-Quests", "RPGRoll-Magic", "PlaceholderAPI", "SackResourcePack", "FreeMinecraftModels"],
   },
   { slug: "chat", hard: ["RPGRoll-Lib"], soft: ["SackResourcePack", "RPGRoll", "RPGRoll-Guilds", "PlaceholderAPI"] },
   { slug: "guilds", hard: ["RPGRoll-Lib"], soft: ["RPGRoll", "RPGRoll-Items", "RPGRoll-Quests", "Vault", "PlaceholderAPI"] },
