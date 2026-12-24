@@ -17,6 +17,7 @@ import {
 import { useI18n, fill } from "../i18n";
 import { RANCHING_COPY, type RanchingCopy } from "./copy/ranching";
 import { LibMinima } from "./LibMinima";
+import { MenusDibujados } from "./MenusDibujados";
 
 const mono = "font-mono text-xs";
 
@@ -536,6 +537,7 @@ export function Ranching({
 
       <SectionHeading id="gui">{c.guiTitle}</SectionHeading>
       <p>{fill(c.guiBody, { cmd: <Kbd>/ranchingadmin browser</Kbd> })}</p>
+      <MenusDibujados module="ranching" version="1.1.15" />
 
       <SectionHeading id="api">{c.apiTitle}</SectionHeading>
       <CodeBlock
