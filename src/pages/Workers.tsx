@@ -17,6 +17,7 @@ import {
 import { useI18n, fill } from "../i18n";
 import { ADDONS_F_COPY, type AddonsFCopy } from "./copy/addonsF";
 import { LibMinima } from "./LibMinima";
+import { MenusDibujados } from "./MenusDibujados";
 
 type WorkersCopy = AddonsFCopy["workers"];
 
@@ -327,6 +328,7 @@ export function Workers({ onNavigate }: { onNavigate: (slug: string) => void }) 
 
       <SectionHeading id="gui">{c.guiTitle}</SectionHeading>
       <p>{fill(c.guiBody, { browser: <Kbd>/workersadmin browser</Kbd> })}</p>
+      <MenusDibujados module="workers" version="1.1.15" />
 
       <SectionHeading id="api">{c.apiTitle}</SectionHeading>
       <CodeBlock
