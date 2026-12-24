@@ -15,6 +15,7 @@ import {
 import type { ReactNode } from "react";
 import { useI18n, fill } from "../i18n";
 import { FURNITURE_COPY } from "./copy/furniture";
+import { LibMinima } from "./LibMinima";
 import { Novedades119 } from "./Novedades119";
 
 const EXAMPLE_YAML =
@@ -124,6 +125,7 @@ export function Furniture({ onNavigate }: { onNavigate: (slug: string) => void }
     ["seats.height-offset", "0.0", c.kSeat],
     ["ambient.range", "32", c.kAmbient],
     ["resource-pack.register-in-sackresourcepack", "true", c.kPack],
+    ["menus.pack", "auto", c.kMenus],
   ];
 
   return (
@@ -141,6 +143,7 @@ export function Furniture({ onNavigate }: { onNavigate: (slug: string) => void }
           gde: <strong>GeyserDisplayEntity</strong>,
         })}
       </p>
+      <LibMinima version="1.1.14" />
 
       <SectionHeading id="como-funciona">{c.howTitle}</SectionHeading>
       <p>
@@ -206,6 +209,7 @@ export function Furniture({ onNavigate }: { onNavigate: (slug: string) => void }
           muebles: <Kbd>/muebles fabricar</Kbd>,
         })}
       </p>
+      <p>{fill(c.carpenterName, { key: <code>station.&lt;id&gt;</code>, dir: <code>lang/</code> })}</p>
 
       <SectionHeading id="obtener">{c.obtainTitle}</SectionHeading>
       <ul className="list-disc pl-6 space-y-1">
@@ -291,6 +295,26 @@ export function Furniture({ onNavigate }: { onNavigate: (slug: string) => void }
           cmd: <Kbd>/srp publish</Kbd>,
           model: <code>rpgroll_furniture:&lt;mueble&gt;/&lt;versión&gt;</code>,
           key: <code>model:</code>,
+        })}
+      </p>
+      <p>
+        {fill(c.guiMenusBody, {
+          publish: <Kbd>/srp publish</Kbd>,
+          pack: <code>menus.pack</code>,
+          config: <code>config.yml</code>,
+          auto: <code>auto</code>,
+          empty: <code>""</code>,
+        })}
+      </p>
+      <p>
+        {fill(c.guiOwnPack, {
+          old: <code>muebles</code>,
+          catalog: <code>catalogo</code>,
+          carpenter: <code>carpintero</code>,
+          storage: <code>almacen_1</code>,
+          storage6: <code>almacen_6</code>,
+          trash: <code>papelera_1</code>,
+          trash6: <code>papelera_6</code>,
         })}
       </p>
 

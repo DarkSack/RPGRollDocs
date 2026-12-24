@@ -149,6 +149,13 @@ const es = {
   kSeat: "Ajuste de altura de todos los asientos, en bloques.",
   kAmbient: "Distancia a la que se ven las partículas de ambiente.",
   kPack: "Registrar el pack de fábrica en SackResourcePack.",
+  guiMenusBody:
+    "Con SackResourcePack instalado, el catálogo, el carpintero, los muebles que guardan y las papeleras llevan su propio fondo dibujado: el arte viene en el jar y se registra solo. Al actualizar desde una versión anterior a la 1.1.14, pon {pack} en {config} a {auto} (el archivo que ya tenías lo trae vacío), reinicia y ejecuta {publish}; hasta entonces, y a quien no acepte el paquete, se le ven los menús de cofre normales. {empty} los deja siempre de cofre.",
+  guiOwnPack:
+    "Si usas un paquete tuyo, el fondo {old} ya no se usa: ahora hacen falta {catalog}, {carpenter}, de {storage} a {storage6} y de {trash} a {trash6} (el número son las filas).",
+  carpenterName:
+    "Mayús+clic fabrica los que alcancen, hasta 10. Un carpintero propio sale con su id; para darle otro nombre, añade {key} a tu archivo de {dir}.",
+  kMenus: "Fondos de los menús: auto (los del jar), vacío (de cofre) o el prefijo de un paquete tuyo.",
 
   filesTitle: "Archivos",
   thFile: "Archivo",
@@ -309,6 +316,13 @@ const en: FurnitureCopy = {
   kSeat: "Height adjustment for every seat, in blocks.",
   kAmbient: "Distance at which ambient particles are shown.",
   kPack: "Register the bundled pack in SackResourcePack.",
+  guiMenusBody:
+    "With SackResourcePack installed, the catalog, the carpenter, storage furniture and trash cans have their own drawn background: the art ships in the jar and registers itself. When updating from a version older than 1.1.14, set {pack} in {config} to {auto} (the file you already have leaves it empty), restart and run {publish}; until then, and for anyone who does not accept the pack, the regular chest menus are shown. {empty} always keeps the chest menus.",
+  guiOwnPack:
+    "If you use your own pack, the {old} background is no longer used: it now needs {catalog}, {carpenter}, {storage} to {storage6} and {trash} to {trash6} (the number is the row count).",
+  carpenterName:
+    "Shift-click crafts as many as you can afford, up to 10. A carpenter of your own shows its id; to give it another name, add {key} to your file in {dir}.",
+  kMenus: "Menu backgrounds: auto (the ones in the jar), empty (chest menus) or the prefix of your own pack.",
 
   filesTitle: "Files",
   thFile: "File",
@@ -467,6 +481,13 @@ const pt: FurnitureCopy = {
   kSeat: "Ajuste de altura de todos os assentos, em blocos.",
   kAmbient: "Distância em que as partículas de ambiente aparecem.",
   kPack: "Registrar o pack de fábrica no SackResourcePack.",
+  guiMenusBody:
+    "Com o SackResourcePack instalado, o catálogo, o carpinteiro, os móveis que guardam itens e as lixeiras têm seu próprio fundo desenhado: a arte vem no jar e se registra sozinha. Ao atualizar de uma versão anterior à 1.1.14, coloque {pack} no {config} em {auto} (o arquivo que você já tem o traz vazio), reinicie e execute {publish}; até lá, e para quem não aceitar o pacote, aparecem os menus de baú normais. {empty} mantém sempre os de baú.",
+  guiOwnPack:
+    "Se você usa um pacote próprio, o fundo {old} não é mais usado: agora são necessários {catalog}, {carpenter}, de {storage} a {storage6} e de {trash} a {trash6} (o número são as linhas).",
+  carpenterName:
+    "Shift+clique fabrica quantos der, até 10. Um carpinteiro próprio aparece com seu id; para dar outro nome, adicione {key} ao seu arquivo em {dir}.",
+  kMenus: "Fundos dos menus: auto (os do jar), vazio (de baú) ou o prefixo de um pacote seu.",
 
   filesTitle: "Arquivos",
   thFile: "Arquivo",
