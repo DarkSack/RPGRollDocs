@@ -9,6 +9,7 @@ import {
   Tr,
   Td,
   PrevNext,
+  Screenshot,
 } from "../components/ui";
 import { useI18n, fill } from "../i18n";
 import { UTILITIES_COPY } from "./copy/utilities";
@@ -74,6 +75,9 @@ function Rows3({ head, rows }: { head: [string, string, string]; rows: string[][
 export function Utilities({ onNavigate }: { onNavigate: (slug: string) => void }) {
   const { locale } = useI18n();
   const c = UTILITIES_COPY[locale];
+  const shot = (key: string, file = key) => (
+    <Screenshot src={`/capturas/utilities/${file}.webp`} alt={c.shots[key][0]} caption={c.shots[key][1]} />
+  );
 
   return (
     <>
@@ -81,6 +85,7 @@ export function Utilities({ onNavigate }: { onNavigate: (slug: string) => void }
         {c.intro}
       </PageHeader>
       <Callout tone="info" title={c.earlyTitle}>{c.earlyBody}</Callout>
+      {shot("sala")}
 
       <SectionHeading id="requisitos">{c.reqTitle}</SectionHeading>
       <p>{fill(c.reqBody, { lib: <strong>RPGRoll-Lib 1.1.16</strong> })}</p>
@@ -113,10 +118,12 @@ export function Utilities({ onNavigate }: { onNavigate: (slug: string) => void }
         {c.steps.map((step) => <li key={step}>{step}</li>)}
       </ol>
       <CodeBlock language="text" filename={c.startShape} code={"C I C\nC T C\nS S S\n"} />
+      {shot("mesa", "mesa-menu")}
       <p>{fill(c.recipesBody, { recipes: <code>/rpgu recipes</code> })}</p>
 
       <SectionHeading id="energia">{c.energyTitle}</SectionHeading>
       <p>{c.energyBody}</p>
+      {shot("energia")}
       <Rows3 head={[c.thTier, c.thStore, c.thMove]} rows={TIERS} />
       <Rows3 head={[c.thGen, c.thMakes, c.thBurns]} rows={c.generators} />
       <p>{c.batteryBody}</p>
@@ -134,9 +141,12 @@ export function Utilities({ onNavigate }: { onNavigate: (slug: string) => void }
       ))}
 
       <SectionHeading id="usar">{c.useTitle}</SectionHeading>
+      {shot("menu")}
       <Rows head={["", c.thWhat]} rows={c.uses} />
       <SectionHeading id="varios-bloques" level={3}>{c.multiTitle}</SectionHeading>
       <p>{c.multiBody}</p>
+      {shot("montaje")}
+      {shot("grandes")}
 
       <SectionHeading id="yaml">{c.yamlTitle}</SectionHeading>
       <p>

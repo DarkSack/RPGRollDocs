@@ -6,6 +6,14 @@ type Rows = [string, string][];
 type Rows3 = [string, string, string][];
 
 const es = {
+  shots: {
+    energia: ["Energía: generadores al fondo, cables y baterías delante", "Generadores, cables y baterías de los cinco niveles."],
+    mesa: ["Menú de la mesa industrial con sus recetas", "La mesa industrial, con todo lo que fabrica."],
+    sala: ["Veintinueve máquinas en tres filas, encendidas", "29 de las máquinas, en marcha."],
+    menu: ["Menú de la enriquecedora, con mineral, agua destilada y mejoras", "La enriquecedora trabajando, con cuatro mejoras."],
+    grandes: ["Las cuatro máquinas de varios bloques", "El horno industrial, la refinería, el procesador de minerales y la ensambladora industrial."],
+    montaje: ["El controlador de la refinería y la guía de sus carcasas", "La guía que sale al colocar el controlador."],
+  } as Record<string, [string, string]>,
   title: "Utilities (energía y máquinas)",
   intro:
     "Lo que hacen los mods técnicos, en un servidor Paper y sin mods en el cliente: generadores, cables, baterías, tanques, mesas y 41 máquinas con su modelo 3D y su menú dibujado. Son dos plugins: RPGRoll-Utilities pone la energía, los fluidos, las mesas y los materiales, y RPGRoll-Utilities-Machines pone las máquinas.",
@@ -213,6 +221,14 @@ const es = {
 type Copy = typeof es;
 
 const en: Copy = {
+  shots: {
+    energia: ["Energy: generators at the back, cables and batteries in front", "Generators, cables and batteries of all five tiers."],
+    mesa: ["The industrial table's menu with its recipes", "The industrial table, with everything it makes."],
+    sala: ["Twenty-nine machines in three rows, switched on", "29 of the machines, up and running."],
+    menu: ["The enricher's menu, with ore, distilled water and upgrades", "The enricher at work, with four upgrades."],
+    grandes: ["The four multiblocks", "The industrial furnace, the refinery tower, the ore processor and the industrial assembler."],
+    montaje: ["The refinery tower's controller and the guide for its frames", "The guide you see when you place the controller."],
+  } as Record<string, [string, string]>,
   title: "Utilities (energy and machines)",
   intro:
     "What tech mods do, on a Paper server and with no client mods: generators, cables, batteries, tanks, tables and 41 machines, each with its 3D model and drawn menu. It is two plugins: RPGRoll-Utilities brings energy, fluids, tables and materials, and RPGRoll-Utilities-Machines brings the machines.",
@@ -418,6 +434,14 @@ const en: Copy = {
 };
 
 const pt: Copy = {
+  shots: {
+    energia: ["Energia: geradores ao fundo, cabos e baterias na frente", "Geradores, cabos e baterias dos cinco níveis."],
+    mesa: ["Menu da mesa industrial com as suas receitas", "A mesa industrial, com tudo o que fabrica."],
+    sala: ["Vinte e nove máquinas em três filas, acesas", "29 das máquinas, em funcionamento."],
+    menu: ["Menu do enriquecedor, com minério, água destilada e melhorias", "O enriquecedor trabalhando, com quatro melhorias."],
+    grandes: ["As quatro máquinas de vários blocos", "O forno industrial, a torre de refino, o processador de minérios e a montadora industrial."],
+    montaje: ["O controlador da torre de refino e a guia das suas estruturas", "A guia que aparece ao colocar o controlador."],
+  } as Record<string, [string, string]>,
   title: "Utilities (energia e máquinas)",
   intro:
     "O que os mods técnicos fazem, em um servidor Paper e sem mods no cliente: geradores, cabos, baterias, tanques, mesas e 41 máquinas com modelo 3D e menu desenhado. São dois plugins: o RPGRoll-Utilities traz a energia, os fluidos, as mesas e os materiais, e o RPGRoll-Utilities-Machines traz as máquinas.",
