@@ -957,7 +957,7 @@ export function Mobs({ onNavigate }: { onNavigate: (slug: string) => void }) {
         </tbody>
       </Table>
       <p>{c.pfAll}</p>
-      <p>{fill(c.pfTeam, { track: <code>senses.track</code>, cut: <code>move.intercept</code>, around: <code>group.surround</code> })}</p>
+      <p>{fill(c.pfTeam, { track: <code>senses.track</code>, cut: <code>move.intercept</code>, around: <code>group.surround</code>, hurry: <code>group.surround-speed</code> })}</p>
       <p>
         {fill(c.pfWho, {
           rules: <code>ai/_rules.yml</code>,
