@@ -65,6 +65,7 @@ const MODULES = {
   recipes: "recipes",
   disasters: "disasters",
   machines: "machines",
+  utilities: "utilities",
   structures: "structures",
   traders: "traders",
   combat: "combat",
