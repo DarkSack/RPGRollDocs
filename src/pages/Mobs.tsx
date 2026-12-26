@@ -58,7 +58,7 @@ const mobFields = (c: MobsCopy): YamlField[] => [
       { key: "invisible", label: c.mfInvisible, type: "boolean" },
     ],
   },
-  { key: "stats", label: c.mfStats, type: "map", placeholder: "health=30, damage=4, speed=105" },
+  { key: "stats", label: c.mfStats, type: "map", placeholder: "health=30, damage=4, speed=24" },
   { key: "resistances", label: c.mfResistances, type: "map", placeholder: "poison=25" },
   {
     key: "ai",
@@ -390,7 +390,7 @@ export function Mobs({ onNavigate }: { onNavigate: (slug: string) => void }) {
           "  health: 30\n" +
           "  damage: 4\n" +
           "  defense: 1\n" +
-          "  speed: 105\n" +
+          "  speed: 24\n" +
           "  armor: 2\n" +
           "  dodge: 5\n" +
           "  accuracy: 90\n" +
