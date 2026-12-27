@@ -1,6 +1,6 @@
 import type { Locale } from "../../i18n";
 
-/** Texto de la página de RPGRoll-Utilities y RPGRoll-Utilities-Machines. */
+/** Texto de la página de RPGRoll-Utilities, RPGRoll-Utilities-Machines y RPGRoll-Utilities-Transport. */
 
 type Rows = [string, string][];
 type Rows3 = [string, string, string][];
@@ -13,30 +13,35 @@ const es = {
     menu: ["Menú de la enriquecedora, con mineral, agua destilada y mejoras", "La enriquecedora trabajando, con cuatro mejoras."],
     grandes: ["Las cuatro máquinas de varios bloques", "El horno industrial, la refinería, el procesador de minerales y la ensambladora industrial."],
     montaje: ["El controlador de la refinería y la guía de sus carcasas", "La guía que sale al colocar el controlador."],
+    tuberias: ["Máquinas unidas por una tubería, con cofres en los extremos", "Una tubería reparte el material entre las máquinas y recoge lo terminado."],
+    almacen: ["Un almacén de cofres, barriles y cajas de shulker unido a un indexador", "El indexador, unido por tuberías a todo un almacén."],
+    indexador: ["Menú del indexador con los objetos de todos los cofres", "Todo lo del almacén en un menú. La lupa busca."],
+    enlaces: ["Enlaces inalámbricos, puente de red y conector dimensional", "Un puente de un solo sentido, delante, y los enlaces, detrás."],
   } as Record<string, [string, string]>,
-  title: "Utilities (energía y máquinas)",
+  title: "Utilities (energía, máquinas y tuberías)",
   intro:
-    "Lo que hacen los mods técnicos, en un servidor Paper y sin mods en el cliente: generadores, cables, baterías, tanques, mesas y 41 máquinas con su modelo 3D y su menú dibujado. Son dos plugins: RPGRoll-Utilities pone la energía, los fluidos, las mesas y los materiales, y RPGRoll-Utilities-Machines pone las máquinas.",
+    "Lo que hacen los mods técnicos, en un servidor Paper y sin mods en el cliente: generadores, cables, baterías, tanques, mesas, 41 máquinas y tuberías, con su modelo 3D y su menú dibujado. Son tres plugins: RPGRoll-Utilities pone la energía, los fluidos, las mesas y los materiales; RPGRoll-Utilities-Machines, las máquinas; y RPGRoll-Utilities-Transport, las tuberías, los enlaces y el indexador.",
   earlyTitle: "Acceso anticipado",
   earlyBody:
-    "Los dos plugins están completos y se pueden usar en un servidor abierto, pero la familia sigue creciendo: tuberías, almacenamiento y más expansiones llegarán como plugins aparte.",
+    "Los tres plugins están completos y se pueden usar en un servidor abierto, pero la familia sigue creciendo: habrá más expansiones, como plugins aparte.",
 
   reqTitle: "Requisitos",
-  reqBody: "Paper 26.1.1 o posterior, Java 25 y {lib} o posterior (gratis). Folia no está soportado. Machines necesita además RPGRoll-Utilities. Lo demás es opcional:",
+  reqBody: "Paper 26.1.1 o posterior, Java 25 y {lib} o posterior (gratis). Folia no está soportado. Machines necesita además RPGRoll-Utilities; Transport, RPGRoll-Utilities 1.1.0. Lo demás es opcional:",
   thPlugin: "Plugin",
   thGives: "Qué añade",
   plugins: [
     ["SackResourcePack", "Los modelos 3D y los menús dibujados. Sin él, casi todos los bloques se ven como una rejilla de cobre y los menús son cofres normales."],
     ["RPGRoll-Recipes", "Enseña en su recetario las recetas de las mesas y de las máquinas, con su tiempo y su energía."],
-    ["GriefPrevention, WorldGuard", "Nadie coloca ni usa nada donde no puede construir, y las máquinas tampoco tocan ahí."],
+    ["GriefPrevention, WorldGuard", "Nadie coloca ni usa nada donde no puede construir, y las máquinas y tuberías tampoco tocan ahí."],
+    ["RPGRoll-Furniture 1.1.15", "Las tuberías y el indexador usan los muebles que guardan cosas como si fueran cofres. Pide RPGRoll-Lib 1.1.19."],
   ] as Rows,
   packTitle: "Los modelos necesitan el paquete de recursos",
   packBody:
-    "Tras instalar o actualizar cualquiera de los dos, usa {publish}. Para que nadie entre sin el paquete, pon {key} en {file} y reinicia.",
+    "Tras instalar o actualizar cualquiera de los tres, usa {publish}. Para que nadie entre sin el paquete, pon {key} en {file} y reinicia.",
 
   installTitle: "Instalación",
-  i1: "Copia los dos jars en {dir}, junto a RPGRoll-Lib, y arranca el servidor.",
-  i2: "Cada plugin lleva su propia clave: pégala en {a} y en {b}, en lugar de {placeholder}, y reinicia. Sin una clave válida el plugin se desactiva y la consola dice por qué.",
+  i1: "Copia en {dir} los jars que tengas, junto a RPGRoll-Lib, y arranca el servidor.",
+  i2: "Cada plugin lleva su propia clave: pégala en {a}, en {b} y en {c}, en lugar de {placeholder}, y reinicia. Sin una clave válida el plugin se desactiva y la consola dice por qué.",
   i3: "Si usas SackResourcePack, ejecuta {publish}.",
   i4: "Comprueba que todo está bien con {validate}.",
 
@@ -147,12 +152,51 @@ const es = {
   multiBody:
     "Coloca el controlador y durante un minuto verás dónde va cada carcasa; en rojo, donde estorba algo. El botón «Plano» del menú lo repite y dice cuántas faltan. Al poner la última se convierte en una sola máquina: el menú se abre desde cualquier parte y los cables valen en toda la superficie. Para romper el controlador hay que agacharse.",
 
+  trTitle: "Tuberías, enlaces e indexador",
+  trBody: "Vienen en RPGRoll-Utilities-Transport. Lo que llevan las tuberías y los conductos llega al instante: dentro no se queda nada, así que romper uno no pierde nada. Dos piezas se unen si sus dueños se dan confianza.",
+  thPiece: "Pieza",
+  pieces: [
+    ["Tubería de objetos", "T1", "Une máquinas y extremos. Lo que sale de una máquina va a las caras de entrada de las demás."],
+    ["Extractor", "T1", "Saca del cofre que tiene delante: 32 objetos por segundo."],
+    ["Insertador", "T1", "Mete en el cofre que tiene delante lo que llega por la red."],
+    ["Interruptor", "T1", "Abre y cierra un tramo de tubería, con un clic o con redstone."],
+    ["Nodo de transferencia", "T2", "Extractor e insertador a la vez, con el mismo cofre: 128 por segundo."],
+    ["Conducto de fluidos", "T2", "Une bombas, tanques y máquinas. Caben varios líquidos a la vez."],
+    ["Conducto de experiencia", "T2", "Lo mismo, para la experiencia guardada."],
+    ["Válvula", "T2", "Abre, cierra o limita el paso de un líquido."],
+    ["Puente de red", "T2", "Une dos redes en un solo sentido: el de su flecha."],
+    ["Cable de señales", "T2", "Lleva la redstone a lo que toca, sin perder fuerza con la distancia."],
+    ["Conducto universal", "T3", "Objetos, líquidos, experiencia y energía en una sola pieza."],
+    ["Transmisor y receptor inalámbricos", "T4", "Unen dos redes a 512 bloques o menos, en el mismo mundo. Cada transmisor envía hasta a 8 receptores."],
+    ["Indexador", "T4", "Enseña, busca y saca lo que hay en todos los cofres de su red."],
+    ["Conector dimensional", "T5", "Une el mundo principal, su Nether y su End, a cualquier distancia."],
+  ] as Rows3,
+  trHowTitle: "Llevar material de un cofre a las máquinas",
+  trHow: [
+    "Coloca un extractor contra el cofre: se queda mirándolo. En su menú se puede girar.",
+    "Une con tuberías el extractor y las máquinas, por sus caras de entrada.",
+    "Une las caras de salida a otra red que acabe en un insertador contra el cofre de destino.",
+    "En los menús del extractor y del insertador se eligen el filtro, la prioridad y la redstone.",
+  ],
+  trFilter: "El filtro tiene 9 marcas: se pone cada una tocando su hueco con el objeto, que no se gasta. Con la tarjeta de filtro avanzado son 27, cada una con su cantidad. Trabaja con cofres, barriles y cajas de shulker, también dobles, y solo si el dueño de la pieza podría romper ese cofre.",
+  ixTitle: "El indexador",
+  ixBody: "Ve los cofres que tocan una tubería de su red, hasta 512, y también los que están lejos y sin cargar.",
+  ix: [
+    ["Clic", "Saca una pila."],
+    ["Clic derecho", "Saca uno."],
+    ["Mayús + clic", "Saca todo lo que te quepa."],
+    ["Lupa", "Busca por el nombre en tu idioma (español, inglés o portugués), por el nombre puesto en un yunque o por el id."],
+  ] as Rows,
+  lkTitle: "Enlaces inalámbricos y entre dimensiones",
+  lkBody: "En el menú del transmisor se eligen los receptores, de una lista con los tuyos. Cada cosa (objetos, líquidos, experiencia y energía) tiene su botón. Si el otro extremo no está cargado, el enlace se para y sigue solo cuando vuelve. La distancia y los mundos se cambian en {links} de {config}.",
+  trCfg: "Para buscar en español y portugués, el servidor baja una vez de Mojang los nombres del juego y no envía nada; {names} lo apaga, y entonces se busca en inglés.",
+
   yamlTitle: "Cambiar o crear bloques",
   yamlBody:
     "Cada generador, cable, tanque y máquina es un archivo de {blocks} con su nivel, sus tiempos, su energía y sus recetas. Copiar uno con otro nombre crea otro bloque. {reload} aplica nombres, tiempos y recetas; crear o borrar archivos, el nivel y las ranuras piden reiniciar. {validate} dice qué está mal, y una receta que daría ítems gratis se rechaza.",
   updTitle: "Qué pasa al actualizar",
   updBody:
-    "Los archivos de datos reciben solos lo nuevo de cada versión. Lo que cambiaste o borraste se queda como lo dejaste, y el archivo de antes se guarda en {backups}. No edites la carpeta {stock}: sirve para saber qué cambiaste tú.",
+    "Los archivos de datos reciben solos lo nuevo de cada versión. Lo que cambiaste o borraste se queda como lo dejaste, y el archivo de antes se guarda en {backups}. No edites la carpeta {stock}: sirve para saber qué cambiaste tú. Con tuberías colocadas no se puede volver de RPGRoll-Utilities 1.1.0 a la 1.0.0.",
 
   cmdTitle: "Comandos",
   cmdBody: "{main} también se puede escribir {alias}.",
@@ -179,13 +223,14 @@ const es = {
     ["rpgutilities.tier.1 … tier.5", "Usar cada nivel. Todos los jugadores: niégalos para que haya que ganárselos."],
     ["rpgutilities.recipe.<id>", "Una receta concreta. Permitida salvo que se niegue."],
     ["rpgutilities.energy.use", "Usar el medidor de energía. Todos los jugadores."],
+    ["rpgutilities.transport.use", "Usar el medidor de flujo. Todos los jugadores."],
     ["rpgutilities.bypass", "Saltarse límites, dueños y protecciones. Operadores."],
   ] as Rows,
 
   filesTitle: "Archivos",
   thFile: "Archivo",
   files: [
-    ["blocks/", "Un archivo por bloque, en los dos plugins."],
+    ["blocks/", "Un archivo por bloque, en los tres plugins."],
     ["recipes.yml · materials.yml · fluids.yml", "Las recetas de las mesas, los materiales y los fluidos."],
     ["energy.yml", "Cuánto guarda y mueve cada nivel, y la red de cables."],
     ["config.yml", "Idioma (es, en o pt_BR), límites, mundos sin máquinas y multiplicadores de energía y tiempo."],
@@ -194,12 +239,13 @@ const es = {
     ["storage.yml", "SQLite o MySQL. Una base por servidor."],
     ["lang/", "Los textos en los tres idiomas."],
   ] as Rows,
-  limitCfg: "De fábrica cada jugador puede tener 50 dispositivos y 2 000 cables, y cada chunk 16 y 256. Se cambian en {limits} de {config}; -1 es sin límite.",
+  limitCfg: "De fábrica cada jugador puede tener 50 dispositivos y 2 000 cables o tuberías, y cada chunk 16 y 256. Los extractores, insertadores, nodos, enlaces, puentes e indexadores van aparte: 300 por jugador y 64 por chunk. Se cambian en {limits} de {config}; -1 es sin límite.",
 
   limitsTitle: "Límites conocidos",
   limits: [
-    "Cables, máquinas y tanques solo se conectan si se tocan: aún no hay tuberías de ítems ni de fluidos.",
-    "Las máquinas no meten ni sacan ítems de cofres ni de tolvas. Se pasan ítems entre ellas.",
+    "Sin RPGRoll-Utilities-Transport, las máquinas y los tanques solo se pasan cosas si se tocan, y no usan cofres.",
+    "Las tolvas no se conectan a las máquinas ni a las tuberías.",
+    "Con el indexador, si el servidor se apaga de golpe, lo que se sacó en el último segundo puede no cuadrar.",
     "En creativo y con una carcasa o un cable en la mano, el juego pinta el símbolo rojo de barrera sobre esos bloques. En supervivencia no pasa.",
     "Bedrock (Geyser) no está adaptado ni probado.",
     "Folia no está soportado.",
@@ -210,7 +256,9 @@ const es = {
   thLook: "Qué mirar",
   troubles: [
     ["Los bloques se ven como una rejilla de cobre", "Falta SackResourcePack, falta /srp publish o el jugador rechazó el paquete."],
-    ["Machines se desactiva al arrancar", "RPGRoll-Utilities no está o no pudo arrancar: mira su error, más arriba en la consola."],
+    ["Machines o Transport se desactiva al arrancar", "RPGRoll-Utilities no está o no pudo arrancar: mira su error, más arriba en la consola. Transport pide la 1.1.0."],
+    ["Una tubería no mueve nada", "Un cofre necesita un extractor o un insertador delante. Su menú dice por qué está parado, y el medidor de flujo cuenta la red."],
+    ["El indexador no enseña un cofre", "Tiene que tocar una tubería, y tú, poder romperlo. Con llave, o de botín sin abrir, no sale."],
     ["Una máquina no trabaja", "Su menú dice por qué: sin energía, salida llena, sin fluido o su dueño desconectado."],
     ["La energía no llega", "Un cable de otra persona solo se une al tuyo si los dos os dais confianza. El medidor enseña la red."],
     ["Un archivo no se aplica", "/rpgu validate dice qué campo falla. Un archivo roto no se toca al actualizar."],
@@ -228,30 +276,35 @@ const en: Copy = {
     menu: ["The enricher's menu, with ore, distilled water and upgrades", "The enricher at work, with four upgrades."],
     grandes: ["The four multiblocks", "The industrial furnace, the refinery tower, the ore processor and the industrial assembler."],
     montaje: ["The refinery tower's controller and the guide for its frames", "The guide you see when you place the controller."],
+    tuberias: ["Machines joined by a pipe, with chests at both ends", "One pipe feeds the machines and collects what they finish."],
+    almacen: ["A storage room of chests, barrels and shulker boxes joined to an indexer", "The indexer, joined by pipes to a whole storage room."],
+    indexador: ["The indexer's menu with the items from every chest", "Everything in storage, in one menu. The magnifier searches."],
+    enlaces: ["Wireless links, network bridge and dimensional connector", "A one-way bridge in front, and the links behind."],
   } as Record<string, [string, string]>,
-  title: "Utilities (energy and machines)",
+  title: "Utilities (energy, machines and pipes)",
   intro:
-    "What tech mods do, on a Paper server and with no client mods: generators, cables, batteries, tanks, tables and 41 machines, each with its 3D model and drawn menu. It is two plugins: RPGRoll-Utilities brings energy, fluids, tables and materials, and RPGRoll-Utilities-Machines brings the machines.",
+    "What tech mods do, on a Paper server and with no client mods: generators, cables, batteries, tanks, tables, 41 machines and pipes, with 3D models and drawn menus. It is three plugins: RPGRoll-Utilities brings energy, fluids, tables and materials; RPGRoll-Utilities-Machines, the machines; and RPGRoll-Utilities-Transport, the pipes, links and indexer.",
   earlyTitle: "Early access",
   earlyBody:
-    "Both plugins are complete and ready for a live server, but the family keeps growing: pipes, storage and more expansions will come as separate plugins.",
+    "All three plugins are complete and ready for a live server, but the family keeps growing: more expansions will come as separate plugins.",
 
   reqTitle: "Requirements",
-  reqBody: "Paper 26.1.1 or later, Java 25 and {lib} or later (free). Folia is not supported. Machines also needs RPGRoll-Utilities. Everything else is optional:",
+  reqBody: "Paper 26.1.1 or later, Java 25 and {lib} or later (free). Folia is not supported. Machines also needs RPGRoll-Utilities; Transport needs RPGRoll-Utilities 1.1.0. Everything else is optional:",
   thPlugin: "Plugin",
   thGives: "What it adds",
   plugins: [
     ["SackResourcePack", "The 3D models and the drawn menus. Without it, almost every block looks like a copper grate and the menus are plain chests."],
     ["RPGRoll-Recipes", "Shows the table and machine recipes in its recipe book, with their time and energy."],
     ["GriefPrevention, WorldGuard", "Nobody places or uses anything where they cannot build, and the machines do not reach there either."],
+    ["RPGRoll-Furniture 1.1.15", "Pipes and the indexer use storage furniture as if it were a chest. Needs RPGRoll-Lib 1.1.19."],
   ],
   packTitle: "The models need the resource pack",
   packBody:
-    "After installing or updating either plugin, run {publish}. To let nobody in without the pack, set {key} in {file} and restart.",
+    "After installing or updating any of them, run {publish}. To let nobody in without the pack, set {key} in {file} and restart.",
 
   installTitle: "Installation",
-  i1: "Copy both jars into {dir}, next to RPGRoll-Lib, and start the server.",
-  i2: "Each plugin has its own key: paste it into {a} and {b}, in place of {placeholder}, and restart. Without a valid key the plugin turns itself off and the console says why.",
+  i1: "Copy the jars you have into {dir}, next to RPGRoll-Lib, and start the server.",
+  i2: "Each plugin has its own key: paste it into {a}, {b} and {c}, in place of {placeholder}, and restart. Without a valid key the plugin turns itself off and the console says why.",
   i3: "If you use SackResourcePack, run {publish}.",
   i4: "Check that everything is fine with {validate}.",
 
@@ -362,12 +415,51 @@ const en: Copy = {
   multiBody:
     "Place the controller and for one minute you will see where each frame goes, in red where something is in the way. The “Blueprint” button in the menu shows it again and says how many are missing. Place the last one and it becomes a single machine: the menu opens from any part and cables work over the whole surface. To break the controller you have to sneak.",
 
+  trTitle: "Pipes, links and the indexer",
+  trBody: "They come in RPGRoll-Utilities-Transport. Whatever pipes and conduits carry arrives instantly: nothing stays inside, so breaking one loses nothing. Two pieces join if their owners trust each other.",
+  thPiece: "Piece",
+  pieces: [
+    ["Item pipe", "T1", "Joins machines and ends. What leaves a machine goes to the input faces of the others."],
+    ["Extractor", "T1", "Takes from the chest it faces: 32 items per second."],
+    ["Inserter", "T1", "Puts what arrives through the network into the chest it faces."],
+    ["Pipe switch", "T1", "Opens and closes a stretch of pipe, with a click or with redstone."],
+    ["Transfer node", "T2", "Extractor and inserter at once, on the same chest: 128 per second."],
+    ["Fluid conduit", "T2", "Joins pumps, tanks and machines. Several liquids fit at once."],
+    ["Experience conduit", "T2", "The same, for stored experience."],
+    ["Valve", "T2", "Opens, closes or limits the flow of a liquid."],
+    ["Network bridge", "T2", "Joins two networks one way: the way its arrow points."],
+    ["Signal cable", "T2", "Carries redstone to whatever it touches, at full strength over any distance."],
+    ["Universal conduit", "T3", "Items, liquids, experience and energy in a single piece."],
+    ["Wireless transmitter and receiver", "T4", "Join two networks up to 512 blocks apart in the same world. Each transmitter sends to up to 8 receivers."],
+    ["Indexer", "T4", "Shows, searches and takes out what is in every chest of its network."],
+    ["Dimensional connector", "T5", "Joins the main world, its Nether and its End, at any distance."],
+  ],
+  trHowTitle: "Moving material from a chest to the machines",
+  trHow: [
+    "Place an extractor against the chest: it will face it. You can turn it in its menu.",
+    "Join the extractor and the machines with pipes, through their input faces.",
+    "Join the output faces to another network that ends in an inserter against the destination chest.",
+    "The menus of the extractor and the inserter set the filter, the priority and the redstone mode.",
+  ],
+  trFilter: "The filter has 9 marks: set each one by touching its slot with the item, which is not used up. The advanced filter card gives 27, each with its own amount. It works with chests, barrels and shulker boxes, double chests included, and only if the piece's owner could break that chest.",
+  ixTitle: "The indexer",
+  ixBody: "It sees the chests that touch a pipe of its network, up to 512, including those that are far away and unloaded.",
+  ix: [
+    ["Click", "Takes a stack."],
+    ["Right click", "Takes one."],
+    ["Shift + click", "Takes everything you can carry."],
+    ["Magnifier", "Searches by the name in your language (Spanish, English or Portuguese), by a name given on an anvil or by id."],
+  ],
+  lkTitle: "Wireless and cross-dimension links",
+  lkBody: "In the transmitter's menu you choose the receivers from a list of your own. Items, liquids, experience and energy each have their button. If the other end is not loaded, the link stops and resumes on its own when it comes back. The range and the worlds are set in {links}, in {config}.",
+  trCfg: "To search in Spanish and Portuguese, the server downloads the game's names from Mojang once and sends nothing; {names} turns it off, and then the search is in English.",
+
   yamlTitle: "Changing or creating blocks",
   yamlBody:
     "Every generator, cable, tank and machine is a file in {blocks} with its tier, times, energy and recipes. Copying one under another name creates another block. {reload} applies names, times and recipes; creating or deleting files, the tier and the slots need a restart. {validate} tells you what is wrong, and a recipe that would give free items is rejected.",
   updTitle: "What happens when you update",
   updBody:
-    "The data files receive what is new in each version on their own. Whatever you changed or deleted stays the way you left it, and the previous file is kept in {backups}. Do not edit the {stock} folder: it is how the plugin knows what you changed.",
+    "The data files receive what is new in each version on their own. Whatever you changed or deleted stays the way you left it, and the previous file is kept in {backups}. Do not edit the {stock} folder: it is how the plugin knows what you changed. With pipes placed, you cannot go back from RPGRoll-Utilities 1.1.0 to 1.0.0.",
 
   cmdTitle: "Commands",
   cmdBody: "{main} can also be typed as {alias}.",
@@ -394,13 +486,14 @@ const en: Copy = {
     ["rpgutilities.tier.1 … tier.5", "Use each tier. Every player: deny them to make players earn them."],
     ["rpgutilities.recipe.<id>", "One specific recipe. Allowed unless denied."],
     ["rpgutilities.energy.use", "Use the energy meter. Every player."],
+    ["rpgutilities.transport.use", "Use the flow meter. Every player."],
     ["rpgutilities.bypass", "Ignore limits, owners and protections. Operators."],
   ],
 
   filesTitle: "Files",
   thFile: "File",
   files: [
-    ["blocks/", "One file per block, in both plugins."],
+    ["blocks/", "One file per block, in all three plugins."],
     ["recipes.yml · materials.yml · fluids.yml", "The table recipes, the materials and the fluids."],
     ["energy.yml", "How much each tier stores and moves, and the cable network."],
     ["config.yml", "Language (es, en or pt_BR), limits, worlds without machines, and energy and time multipliers."],
@@ -409,12 +502,13 @@ const en: Copy = {
     ["storage.yml", "SQLite or MySQL. One database per server."],
     ["lang/", "The texts in all three languages."],
   ],
-  limitCfg: "By default each player can have 50 devices and 2,000 cables, and each chunk 16 and 256. Change it in {limits} in {config}; -1 means no limit.",
+  limitCfg: "By default each player can have 50 devices and 2,000 cables or pipes, and each chunk 16 and 256. Extractors, inserters, nodes, links, bridges and indexers count apart: 300 per player and 64 per chunk. Change it in {limits} in {config}; -1 means no limit.",
 
   limitsTitle: "Known limits",
   limits: [
-    "Cables, machines and tanks only connect when they touch: there are no item or fluid pipes yet.",
-    "Machines do not move items into or out of chests or hoppers. They pass items to each other.",
+    "Without RPGRoll-Utilities-Transport, machines and tanks only pass things along when they touch, and they do not use chests.",
+    "Hoppers do not connect to machines or pipes.",
+    "With the indexer, if the server shuts down suddenly, what was taken in the last second may not add up.",
     "In creative mode, with a frame or a cable in hand, the game draws the red barrier symbol over those blocks. It does not happen in survival.",
     "Bedrock (Geyser) is neither supported nor tested.",
     "Folia is not supported.",
@@ -425,7 +519,9 @@ const en: Copy = {
   thLook: "What to check",
   troubles: [
     ["Blocks look like a copper grate", "SackResourcePack is missing, /srp publish was not run, or the player declined the pack."],
-    ["Machines turns itself off on startup", "RPGRoll-Utilities is missing or could not start: see its error, higher up in the console."],
+    ["Machines or Transport turns itself off on startup", "RPGRoll-Utilities is missing or could not start: see its error, higher up in the console. Transport needs 1.1.0."],
+    ["A pipe moves nothing", "A chest needs an extractor or an inserter facing it. Its menu says why it is stopped, and the flow meter describes the network."],
+    ["The indexer does not show a chest", "It has to touch a pipe, and you must be able to break it. Locked chests and unopened loot chests are not shown."],
     ["A machine does not work", "Its menu says why: no energy, output full, no fluid or its owner is offline."],
     ["Energy does not arrive", "Someone else's cable only joins yours if you both trust each other. The meter shows the network."],
     ["A file is not applied", "/rpgu validate tells you which field is wrong. A broken file is left alone when updating."],
@@ -441,30 +537,35 @@ const pt: Copy = {
     menu: ["Menu do enriquecedor, com minério, água destilada e melhorias", "O enriquecedor trabalhando, com quatro melhorias."],
     grandes: ["As quatro máquinas de vários blocos", "O forno industrial, a torre de refino, o processador de minérios e a montadora industrial."],
     montaje: ["O controlador da torre de refino e a guia das suas estruturas", "A guia que aparece ao colocar o controlador."],
+    tuberias: ["Máquinas unidas por um tubo, com baús nas pontas", "Um tubo distribui o material entre as máquinas e recolhe o que fica pronto."],
+    almacen: ["Um armazém de baús, barris e caixas de shulker unido a um indexador", "O indexador, unido por tubos a um armazém inteiro."],
+    indexador: ["Menu do indexador com os itens de todos os baús", "Tudo o que há no armazém em um menu. A lupa busca."],
+    enlaces: ["Ligações sem fio, ponte de rede e conector dimensional", "Uma ponte de mão única, na frente, e as ligações, atrás."],
   } as Record<string, [string, string]>,
-  title: "Utilities (energia e máquinas)",
+  title: "Utilities (energia, máquinas e tubos)",
   intro:
-    "O que os mods técnicos fazem, em um servidor Paper e sem mods no cliente: geradores, cabos, baterias, tanques, mesas e 41 máquinas com modelo 3D e menu desenhado. São dois plugins: o RPGRoll-Utilities traz a energia, os fluidos, as mesas e os materiais, e o RPGRoll-Utilities-Machines traz as máquinas.",
+    "O que os mods técnicos fazem, em um servidor Paper e sem mods no cliente: geradores, cabos, baterias, tanques, mesas, 41 máquinas e tubos, com modelo 3D e menu desenhado. São três plugins: o RPGRoll-Utilities traz a energia, os fluidos, as mesas e os materiais; o RPGRoll-Utilities-Machines, as máquinas; e o RPGRoll-Utilities-Transport, os tubos, as ligações e o indexador.",
   earlyTitle: "Acesso antecipado",
   earlyBody:
-    "Os dois plugins estão completos e podem ser usados em um servidor aberto, mas a família continua crescendo: tubos, armazenamento e mais expansões chegarão como plugins separados.",
+    "Os três plugins estão completos e podem ser usados em um servidor aberto, mas a família continua crescendo: mais expansões chegarão como plugins separados.",
 
   reqTitle: "Requisitos",
-  reqBody: "Paper 26.1.1 ou posterior, Java 25 e {lib} ou posterior (grátis). O Folia não é suportado. O Machines precisa também do RPGRoll-Utilities. O resto é opcional:",
+  reqBody: "Paper 26.1.1 ou posterior, Java 25 e {lib} ou posterior (grátis). O Folia não é suportado. O Machines precisa também do RPGRoll-Utilities; o Transport, do RPGRoll-Utilities 1.1.0. O resto é opcional:",
   thPlugin: "Plugin",
   thGives: "O que acrescenta",
   plugins: [
     ["SackResourcePack", "Os modelos 3D e os menus desenhados. Sem ele, quase todos os blocos aparecem como uma grade de cobre e os menus são baús normais."],
     ["RPGRoll-Recipes", "Mostra no seu livro de receitas as receitas das mesas e das máquinas, com o tempo e a energia."],
-    ["GriefPrevention, WorldGuard", "Ninguém coloca nem usa nada onde não pode construir, e as máquinas também não mexem ali."],
+    ["GriefPrevention, WorldGuard", "Ninguém coloca nem usa nada onde não pode construir, e as máquinas e os tubos também não mexem ali."],
+    ["RPGRoll-Furniture 1.1.15", "Os tubos e o indexador usam os móveis que guardam itens como se fossem baús. Pede o RPGRoll-Lib 1.1.19."],
   ],
   packTitle: "Os modelos precisam do pacote de recursos",
   packBody:
-    "Depois de instalar ou atualizar qualquer um dos dois, use {publish}. Para que ninguém entre sem o pacote, coloque {key} em {file} e reinicie.",
+    "Depois de instalar ou atualizar qualquer um dos três, use {publish}. Para que ninguém entre sem o pacote, coloque {key} em {file} e reinicie.",
 
   installTitle: "Instalação",
-  i1: "Copie os dois jars para {dir}, junto do RPGRoll-Lib, e inicie o servidor.",
-  i2: "Cada plugin tem a sua própria chave: cole-a em {a} e em {b}, no lugar de {placeholder}, e reinicie. Sem uma chave válida o plugin se desativa e o console diz por quê.",
+  i1: "Copie para {dir} os jars que você tiver, junto do RPGRoll-Lib, e inicie o servidor.",
+  i2: "Cada plugin tem a sua própria chave: cole-a em {a}, em {b} e em {c}, no lugar de {placeholder}, e reinicie. Sem uma chave válida o plugin se desativa e o console diz por quê.",
   i3: "Se você usa o SackResourcePack, execute {publish}.",
   i4: "Confira se está tudo certo com {validate}.",
 
@@ -575,12 +676,51 @@ const pt: Copy = {
   multiBody:
     "Coloque o controlador e durante um minuto você verá onde vai cada estrutura; em vermelho, onde algo atrapalha. O botão «Planta» do menu mostra de novo e diz quantas faltam. Ao colocar a última, ela vira uma única máquina: o menu abre de qualquer parte e os cabos valem em toda a superfície. Para quebrar o controlador é preciso agachar.",
 
+  trTitle: "Tubos, ligações e indexador",
+  trBody: "Vêm no RPGRoll-Utilities-Transport. O que os tubos e condutos levam chega na hora: nada fica dentro, então quebrar um não perde nada. Duas peças se unem se os donos confiarem um no outro.",
+  thPiece: "Peça",
+  pieces: [
+    ["Tubo de itens", "T1", "Une máquinas e pontas. O que sai de uma máquina vai para as faces de entrada das outras."],
+    ["Extrator", "T1", "Tira do baú que tem na frente: 32 itens por segundo."],
+    ["Insersor", "T1", "Coloca no baú que tem na frente o que chega pela rede."],
+    ["Interruptor", "T1", "Abre e fecha um trecho de tubo, com um clique ou com redstone."],
+    ["Nó de transferência", "T2", "Extrator e insersor ao mesmo tempo, com o mesmo baú: 128 por segundo."],
+    ["Conduto de fluidos", "T2", "Une bombas, tanques e máquinas. Cabem vários líquidos ao mesmo tempo."],
+    ["Conduto de experiência", "T2", "O mesmo, para a experiência guardada."],
+    ["Válvula", "T2", "Abre, fecha ou limita a passagem de um líquido."],
+    ["Ponte de rede", "T2", "Une duas redes em um só sentido: o da sua seta."],
+    ["Cabo de sinais", "T2", "Leva a redstone ao que encosta, sem perder força com a distância."],
+    ["Conduto universal", "T3", "Itens, líquidos, experiência e energia em uma só peça."],
+    ["Transmissor e receptor sem fio", "T4", "Unem duas redes a até 512 blocos, no mesmo mundo. Cada transmissor envia para até 8 receptores."],
+    ["Indexador", "T4", "Mostra, busca e retira o que há em todos os baús da sua rede."],
+    ["Conector dimensional", "T5", "Une o mundo principal, o seu Nether e o seu End, a qualquer distância."],
+  ],
+  trHowTitle: "Levar material de um baú às máquinas",
+  trHow: [
+    "Coloque um extrator encostado no baú: ele fica virado para o baú. No menu dá para girá-lo.",
+    "Una com tubos o extrator e as máquinas, pelas faces de entrada.",
+    "Una as faces de saída a outra rede que termine em um insersor encostado no baú de destino.",
+    "Nos menus do extrator e do insersor se escolhem o filtro, a prioridade e a redstone.",
+  ],
+  trFilter: "O filtro tem 9 marcas: coloque cada uma tocando o seu espaço com o item, que não é gasto. Com o cartão de filtro avançado são 27, cada uma com a sua quantidade. Funciona com baús, barris e caixas de shulker, também duplos, e só se o dono da peça puder quebrar aquele baú.",
+  ixTitle: "O indexador",
+  ixBody: "Vê os baús que encostam em um tubo da sua rede, até 512, e também os que estão longe e sem carregar.",
+  ix: [
+    ["Clique", "Retira uma pilha."],
+    ["Clique direito", "Retira um."],
+    ["Shift + clique", "Retira tudo o que couber."],
+    ["Lupa", "Busca pelo nome no seu idioma (espanhol, inglês ou português), pelo nome dado em uma bigorna ou pelo id."],
+  ],
+  lkTitle: "Ligações sem fio e entre dimensões",
+  lkBody: "No menu do transmissor você escolhe os receptores, de uma lista com os seus. Itens, líquidos, experiência e energia têm cada um o seu botão. Se a outra ponta não estiver carregada, a ligação para e continua sozinha quando ela volta. A distância e os mundos se mudam em {links} de {config}.",
+  trCfg: "Para buscar em espanhol e português, o servidor baixa uma vez da Mojang os nomes do jogo e não envia nada; {names} desliga isso, e então a busca é em inglês.",
+
   yamlTitle: "Mudar ou criar blocos",
   yamlBody:
     "Cada gerador, cabo, tanque e máquina é um arquivo de {blocks} com o seu nível, tempos, energia e receitas. Copiar um com outro nome cria outro bloco. {reload} aplica nomes, tempos e receitas; criar ou apagar arquivos, o nível e os espaços pedem reiniciar. {validate} diz o que está errado, e uma receita que daria itens de graça é recusada.",
   updTitle: "O que acontece ao atualizar",
   updBody:
-    "Os arquivos de dados recebem sozinhos o que há de novo em cada versão. O que você mudou ou apagou fica como deixou, e o arquivo anterior é guardado em {backups}. Não edite a pasta {stock}: ela serve para saber o que você mudou.",
+    "Os arquivos de dados recebem sozinhos o que há de novo em cada versão. O que você mudou ou apagou fica como deixou, e o arquivo anterior é guardado em {backups}. Não edite a pasta {stock}: ela serve para saber o que você mudou. Com tubos colocados, não dá para voltar do RPGRoll-Utilities 1.1.0 para o 1.0.0.",
 
   cmdTitle: "Comandos",
   cmdBody: "{main} também pode ser escrito {alias}.",
@@ -607,13 +747,14 @@ const pt: Copy = {
     ["rpgutilities.tier.1 … tier.5", "Usar cada nível. Todos os jogadores: negue-os para que precisem ser conquistados."],
     ["rpgutilities.recipe.<id>", "Uma receita específica. Permitida, a não ser que seja negada."],
     ["rpgutilities.energy.use", "Usar o medidor de energia. Todos os jogadores."],
+    ["rpgutilities.transport.use", "Usar o medidor de fluxo. Todos os jogadores."],
     ["rpgutilities.bypass", "Ignorar limites, donos e proteções. Operadores."],
   ],
 
   filesTitle: "Arquivos",
   thFile: "Arquivo",
   files: [
-    ["blocks/", "Um arquivo por bloco, nos dois plugins."],
+    ["blocks/", "Um arquivo por bloco, nos três plugins."],
     ["recipes.yml · materials.yml · fluids.yml", "As receitas das mesas, os materiais e os fluidos."],
     ["energy.yml", "Quanto cada nível guarda e move, e a rede de cabos."],
     ["config.yml", "Idioma (es, en ou pt_BR), limites, mundos sem máquinas e multiplicadores de energia e tempo."],
@@ -622,12 +763,13 @@ const pt: Copy = {
     ["storage.yml", "SQLite ou MySQL. Um banco por servidor."],
     ["lang/", "Os textos nos três idiomas."],
   ],
-  limitCfg: "De fábrica cada jogador pode ter 50 dispositivos e 2 000 cabos, e cada chunk 16 e 256. Mude em {limits} de {config}; -1 é sem limite.",
+  limitCfg: "De fábrica cada jogador pode ter 50 dispositivos e 2 000 cabos ou tubos, e cada chunk 16 e 256. Extratores, insersores, nós, ligações, pontes e indexadores contam à parte: 300 por jogador e 64 por chunk. Mude em {limits} de {config}; -1 é sem limite.",
 
   limitsTitle: "Limites conhecidos",
   limits: [
-    "Cabos, máquinas e tanques só se conectam quando se encostam: ainda não há tubos de itens nem de fluidos.",
-    "As máquinas não colocam nem tiram itens de baús nem de funis. Elas passam itens umas às outras.",
+    "Sem o RPGRoll-Utilities-Transport, as máquinas e os tanques só passam coisas entre si quando se encostam, e não usam baús.",
+    "Os funis não se conectam às máquinas nem aos tubos.",
+    "Com o indexador, se o servidor desligar de repente, o que foi retirado no último segundo pode não bater.",
     "No criativo, com uma estrutura ou um cabo na mão, o jogo desenha o símbolo vermelho de barreira sobre esses blocos. Na sobrevivência não acontece.",
     "O Bedrock (Geyser) não está adaptado nem testado.",
     "O Folia não é suportado.",
@@ -638,7 +780,9 @@ const pt: Copy = {
   thLook: "O que verificar",
   troubles: [
     ["Os blocos aparecem como uma grade de cobre", "Falta o SackResourcePack, falta o /srp publish ou o jogador recusou o pacote."],
-    ["O Machines se desativa ao iniciar", "O RPGRoll-Utilities não está ou não conseguiu iniciar: veja o erro dele, mais acima no console."],
+    ["O Machines ou o Transport se desativa ao iniciar", "O RPGRoll-Utilities não está ou não conseguiu iniciar: veja o erro dele, mais acima no console. O Transport pede a 1.1.0."],
+    ["Um tubo não move nada", "Um baú precisa de um extrator ou de um insersor virado para ele. O menu diz por que está parado, e o medidor de fluxo descreve a rede."],
+    ["O indexador não mostra um baú", "Ele tem que encostar em um tubo, e você, poder quebrá-lo. Trancado, ou de saque sem abrir, não aparece."],
     ["Uma máquina não trabalha", "O menu diz por quê: sem energia, saída cheia, sem fluido ou dono desconectado."],
     ["A energia não chega", "O cabo de outra pessoa só se une ao seu se os dois confiarem um no outro. O medidor mostra a rede."],
     ["Um arquivo não é aplicado", "/rpgu validate diz qual campo está errado. Um arquivo quebrado não é tocado ao atualizar."],

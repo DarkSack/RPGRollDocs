@@ -105,6 +105,7 @@ export function Utilities({ onNavigate }: { onNavigate: (slug: string) => void }
           {fill(c.i2, {
             a: <code>plugins/RPGRoll-Utilities/license.yml</code>,
             b: <code>plugins/RPGRoll-Utilities-Machines/license.yml</code>,
+            c: <code>plugins/RPGRoll-Utilities-Transport/license.yml</code>,
             placeholder: <code>%%__LICENSE__%%</code>,
           })}
         </li>
@@ -147,6 +148,25 @@ export function Utilities({ onNavigate }: { onNavigate: (slug: string) => void }
       <p>{c.multiBody}</p>
       {shot("montaje")}
       {shot("grandes")}
+
+      <SectionHeading id="tuberias">{c.trTitle}</SectionHeading>
+      <p>{c.trBody}</p>
+      {shot("tuberias")}
+      <Rows3 head={[c.thPiece, c.thTier, c.thDoes]} rows={c.pieces} />
+      <SectionHeading id="cofres" level={3}>{c.trHowTitle}</SectionHeading>
+      <ol>
+        {c.trHow.map((step) => <li key={step}>{step}</li>)}
+      </ol>
+      <p>{c.trFilter}</p>
+      <SectionHeading id="indexador" level={3}>{c.ixTitle}</SectionHeading>
+      <p>{c.ixBody}</p>
+      {shot("almacen")}
+      {shot("indexador")}
+      <Rows head={["", c.thWhat]} rows={c.ix} />
+      <p>{fill(c.trCfg, { names: <code>indexer.download-names: false</code> })}</p>
+      <SectionHeading id="enlaces" level={3}>{c.lkTitle}</SectionHeading>
+      <p>{fill(c.lkBody, { links: <code>links</code>, config: <code>config.yml</code> })}</p>
+      {shot("enlaces")}
 
       <SectionHeading id="yaml">{c.yamlTitle}</SectionHeading>
       <p>
