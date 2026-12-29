@@ -78,6 +78,7 @@ export const addons: AddonMeta[] = [
   { slug: "recipes", icon: BookIcon, blurb: "Recetario al estilo JEI: cómo se hace y para qué sirve todo, de cualquier plugin.", tone: "violet" },
   { slug: "machines", icon: FactoryIcon, blurb: "Hornos por niveles, spawners con mejoras y pila, y canteras que excavan solas.", tone: "neutral" },
   { slug: "utilities", icon: FactoryIcon, blurb: "Energía, cables, tanques, mesas, 41 máquinas, tuberías e indexador de cofres, sin mods en el cliente.", tone: "blue" },
+  { slug: "vehicles", icon: FactoryIcon, blurb: "64 vehículos que se conducen: excavadoras, grúas, taladoras, plantas móviles y coches, con módulos y carreteras.", tone: "amber" },
   { slug: "structures", icon: HardHatIcon, blurb: "Mesa de construcción de tres niveles (Constructor, Ingeniero, Arquitecto): se fabrica, se mejora en el sitio y se comparte con jugadores de confianza.", tone: "amber" },
   { slug: "traders", icon: CoinsIcon, blurb: "Veinte comerciantes con stock, precios que se mueven, reputación y encargos, y puestos para que vendan los jugadores.", tone: "amber" },
   { slug: "combat", icon: SwordIcon, blurb: "Combate sin mods: 25 familias de armas con combos, técnicas, guardia, parry, esquiva y maestrías, y 34 armas con modelo propio.", tone: "red" },

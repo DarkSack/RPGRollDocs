@@ -54,6 +54,7 @@ export const TRANSLATED_PAGES: ReadonlySet<string> = new Set(["inicio", "primero
   "recipes",
   "machines",
   "utilities",
+  "vehicles",
   "structures",
   "traders",
   "combat",

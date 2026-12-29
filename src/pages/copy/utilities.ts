@@ -23,7 +23,7 @@ const es = {
     "Lo que hacen los mods técnicos, en un servidor Paper y sin mods en el cliente: generadores, cables, baterías, tanques, mesas, 41 máquinas y tuberías, con su modelo 3D y su menú dibujado. Son tres plugins: RPGRoll-Utilities pone la energía, los fluidos, las mesas y los materiales; RPGRoll-Utilities-Machines, las máquinas; y RPGRoll-Utilities-Transport, las tuberías, los enlaces y el indexador.",
   earlyTitle: "Acceso anticipado",
   earlyBody:
-    "Los tres plugins están completos y se pueden usar en un servidor abierto, pero la familia sigue creciendo: habrá más expansiones, como plugins aparte.",
+    "Los tres plugins están completos y se pueden usar en un servidor abierto, pero la familia sigue creciendo, con expansiones que son plugins aparte. RPGRoll-Vehicles, la maquinaria y los coches que se conducen, tiene su propia página.",
 
   reqTitle: "Requisitos",
   reqBody: "Paper 26.1.1 o posterior, Java 25 y {lib} o posterior (gratis). Folia no está soportado. Machines necesita además RPGRoll-Utilities; Transport, RPGRoll-Utilities 1.1.0. Lo demás es opcional:",
@@ -196,7 +196,7 @@ const es = {
     "Cada generador, cable, tanque y máquina es un archivo de {blocks} con su nivel, sus tiempos, su energía y sus recetas. Copiar uno con otro nombre crea otro bloque. {reload} aplica nombres, tiempos y recetas; crear o borrar archivos, el nivel y las ranuras piden reiniciar. {validate} dice qué está mal, y una receta que daría ítems gratis se rechaza.",
   updTitle: "Qué pasa al actualizar",
   updBody:
-    "Los archivos de datos reciben solos lo nuevo de cada versión. Lo que cambiaste o borraste se queda como lo dejaste, y el archivo de antes se guarda en {backups}. No edites la carpeta {stock}: sirve para saber qué cambiaste tú. Con tuberías colocadas no se puede volver de RPGRoll-Utilities 1.1.0 a la 1.0.0.",
+    "Los archivos de datos reciben solos lo nuevo de cada versión. Lo que cambiaste o borraste se queda como lo dejaste, y el archivo de antes se guarda en {backups}. No edites la carpeta {stock}: sirve para saber qué cambiaste tú. Con tuberías colocadas no se puede volver de RPGRoll-Utilities 1.1.0 a la 1.0.0. La 1.2.0 añade tablas a la base de datos y guarda antes una copia, pero no se puede volver a una anterior: para el servidor y copia la carpeta del plugin antes de actualizar.",
 
   cmdTitle: "Comandos",
   cmdBody: "{main} también se puede escribir {alias}.",
@@ -286,7 +286,7 @@ const en: Copy = {
     "What tech mods do, on a Paper server and with no client mods: generators, cables, batteries, tanks, tables, 41 machines and pipes, with 3D models and drawn menus. It is three plugins: RPGRoll-Utilities brings energy, fluids, tables and materials; RPGRoll-Utilities-Machines, the machines; and RPGRoll-Utilities-Transport, the pipes, links and indexer.",
   earlyTitle: "Early access",
   earlyBody:
-    "All three plugins are complete and ready for a live server, but the family keeps growing: more expansions will come as separate plugins.",
+    "All three plugins are complete and ready for a live server, but the family keeps growing, with expansions that are separate plugins. RPGRoll-Vehicles, the machinery and cars you drive, has its own page.",
 
   reqTitle: "Requirements",
   reqBody: "Paper 26.1.1 or later, Java 25 and {lib} or later (free). Folia is not supported. Machines also needs RPGRoll-Utilities; Transport needs RPGRoll-Utilities 1.1.0. Everything else is optional:",
@@ -459,7 +459,7 @@ const en: Copy = {
     "Every generator, cable, tank and machine is a file in {blocks} with its tier, times, energy and recipes. Copying one under another name creates another block. {reload} applies names, times and recipes; creating or deleting files, the tier and the slots need a restart. {validate} tells you what is wrong, and a recipe that would give free items is rejected.",
   updTitle: "What happens when you update",
   updBody:
-    "The data files receive what is new in each version on their own. Whatever you changed or deleted stays the way you left it, and the previous file is kept in {backups}. Do not edit the {stock} folder: it is how the plugin knows what you changed. With pipes placed, you cannot go back from RPGRoll-Utilities 1.1.0 to 1.0.0.",
+    "The data files receive what is new in each version on their own. Whatever you changed or deleted stays the way you left it, and the previous file is kept in {backups}. Do not edit the {stock} folder: it is how the plugin knows what you changed. With pipes placed, you cannot go back from RPGRoll-Utilities 1.1.0 to 1.0.0. Version 1.2.0 adds tables to the database and makes a backup first, but you cannot go back to an earlier one: stop the server and copy the plugin's folder before updating.",
 
   cmdTitle: "Commands",
   cmdBody: "{main} can also be typed as {alias}.",
@@ -547,7 +547,7 @@ const pt: Copy = {
     "O que os mods técnicos fazem, em um servidor Paper e sem mods no cliente: geradores, cabos, baterias, tanques, mesas, 41 máquinas e tubos, com modelo 3D e menu desenhado. São três plugins: o RPGRoll-Utilities traz a energia, os fluidos, as mesas e os materiais; o RPGRoll-Utilities-Machines, as máquinas; e o RPGRoll-Utilities-Transport, os tubos, as ligações e o indexador.",
   earlyTitle: "Acesso antecipado",
   earlyBody:
-    "Os três plugins estão completos e podem ser usados em um servidor aberto, mas a família continua crescendo: mais expansões chegarão como plugins separados.",
+    "Os três plugins estão completos e podem ser usados em um servidor aberto, mas a família continua crescendo, com expansões que são plugins separados. O RPGRoll-Vehicles, o maquinário e os carros que se dirigem, tem a sua própria página.",
 
   reqTitle: "Requisitos",
   reqBody: "Paper 26.1.1 ou posterior, Java 25 e {lib} ou posterior (grátis). O Folia não é suportado. O Machines precisa também do RPGRoll-Utilities; o Transport, do RPGRoll-Utilities 1.1.0. O resto é opcional:",
@@ -720,7 +720,7 @@ const pt: Copy = {
     "Cada gerador, cabo, tanque e máquina é um arquivo de {blocks} com o seu nível, tempos, energia e receitas. Copiar um com outro nome cria outro bloco. {reload} aplica nomes, tempos e receitas; criar ou apagar arquivos, o nível e os espaços pedem reiniciar. {validate} diz o que está errado, e uma receita que daria itens de graça é recusada.",
   updTitle: "O que acontece ao atualizar",
   updBody:
-    "Os arquivos de dados recebem sozinhos o que há de novo em cada versão. O que você mudou ou apagou fica como deixou, e o arquivo anterior é guardado em {backups}. Não edite a pasta {stock}: ela serve para saber o que você mudou. Com tubos colocados, não dá para voltar do RPGRoll-Utilities 1.1.0 para o 1.0.0.",
+    "Os arquivos de dados recebem sozinhos o que há de novo em cada versão. O que você mudou ou apagou fica como deixou, e o arquivo anterior é guardado em {backups}. Não edite a pasta {stock}: ela serve para saber o que você mudou. Com tubos colocados, não dá para voltar do RPGRoll-Utilities 1.1.0 para o 1.0.0. A 1.2.0 acrescenta tabelas ao banco de dados e guarda antes uma cópia, mas não dá para voltar a uma anterior: pare o servidor e copie a pasta do plugin antes de atualizar.",
 
   cmdTitle: "Comandos",
   cmdBody: "{main} também pode ser escrito {alias}.",

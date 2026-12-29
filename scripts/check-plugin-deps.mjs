@@ -66,6 +66,7 @@ const MODULES = {
   disasters: "disasters",
   machines: "machines",
   utilities: "utilities",
+  vehicles: "machines-vehicles",
   structures: "structures",
   traders: "traders",
   combat: "combat",

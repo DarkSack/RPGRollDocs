@@ -223,6 +223,7 @@ export const addonDependencies: AddonDependencies[] = [
   { slug: "recipes", hard: ["RPGRoll-Lib"], soft: ["RPGRoll", "RPGRoll-Crafting", "RPGRoll-Items", "RPGRoll-Furniture", "RPGRoll-Extras", "SackResourcePack"] },
   { slug: "machines", hard: ["RPGRoll-Lib"], soft: ["Vault", "GriefPrevention", "RPGRoll-Items", "RPGRoll-Crates", "SackResourcePack"] },
   { slug: "utilities", hard: ["RPGRoll-Lib"], soft: ["SackResourcePack", "WorldGuard", "GriefPrevention", "RPGRoll-Recipes"] },
+  { slug: "vehicles", hard: ["RPGRoll-Lib", "RPGRoll-Utilities"], soft: ["SackResourcePack", "RPGRoll-Workers"] },
   { slug: "structures", hard: ["RPGRoll-Lib"], soft: ["SackResourcePack", "WorldEdit", "FastAsyncWorldEdit", "WorldGuard", "GriefPrevention", "Vault", "floodgate", "RPGRoll-Items", "RPGRoll-Furniture", "MythicMobs"] },
   {
     slug: "traders",

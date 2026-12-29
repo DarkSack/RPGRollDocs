@@ -67,6 +67,7 @@ export const nav: NavSection[] = [
       { slug: "recipes", label: "Recetario" },
       { slug: "machines", label: "Máquinas" },
       { slug: "utilities", label: "Utilities" },
+      { slug: "vehicles", label: "Vehículos" },
       { slug: "structures", label: "Estructuras" },
       { slug: "traders", label: "Comerciantes" },
       { slug: "combat", label: "Combate" },
