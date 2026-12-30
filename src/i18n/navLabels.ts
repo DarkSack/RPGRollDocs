@@ -59,6 +59,7 @@ export const PAGE_LABELS: Record<string, PartialLabels> = {
   "base-de-datos": { es: "Base de datos", en: "Database", pt: "Banco de dados" },
   placeholders: { en: "Placeholders", pt: "Placeholders" },
   integraciones: { en: "Integrations", pt: "Integrações" },
+  reportes: { en: "Report a bug", pt: "Relatar um bug" },
   troubleshooting: { en: "Troubleshooting", pt: "Solução de problemas" },
 
   api: { es: "API para addons", en: "Addon API", pt: "API para addons" },

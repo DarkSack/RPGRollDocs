@@ -3,11 +3,20 @@ export interface NavItem {
   label: string;
 }
 
+/** Un apartado que no es una página: solo lleva a la tienda. */
+export interface NavLink {
+  id: string;
+  label: string;
+  /** Ruta dentro de la tienda. */
+  shopPath: string;
+}
+
 export interface NavSection {
   /** Id estable para traducir el título y para clasificar la página (ver `sectionOf`). */
   id: string;
   title: string;
   items: NavItem[];
+  links?: NavLink[];
 }
 
 export const nav: NavSection[] = [
@@ -95,6 +104,8 @@ export const nav: NavSection[] = [
       { slug: "base-de-datos", label: "Base de datos" },
       { slug: "troubleshooting", label: "Troubleshooting" },
     ],
+    // `/reportes` redirige a la tienda en `vercel.json`, así que la dirección también vale escrita a mano.
+    links: [{ id: "reportes", label: "Reportar un bug", shopPath: "/reportes" }],
   },
   {
     id: "developers",

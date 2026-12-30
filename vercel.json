@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/reportes",
+      "destination": "https://shop.sackito.online/reportes",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "rpg-roll-docs.vercel.app" }],
       "destination": "https://docs.sackito.online/:path*",

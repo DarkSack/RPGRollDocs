@@ -2,8 +2,8 @@ import { useMemo, useState } from "react";
 import { nav } from "../../content/nav";
 import { addonMeta, DefaultNavIcon } from "../../content/addons";
 import { useI18n, localizedPageLabel, localizedSectionLabel } from "../../i18n";
-import { SearchIcon } from "../icons/Icon";
-import { pagePath } from "../../content/seo";
+import { AlertOctagonIcon, ExternalLinkIcon, SearchIcon } from "../icons/Icon";
+import { SHOP_URL, pagePath } from "../../content/seo";
 
 interface SidebarProps {
   current: string;
@@ -33,18 +33,16 @@ export function Sidebar({ current, onLinkClick }: SidebarProps) {
 
   const sections = useMemo(() => {
     const q = normalize(filter.trim());
+    const matches = (id: string, label: string) =>
+      normalize(localizedPageLabel(id, label, locale)).includes(q) || normalize(id).includes(q);
+
     return nav
       .map((section) => ({
         ...section,
-        items: q
-          ? section.items.filter(
-              (item) =>
-                normalize(localizedPageLabel(item.slug, item.label, locale)).includes(q) ||
-                normalize(item.slug).includes(q),
-            )
-          : section.items,
+        items: section.items.filter((item) => matches(item.slug, item.label)),
+        links: (section.links ?? []).filter((link) => matches(link.id, link.label)),
       }))
-      .filter((section) => section.items.length > 0);
+      .filter((section) => section.items.length + section.links.length > 0);
   }, [filter, locale]);
 
   return (
@@ -78,7 +76,7 @@ export function Sidebar({ current, onLinkClick }: SidebarProps) {
           <div key={section.id} className="mb-5">
             <div className="mb-1.5 flex items-baseline gap-2 px-2">
               <span className="fui-label">{localizedSectionLabel(section.id, section.title, locale)}</span>
-              <span className="fui-label ml-auto opacity-50">{String(section.items.length).padStart(2, "0")}</span>
+              <span className="fui-label ml-auto opacity-50">{String(section.items.length + section.links.length).padStart(2, "0")}</span>
             </div>
 
             <ul style={{ borderLeft: "1px solid var(--line)" }}>
@@ -111,6 +109,23 @@ export function Sidebar({ current, onLinkClick }: SidebarProps) {
                   </li>
                 );
               })}
+
+              {section.links.map((link) => (
+                <li key={link.id}>
+                  <a
+                    href={`${SHOP_URL}${link.shopPath}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => onLinkClick?.()}
+                    className="-ml-px flex w-full items-center gap-2 border-l-2 border-transparent py-[5px] pl-2.5 pr-2 text-left text-[13px] leading-tight no-underline transition-colors"
+                    style={{ color: "var(--text-dim)" }}
+                  >
+                    <AlertOctagonIcon size={13} className="shrink-0" style={{ color: "var(--text-faint)" }} />
+                    <span className="truncate">{localizedPageLabel(link.id, link.label, locale)}</span>
+                    <ExternalLinkIcon size={11} className="ml-auto shrink-0" style={{ color: "var(--text-faint)" }} />
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         ))}
