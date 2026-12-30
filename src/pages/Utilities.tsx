@@ -106,6 +106,7 @@ export function Utilities({ onNavigate }: { onNavigate: (slug: string) => void }
             a: <code>plugins/RPGRoll-Utilities/license.yml</code>,
             b: <code>plugins/RPGRoll-Utilities-Machines/license.yml</code>,
             c: <code>plugins/RPGRoll-Utilities-Transport/license.yml</code>,
+            d: <code>plugins/RPGRoll-Utilities-Storage/license.yml</code>,
             placeholder: <code>%%__LICENSE__%%</code>,
           })}
         </li>
@@ -167,6 +168,20 @@ export function Utilities({ onNavigate }: { onNavigate: (slug: string) => void }
       <SectionHeading id="enlaces" level={3}>{c.lkTitle}</SectionHeading>
       <p>{fill(c.lkBody, { links: <code>links</code>, config: <code>config.yml</code> })}</p>
       {shot("enlaces")}
+
+      <SectionHeading id="almacen">{c.stTitle}</SectionHeading>
+      <p>{c.stBody}</p>
+      {shot("cajones")}
+      <Rows3 head={[c.thPiece, c.thTier, c.thDoes]} rows={c.stPieces} />
+      <SectionHeading id="terminal" level={3}>{c.tmTitle}</SectionHeading>
+      {shot("terminal")}
+      <Rows head={["", c.thWhat]} rows={c.tm} />
+      <SectionHeading id="pedidos" level={3}>{c.orTitle}</SectionHeading>
+      <ol>
+        {c.or.map((step) => <li key={step}>{step}</li>)}
+      </ol>
+      {shot("pedido")}
+      <p>{fill(c.orBody, { orders: <code>orders</code>, config: <code>config.yml</code> })}</p>
 
       <SectionHeading id="yaml">{c.yamlTitle}</SectionHeading>
       <p>

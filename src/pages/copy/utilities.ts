@@ -1,6 +1,6 @@
 import type { Locale } from "../../i18n";
 
-/** Texto de la página de RPGRoll-Utilities, RPGRoll-Utilities-Machines y RPGRoll-Utilities-Transport. */
+/** Texto de la página de RPGRoll-Utilities, RPGRoll-Utilities-Machines, RPGRoll-Utilities-Transport y RPGRoll-Utilities-Storage. */
 
 type Rows = [string, string][];
 type Rows3 = [string, string, string][];
@@ -17,16 +17,19 @@ const es = {
     almacen: ["Un almacén de cofres, barriles y cajas de shulker unido a un indexador", "El indexador, unido por tuberías a todo un almacén."],
     indexador: ["Menú del indexador con los objetos de todos los cofres", "Todo lo del almacén en un menú. La lupa busca."],
     enlaces: ["Enlaces inalámbricos, puente de red y conector dimensional", "Un puente de un solo sentido, delante, y los enlaces, detrás."],
+    cajones: ["Pared de cajones, cofres y unidad de discos en una red", "La pared de cajones, los cofres y los discos, en una red con su terminal."],
+    terminal: ["Menú de la terminal con los objetos de la red", "La terminal: ver, buscar, guardar y sacar."],
+    pedido: ["Plan de un pedido, antes de empezar", "El plan de un pedido: qué gasta, qué fabrica y cuánto tarda."],
   } as Record<string, [string, string]>,
-  title: "Utilities (energía, máquinas y tuberías)",
+  title: "Utilities (energía, máquinas, tuberías y almacén)",
   intro:
-    "Lo que hacen los mods técnicos, en un servidor Paper y sin mods en el cliente: generadores, cables, baterías, tanques, mesas, 41 máquinas y tuberías, con su modelo 3D y su menú dibujado. Son tres plugins: RPGRoll-Utilities pone la energía, los fluidos, las mesas y los materiales; RPGRoll-Utilities-Machines, las máquinas; y RPGRoll-Utilities-Transport, las tuberías, los enlaces y el indexador.",
+    "Lo que hacen los mods técnicos, en un servidor Paper y sin mods en el cliente: generadores, cables, baterías, tanques, mesas, 41 máquinas y tuberías, con su modelo 3D y su menú dibujado. Son cuatro plugins: RPGRoll-Utilities pone la energía, los fluidos, las mesas y los materiales; RPGRoll-Utilities-Machines, las máquinas; RPGRoll-Utilities-Transport, las tuberías, los enlaces y el indexador; y RPGRoll-Utilities-Storage, los almacenes, la terminal y los pedidos.",
   earlyTitle: "Acceso anticipado",
   earlyBody:
-    "Los tres plugins están completos y se pueden usar en un servidor abierto, pero la familia sigue creciendo, con expansiones que son plugins aparte. RPGRoll-Vehicles, la maquinaria y los coches que se conducen, tiene su propia página.",
+    "Los cuatro plugins están completos y se pueden usar en un servidor abierto, pero la familia sigue creciendo, con expansiones que son plugins aparte. RPGRoll-Vehicles, la maquinaria y los coches que se conducen, tiene su propia página.",
 
   reqTitle: "Requisitos",
-  reqBody: "Paper 26.1.1 o posterior, Java 25 y {lib} o posterior (gratis). Folia no está soportado. Machines necesita además RPGRoll-Utilities; Transport, RPGRoll-Utilities 1.1.0. Lo demás es opcional:",
+  reqBody: "Paper 26.1.1 o posterior, Java 25 y {lib} o posterior (gratis). Folia no está soportado. Machines necesita además RPGRoll-Utilities; Transport, RPGRoll-Utilities 1.1.0; Storage, RPGRoll-Utilities 1.3.0, Transport 1.0.0 y RPGRoll-Lib 1.1.20. Lo demás es opcional:",
   thPlugin: "Plugin",
   thGives: "Qué añade",
   plugins: [
@@ -37,11 +40,11 @@ const es = {
   ] as Rows,
   packTitle: "Los modelos necesitan el paquete de recursos",
   packBody:
-    "Tras instalar o actualizar cualquiera de los tres, usa {publish}. Para que nadie entre sin el paquete, pon {key} en {file} y reinicia.",
+    "Tras instalar o actualizar cualquiera de los cuatro, usa {publish}. Para que nadie entre sin el paquete, pon {key} en {file} y reinicia.",
 
   installTitle: "Instalación",
   i1: "Copia en {dir} los jars que tengas, junto a RPGRoll-Lib, y arranca el servidor.",
-  i2: "Cada plugin lleva su propia clave: pégala en {a}, en {b} y en {c}, en lugar de {placeholder}, y reinicia. Sin una clave válida el plugin se desactiva y la consola dice por qué.",
+  i2: "Cada plugin lleva su propia clave: pégala en {a}, en {b}, en {c} y en {d}, en lugar de {placeholder}, y reinicia. Sin una clave válida el plugin se desactiva y la consola dice por qué.",
   i3: "Si usas SackResourcePack, ejecuta {publish}.",
   i4: "Comprueba que todo está bien con {validate}.",
 
@@ -191,12 +194,46 @@ const es = {
   lkBody: "En el menú del transmisor se eligen los receptores, de una lista con los tuyos. Cada cosa (objetos, líquidos, experiencia y energía) tiene su botón. Si el otro extremo no está cargado, el enlace se para y sigue solo cuando vuelve. La distancia y los mundos se cambian en {links} de {config}.",
   trCfg: "Para buscar en español y portugués, el servidor baja una vez de Mojang los nombres del juego y no envía nada; {names} lo apaga, y entonces se busca en inglés.",
 
+  stTitle: "Almacén, terminal y pedidos",
+  stBody: "Vienen en RPGRoll-Utilities-Storage. Cada pieza se une a la red tocando una tubería, sin extractor ni insertador, y conserva lo de dentro al romperla.",
+  stPieces: [
+    ["Cajón", "T1", "2 048 de un mismo objeto, a la vista en su frente. Clic derecho guarda; golpear saca una pila."],
+    ["Cajón múltiple", "T2", "Cuatro objetos distintos, 1 024 de cada uno."],
+    ["Cajón compactador", "T2", "Un material en todas sus formas: metes lingotes y sacas pepitas o bloques."],
+    ["Barril masivo", "T3", "65 536 de un mismo objeto."],
+    ["Controlador de cajones", "T2", "Junta en un menú la pared de cajones que toca."],
+    ["Cofres de hierro, oro, diamante y avanzado", "T1 a T4", "90, 135, 180 y 270 huecos, con páginas, buscador y orden. Uno mejor se pone encima del que hay, agachándose."],
+    ["Unidad de discos", "T2", "Lleva ocho discos. Gasta 8 RE por tick y 2 más por disco."],
+    ["Discos", "T2 a T5", "De 1K a 16M, con hasta 63 objetos distintos cada uno."],
+    ["Terminal de almacén", "T3", "Enseña, busca, guarda y saca todo lo de la red."],
+    ["Terminal inalámbrica", "T3", "La terminal en la mano, a 64 bloques de ella o de un transmisor de alcance."],
+    ["Monitor de almacén", "T2", "Enseña cuánto hay de un objeto y da redstone por encima o por debajo de una cantidad."],
+    ["Procesador de fabricación", "T4", "Hace los pedidos de la terminal, uno a la vez."],
+    ["Tanque de experiencia y papeleras", "T1 y T2", "256 000 mB de experiencia, y papeleras de objetos, fluidos y energía."],
+  ] as Rows3,
+  tmTitle: "Usar la terminal",
+  tm: [
+    ["Clic en un objeto", "Saca una pila; con el derecho, uno; con Mayús, todo lo que quepa."],
+    ["Clic en algo tuyo", "Guarda la pila; con el derecho, uno. Un botón guarda todo menos la barra."],
+    ["Acceso", "El dueño elige qué puede cada persona: mirar, guardar, sacar y pedir."],
+    ["Dónde guarda", "Primero en lo de más prioridad; después, donde ya hay de eso. Nunca en máquinas ni en papeleras."],
+    ["Discos", "Uno con algo dentro no se quema ni explota. Si cae al vacío, un admin lo devuelve durante 30 días con /rpgu admin disk."],
+  ] as Rows,
+  orTitle: "Pedir que se fabrique algo",
+  or: [
+    "Pon un procesador de fabricación en la red, con energía. Para recetas de una mesa de Utilities, mete esa mesa en su menú.",
+    "En la terminal, abre los pedidos, busca el objeto y elige cuántos.",
+    "Mira el plan: qué gasta, qué fabrica, qué falta, cuánto tarda y la energía. Se puede elegir otra receta para un paso o apartar un material que no quieras gastar.",
+    "Empieza. Lo hecho vuelve al almacén; al cancelar, también lo que no se gastó.",
+  ],
+  orBody: "No hacen falta plantillas: valen las recetas de la mesa de crafteo, las de las mesas de Utilities y las de las máquinas de la red, que hacen turno: acaban lo suyo, trabajan para el pedido y siguen. En el menú de cada máquina su dueño elige entre dar turno, solo si está libre o nunca. Con varios procesadores van varios pedidos a la vez. El tope por pedido y la velocidad se cambian en {orders} de {config}.",
+
   yamlTitle: "Cambiar o crear bloques",
   yamlBody:
     "Cada generador, cable, tanque y máquina es un archivo de {blocks} con su nivel, sus tiempos, su energía y sus recetas. Copiar uno con otro nombre crea otro bloque. {reload} aplica nombres, tiempos y recetas; crear o borrar archivos, el nivel y las ranuras piden reiniciar. {validate} dice qué está mal, y una receta que daría ítems gratis se rechaza.",
   updTitle: "Qué pasa al actualizar",
   updBody:
-    "Los archivos de datos reciben solos lo nuevo de cada versión. Lo que cambiaste o borraste se queda como lo dejaste, y el archivo de antes se guarda en {backups}. No edites la carpeta {stock}: sirve para saber qué cambiaste tú. Con tuberías colocadas no se puede volver de RPGRoll-Utilities 1.1.0 a la 1.0.0. La 1.2.0 añade tablas a la base de datos y guarda antes una copia, pero no se puede volver a una anterior: para el servidor y copia la carpeta del plugin antes de actualizar.",
+    "Los archivos de datos reciben solos lo nuevo de cada versión. Lo que cambiaste o borraste se queda como lo dejaste, y el archivo de antes se guarda en {backups}. No edites la carpeta {stock}: sirve para saber qué cambiaste tú. Con tuberías colocadas no se puede volver de RPGRoll-Utilities 1.1.0 a la 1.0.0. La 1.2.0 añade tablas a la base de datos y guarda antes una copia, pero no se puede volver a una anterior: para el servidor y copia la carpeta del plugin antes de actualizar. La 1.3.0 no cambia la base de datos.",
 
   cmdTitle: "Comandos",
   cmdBody: "{main} también se puede escribir {alias}.",
@@ -216,6 +253,8 @@ const es = {
     ["/rpgu backup · restore <copia> confirm", "Copia y restaura la base de datos (solo SQLite).", "rpgutilities.admin"],
     ["/rpgu performance · audit [n]", "Lo que gasta el plugin por tick · lo último que ha pasado.", "rpgutilities.admin"],
     ["/rpgu admin energy set|add <n>", "Cambia la energía del bloque que miras.", "rpgutilities.admin"],
+    ["/rpgu admin orders", "Lista los pedidos del servidor y cancela uno. Con Storage.", "rpgutilities.admin"],
+    ["/rpgu admin disk", "Lista los discos perdidos y devuelve uno. Con Storage.", "rpgutilities.admin"],
   ] as Rows3,
   permTitle: "Permisos",
   perms: [
@@ -239,7 +278,7 @@ const es = {
     ["storage.yml", "SQLite o MySQL. Una base por servidor."],
     ["lang/", "Los textos en los tres idiomas."],
   ] as Rows,
-  limitCfg: "De fábrica cada jugador puede tener 50 dispositivos y 2 000 cables o tuberías, y cada chunk 16 y 256. Los extractores, insertadores, nodos, enlaces, puentes e indexadores van aparte: 300 por jugador y 64 por chunk. Se cambian en {limits} de {config}; -1 es sin límite.",
+  limitCfg: "De fábrica cada jugador puede tener 50 dispositivos y 2 000 cables o tuberías, y cada chunk 16 y 256. Los extractores, insertadores, nodos, enlaces, puentes e indexadores van aparte: 300 por jugador y 64 por chunk. Las piezas de almacén, también: 500 y 128. Se cambian en {limits} de {config}; -1 es sin límite.",
 
   limitsTitle: "Límites conocidos",
   limits: [
@@ -256,7 +295,8 @@ const es = {
   thLook: "Qué mirar",
   troubles: [
     ["Los bloques se ven como una rejilla de cobre", "Falta SackResourcePack, falta /srp publish o el jugador rechazó el paquete."],
-    ["Machines o Transport se desactiva al arrancar", "RPGRoll-Utilities no está o no pudo arrancar: mira su error, más arriba en la consola. Transport pide la 1.1.0."],
+    ["Machines, Transport o Storage se desactiva al arrancar", "RPGRoll-Utilities no está o no pudo arrancar: mira su error, más arriba en la consola. Transport pide la 1.1.0, y Storage, la 1.3.0 y Transport."],
+    ["Un pedido no avanza", "El menú del procesador dice qué espera: energía, un material, una máquina ocupada o sitio en el almacén."],
     ["Una tubería no mueve nada", "Un cofre necesita un extractor o un insertador delante. Su menú dice por qué está parado, y el medidor de flujo cuenta la red."],
     ["El indexador no enseña un cofre", "Tiene que tocar una tubería, y tú, poder romperlo. Con llave, o de botín sin abrir, no sale."],
     ["Una máquina no trabaja", "Su menú dice por qué: sin energía, salida llena, sin fluido o su dueño desconectado."],
@@ -280,16 +320,19 @@ const en: Copy = {
     almacen: ["A storage room of chests, barrels and shulker boxes joined to an indexer", "The indexer, joined by pipes to a whole storage room."],
     indexador: ["The indexer's menu with the items from every chest", "Everything in storage, in one menu. The magnifier searches."],
     enlaces: ["Wireless links, network bridge and dimensional connector", "A one-way bridge in front, and the links behind."],
+    cajones: ["Drawer wall, chests and a disk drive on one network", "The drawer wall, the chests and the disks, on one network with its terminal."],
+    terminal: ["The terminal's menu with the items on the network", "The terminal: see, search, store and take."],
+    pedido: ["The plan of an order, before it starts", "The plan of an order: what it uses, what it crafts and how long it takes."],
   } as Record<string, [string, string]>,
-  title: "Utilities (energy, machines and pipes)",
+  title: "Utilities (energy, machines, pipes and storage)",
   intro:
-    "What tech mods do, on a Paper server and with no client mods: generators, cables, batteries, tanks, tables, 41 machines and pipes, with 3D models and drawn menus. It is three plugins: RPGRoll-Utilities brings energy, fluids, tables and materials; RPGRoll-Utilities-Machines, the machines; and RPGRoll-Utilities-Transport, the pipes, links and indexer.",
+    "What tech mods do, on a Paper server and with no client mods: generators, cables, batteries, tanks, tables, 41 machines and pipes, with 3D models and drawn menus. It is four plugins: RPGRoll-Utilities brings energy, fluids, tables and materials; RPGRoll-Utilities-Machines, the machines; RPGRoll-Utilities-Transport, the pipes, links and indexer; and RPGRoll-Utilities-Storage, the storage, the terminal and the orders.",
   earlyTitle: "Early access",
   earlyBody:
-    "All three plugins are complete and ready for a live server, but the family keeps growing, with expansions that are separate plugins. RPGRoll-Vehicles, the machinery and cars you drive, has its own page.",
+    "All four plugins are complete and ready for a live server, but the family keeps growing, with expansions that are separate plugins. RPGRoll-Vehicles, the machinery and cars you drive, has its own page.",
 
   reqTitle: "Requirements",
-  reqBody: "Paper 26.1.1 or later, Java 25 and {lib} or later (free). Folia is not supported. Machines also needs RPGRoll-Utilities; Transport needs RPGRoll-Utilities 1.1.0. Everything else is optional:",
+  reqBody: "Paper 26.1.1 or later, Java 25 and {lib} or later (free). Folia is not supported. Machines also needs RPGRoll-Utilities; Transport needs RPGRoll-Utilities 1.1.0; Storage needs RPGRoll-Utilities 1.3.0, Transport 1.0.0 and RPGRoll-Lib 1.1.20. Everything else is optional:",
   thPlugin: "Plugin",
   thGives: "What it adds",
   plugins: [
@@ -304,7 +347,7 @@ const en: Copy = {
 
   installTitle: "Installation",
   i1: "Copy the jars you have into {dir}, next to RPGRoll-Lib, and start the server.",
-  i2: "Each plugin has its own key: paste it into {a}, {b} and {c}, in place of {placeholder}, and restart. Without a valid key the plugin turns itself off and the console says why.",
+  i2: "Each plugin has its own key: paste it into {a}, {b}, {c} and {d}, in place of {placeholder}, and restart. Without a valid key the plugin turns itself off and the console says why.",
   i3: "If you use SackResourcePack, run {publish}.",
   i4: "Check that everything is fine with {validate}.",
 
@@ -454,12 +497,46 @@ const en: Copy = {
   lkBody: "In the transmitter's menu you choose the receivers from a list of your own. Items, liquids, experience and energy each have their button. If the other end is not loaded, the link stops and resumes on its own when it comes back. The range and the worlds are set in {links}, in {config}.",
   trCfg: "To search in Spanish and Portuguese, the server downloads the game's names from Mojang once and sends nothing; {names} turns it off, and then the search is in English.",
 
+  stTitle: "Storage, terminal and orders",
+  stBody: "They come in RPGRoll-Utilities-Storage. Each piece joins the network by touching a pipe, with no extractor or inserter, and keeps what is inside when you break it.",
+  stPieces: [
+    ["Drawer", "T1", "2,048 of a single item, shown on its front. Right click stores; hitting it takes a stack."],
+    ["Quad drawer", "T2", "Four different items, 1,024 of each."],
+    ["Compacting drawer", "T2", "One material in all its forms: put in ingots and take out nuggets or blocks."],
+    ["Mass barrel", "T3", "65,536 of a single item."],
+    ["Drawer controller", "T2", "Gathers the drawer wall it touches in one menu."],
+    ["Iron, gold, diamond and advanced chests", "T1 to T4", "90, 135, 180 and 270 slots, with pages, search and sorting. Sneak to place a better one over the one you have."],
+    ["Disk drive", "T2", "Holds eight disks. Uses 8 RE per tick and 2 more per disk."],
+    ["Disks", "T2 to T5", "From 1K to 16M, with up to 63 different items on each."],
+    ["Storage terminal", "T3", "Shows, searches, stores and takes everything on the network."],
+    ["Wireless terminal", "T3", "The terminal in your hand, within 64 blocks of it or of a range transmitter."],
+    ["Storage monitor", "T2", "Shows how much there is of an item and gives redstone above or below an amount."],
+    ["Crafting processor", "T4", "Carries out the terminal's orders, one at a time."],
+    ["Experience tank and trash cans", "T1 and T2", "256,000 mB of experience, and trash cans for items, fluids and energy."],
+  ],
+  tmTitle: "Using the terminal",
+  tm: [
+    ["Click an item", "Takes a stack; right click takes one; with Shift, as much as fits."],
+    ["Click something of yours", "Stores the stack; right click stores one. A button stores everything except the hotbar."],
+    ["Access", "The owner chooses what each person can do: view, store, take and order."],
+    ["Where it stores", "First in whatever has the highest priority; then, where there is some already. Never in machines or trash cans."],
+    ["Disks", "One with something on it does not burn or blow up. If it falls into the void, an admin can give it back for 30 days with /rpgu admin disk."],
+  ],
+  orTitle: "Ordering something to be crafted",
+  or: [
+    "Put a crafting processor on the network, with energy. For the recipes of a Utilities table, place that table in its menu.",
+    "In the terminal, open the orders, look for the item and choose how many.",
+    "Check the plan: what it uses, what it crafts, what is missing, how long it takes and the energy. You can pick another recipe for a step or set aside a material you do not want to spend.",
+    "Start it. What gets made goes back to storage; if you cancel, so does whatever was not used.",
+  ],
+  orBody: "No patterns needed: it uses crafting table recipes, those of the Utilities tables and those of the machines on the network, which take turns: they finish their own work, work for the order and carry on. In each machine's menu its owner chooses between giving turns, only when idle or never. With several processors, several orders run at once. The limit per order and the speed are set in {orders} in {config}.",
+
   yamlTitle: "Changing or creating blocks",
   yamlBody:
     "Every generator, cable, tank and machine is a file in {blocks} with its tier, times, energy and recipes. Copying one under another name creates another block. {reload} applies names, times and recipes; creating or deleting files, the tier and the slots need a restart. {validate} tells you what is wrong, and a recipe that would give free items is rejected.",
   updTitle: "What happens when you update",
   updBody:
-    "The data files receive what is new in each version on their own. Whatever you changed or deleted stays the way you left it, and the previous file is kept in {backups}. Do not edit the {stock} folder: it is how the plugin knows what you changed. With pipes placed, you cannot go back from RPGRoll-Utilities 1.1.0 to 1.0.0. Version 1.2.0 adds tables to the database and makes a backup first, but you cannot go back to an earlier one: stop the server and copy the plugin's folder before updating.",
+    "The data files receive what is new in each version on their own. Whatever you changed or deleted stays the way you left it, and the previous file is kept in {backups}. Do not edit the {stock} folder: it is how the plugin knows what you changed. With pipes placed, you cannot go back from RPGRoll-Utilities 1.1.0 to 1.0.0. Version 1.2.0 adds tables to the database and makes a backup first, but you cannot go back to an earlier one: stop the server and copy the plugin's folder before updating. Version 1.3.0 does not change the database.",
 
   cmdTitle: "Commands",
   cmdBody: "{main} can also be typed as {alias}.",
@@ -479,6 +556,8 @@ const en: Copy = {
     ["/rpgu backup · restore <copy> confirm", "Backs up and restores the database (SQLite only).", "rpgutilities.admin"],
     ["/rpgu performance · audit [n]", "What the plugin costs per tick · the latest events.", "rpgutilities.admin"],
     ["/rpgu admin energy set|add <n>", "Changes the energy of the block you look at.", "rpgutilities.admin"],
+    ["/rpgu admin orders", "Lists the server's orders and cancels one. With Storage.", "rpgutilities.admin"],
+    ["/rpgu admin disk", "Lists lost disks and gives one back. With Storage.", "rpgutilities.admin"],
   ],
   permTitle: "Permissions",
   perms: [
@@ -502,7 +581,7 @@ const en: Copy = {
     ["storage.yml", "SQLite or MySQL. One database per server."],
     ["lang/", "The texts in all three languages."],
   ],
-  limitCfg: "By default each player can have 50 devices and 2,000 cables or pipes, and each chunk 16 and 256. Extractors, inserters, nodes, links, bridges and indexers count apart: 300 per player and 64 per chunk. Change it in {limits} in {config}; -1 means no limit.",
+  limitCfg: "By default each player can have 50 devices and 2,000 cables or pipes, and each chunk 16 and 256. Extractors, inserters, nodes, links, bridges and indexers count apart: 300 per player and 64 per chunk. So do storage pieces: 500 and 128. Change it in {limits} in {config}; -1 means no limit.",
 
   limitsTitle: "Known limits",
   limits: [
@@ -519,7 +598,8 @@ const en: Copy = {
   thLook: "What to check",
   troubles: [
     ["Blocks look like a copper grate", "SackResourcePack is missing, /srp publish was not run, or the player declined the pack."],
-    ["Machines or Transport turns itself off on startup", "RPGRoll-Utilities is missing or could not start: see its error, higher up in the console. Transport needs 1.1.0."],
+    ["Machines, Transport or Storage turns itself off on startup", "RPGRoll-Utilities is missing or could not start: see its error, higher up in the console. Transport needs 1.1.0, and Storage needs 1.3.0 and Transport."],
+    ["An order does not move on", "The processor's menu says what it is waiting for: energy, a material, a busy machine or room in storage."],
     ["A pipe moves nothing", "A chest needs an extractor or an inserter facing it. Its menu says why it is stopped, and the flow meter describes the network."],
     ["The indexer does not show a chest", "It has to touch a pipe, and you must be able to break it. Locked chests and unopened loot chests are not shown."],
     ["A machine does not work", "Its menu says why: no energy, output full, no fluid or its owner is offline."],
@@ -541,16 +621,19 @@ const pt: Copy = {
     almacen: ["Um armazém de baús, barris e caixas de shulker unido a um indexador", "O indexador, unido por tubos a um armazém inteiro."],
     indexador: ["Menu do indexador com os itens de todos os baús", "Tudo o que há no armazém em um menu. A lupa busca."],
     enlaces: ["Ligações sem fio, ponte de rede e conector dimensional", "Uma ponte de mão única, na frente, e as ligações, atrás."],
+    cajones: ["Parede de gavetas, baús e unidade de discos em uma rede", "A parede de gavetas, os baús e os discos, em uma rede com o seu terminal."],
+    terminal: ["Menu do terminal com os itens da rede", "O terminal: ver, buscar, guardar e retirar."],
+    pedido: ["Plano de um pedido, antes de começar", "O plano de um pedido: o que gasta, o que fabrica e quanto demora."],
   } as Record<string, [string, string]>,
-  title: "Utilities (energia, máquinas e tubos)",
+  title: "Utilities (energia, máquinas, tubos e armazém)",
   intro:
-    "O que os mods técnicos fazem, em um servidor Paper e sem mods no cliente: geradores, cabos, baterias, tanques, mesas, 41 máquinas e tubos, com modelo 3D e menu desenhado. São três plugins: o RPGRoll-Utilities traz a energia, os fluidos, as mesas e os materiais; o RPGRoll-Utilities-Machines, as máquinas; e o RPGRoll-Utilities-Transport, os tubos, as ligações e o indexador.",
+    "O que os mods técnicos fazem, em um servidor Paper e sem mods no cliente: geradores, cabos, baterias, tanques, mesas, 41 máquinas e tubos, com modelo 3D e menu desenhado. São quatro plugins: o RPGRoll-Utilities traz a energia, os fluidos, as mesas e os materiais; o RPGRoll-Utilities-Machines, as máquinas; o RPGRoll-Utilities-Transport, os tubos, as ligações e o indexador; e o RPGRoll-Utilities-Storage, os armazéns, o terminal e os pedidos.",
   earlyTitle: "Acesso antecipado",
   earlyBody:
-    "Os três plugins estão completos e podem ser usados em um servidor aberto, mas a família continua crescendo, com expansões que são plugins separados. O RPGRoll-Vehicles, o maquinário e os carros que se dirigem, tem a sua própria página.",
+    "Os quatro plugins estão completos e podem ser usados em um servidor aberto, mas a família continua crescendo, com expansões que são plugins separados. O RPGRoll-Vehicles, o maquinário e os carros que se dirigem, tem a sua própria página.",
 
   reqTitle: "Requisitos",
-  reqBody: "Paper 26.1.1 ou posterior, Java 25 e {lib} ou posterior (grátis). O Folia não é suportado. O Machines precisa também do RPGRoll-Utilities; o Transport, do RPGRoll-Utilities 1.1.0. O resto é opcional:",
+  reqBody: "Paper 26.1.1 ou posterior, Java 25 e {lib} ou posterior (grátis). O Folia não é suportado. O Machines precisa também do RPGRoll-Utilities; o Transport, do RPGRoll-Utilities 1.1.0; o Storage, do RPGRoll-Utilities 1.3.0, do Transport 1.0.0 e do RPGRoll-Lib 1.1.20. O resto é opcional:",
   thPlugin: "Plugin",
   thGives: "O que acrescenta",
   plugins: [
@@ -561,11 +644,11 @@ const pt: Copy = {
   ],
   packTitle: "Os modelos precisam do pacote de recursos",
   packBody:
-    "Depois de instalar ou atualizar qualquer um dos três, use {publish}. Para que ninguém entre sem o pacote, coloque {key} em {file} e reinicie.",
+    "Depois de instalar ou atualizar qualquer um dos quatro, use {publish}. Para que ninguém entre sem o pacote, coloque {key} em {file} e reinicie.",
 
   installTitle: "Instalação",
   i1: "Copie para {dir} os jars que você tiver, junto do RPGRoll-Lib, e inicie o servidor.",
-  i2: "Cada plugin tem a sua própria chave: cole-a em {a}, em {b} e em {c}, no lugar de {placeholder}, e reinicie. Sem uma chave válida o plugin se desativa e o console diz por quê.",
+  i2: "Cada plugin tem a sua própria chave: cole-a em {a}, em {b}, em {c} e em {d}, no lugar de {placeholder}, e reinicie. Sem uma chave válida o plugin se desativa e o console diz por quê.",
   i3: "Se você usa o SackResourcePack, execute {publish}.",
   i4: "Confira se está tudo certo com {validate}.",
 
@@ -715,12 +798,46 @@ const pt: Copy = {
   lkBody: "No menu do transmissor você escolhe os receptores, de uma lista com os seus. Itens, líquidos, experiência e energia têm cada um o seu botão. Se a outra ponta não estiver carregada, a ligação para e continua sozinha quando ela volta. A distância e os mundos se mudam em {links} de {config}.",
   trCfg: "Para buscar em espanhol e português, o servidor baixa uma vez da Mojang os nomes do jogo e não envia nada; {names} desliga isso, e então a busca é em inglês.",
 
+  stTitle: "Armazém, terminal e pedidos",
+  stBody: "Vêm no RPGRoll-Utilities-Storage. Cada peça se une à rede ao tocar um tubo, sem extrator nem insersor, e conserva o que há dentro quando é quebrada.",
+  stPieces: [
+    ["Gaveta", "T1", "2 048 de um mesmo item, à vista na frente. Clique direito guarda; bater retira uma pilha."],
+    ["Gaveta múltipla", "T2", "Quatro itens diferentes, 1 024 de cada um."],
+    ["Gaveta compactadora", "T2", "Um material em todas as suas formas: você coloca lingotes e retira pepitas ou blocos."],
+    ["Barril em massa", "T3", "65 536 de um mesmo item."],
+    ["Controlador de gavetas", "T2", "Junta em um menu a parede de gavetas que ele toca."],
+    ["Baús de ferro, ouro, diamante e avançado", "T1 a T4", "90, 135, 180 e 270 espaços, com páginas, busca e ordenação. Um melhor se coloca sobre o que já existe, agachado."],
+    ["Unidade de discos", "T2", "Leva oito discos. Gasta 8 RE por tick e mais 2 por disco."],
+    ["Discos", "T2 a T5", "De 1K a 16M, com até 63 itens diferentes em cada um."],
+    ["Terminal de armazém", "T3", "Mostra, busca, guarda e retira tudo o que há na rede."],
+    ["Terminal sem fio", "T3", "O terminal na mão, a 64 blocos dele ou de um transmissor de alcance."],
+    ["Monitor de armazém", "T2", "Mostra quanto há de um item e dá redstone acima ou abaixo de uma quantidade."],
+    ["Processador de fabricação", "T4", "Faz os pedidos do terminal, um de cada vez."],
+    ["Tanque de experiência e lixeiras", "T1 e T2", "256 000 mB de experiência, e lixeiras de itens, fluidos e energia."],
+  ],
+  tmTitle: "Usar o terminal",
+  tm: [
+    ["Clique em um item", "Retira uma pilha; com o direito, um; com Shift, tudo o que couber."],
+    ["Clique em algo seu", "Guarda a pilha; com o direito, um. Um botão guarda tudo menos a barra."],
+    ["Acesso", "O dono escolhe o que cada pessoa pode fazer: ver, guardar, retirar e pedir."],
+    ["Onde guarda", "Primeiro no que tem mais prioridade; depois, onde já há daquilo. Nunca em máquinas nem em lixeiras."],
+    ["Discos", "Um com algo dentro não queima nem explode. Se cair no vazio, um admin o devolve durante 30 dias com /rpgu admin disk."],
+  ],
+  orTitle: "Pedir que algo seja fabricado",
+  or: [
+    "Coloque um processador de fabricação na rede, com energia. Para receitas de uma mesa do Utilities, ponha essa mesa no menu dele.",
+    "No terminal, abra os pedidos, busque o item e escolha quantos.",
+    "Veja o plano: o que gasta, o que fabrica, o que falta, quanto demora e a energia. Dá para escolher outra receita para um passo ou separar um material que você não queira gastar.",
+    "Comece. O que fica pronto volta ao armazém; ao cancelar, também o que não foi gasto.",
+  ],
+  orBody: "Não precisa de moldes: valem as receitas da mesa de trabalho, as das mesas do Utilities e as das máquinas da rede, que fazem turno: terminam o seu, trabalham para o pedido e continuam. No menu de cada máquina o dono escolhe entre dar turno, só se estiver livre ou nunca. Com vários processadores, vão vários pedidos ao mesmo tempo. O máximo por pedido e a velocidade se mudam em {orders} de {config}.",
+
   yamlTitle: "Mudar ou criar blocos",
   yamlBody:
     "Cada gerador, cabo, tanque e máquina é um arquivo de {blocks} com o seu nível, tempos, energia e receitas. Copiar um com outro nome cria outro bloco. {reload} aplica nomes, tempos e receitas; criar ou apagar arquivos, o nível e os espaços pedem reiniciar. {validate} diz o que está errado, e uma receita que daria itens de graça é recusada.",
   updTitle: "O que acontece ao atualizar",
   updBody:
-    "Os arquivos de dados recebem sozinhos o que há de novo em cada versão. O que você mudou ou apagou fica como deixou, e o arquivo anterior é guardado em {backups}. Não edite a pasta {stock}: ela serve para saber o que você mudou. Com tubos colocados, não dá para voltar do RPGRoll-Utilities 1.1.0 para o 1.0.0. A 1.2.0 acrescenta tabelas ao banco de dados e guarda antes uma cópia, mas não dá para voltar a uma anterior: pare o servidor e copie a pasta do plugin antes de atualizar.",
+    "Os arquivos de dados recebem sozinhos o que há de novo em cada versão. O que você mudou ou apagou fica como deixou, e o arquivo anterior é guardado em {backups}. Não edite a pasta {stock}: ela serve para saber o que você mudou. Com tubos colocados, não dá para voltar do RPGRoll-Utilities 1.1.0 para o 1.0.0. A 1.2.0 acrescenta tabelas ao banco de dados e guarda antes uma cópia, mas não dá para voltar a uma anterior: pare o servidor e copie a pasta do plugin antes de atualizar. A 1.3.0 não muda o banco de dados.",
 
   cmdTitle: "Comandos",
   cmdBody: "{main} também pode ser escrito {alias}.",
@@ -740,6 +857,8 @@ const pt: Copy = {
     ["/rpgu backup · restore <cópia> confirm", "Copia e restaura o banco de dados (só SQLite).", "rpgutilities.admin"],
     ["/rpgu performance · audit [n]", "O que o plugin gasta por tick · o que aconteceu por último.", "rpgutilities.admin"],
     ["/rpgu admin energy set|add <n>", "Muda a energia do bloco para o qual você olha.", "rpgutilities.admin"],
+    ["/rpgu admin orders", "Lista os pedidos do servidor e cancela um. Com o Storage.", "rpgutilities.admin"],
+    ["/rpgu admin disk", "Lista os discos perdidos e devolve um. Com o Storage.", "rpgutilities.admin"],
   ],
   permTitle: "Permissões",
   perms: [
@@ -763,7 +882,7 @@ const pt: Copy = {
     ["storage.yml", "SQLite ou MySQL. Um banco por servidor."],
     ["lang/", "Os textos nos três idiomas."],
   ],
-  limitCfg: "De fábrica cada jogador pode ter 50 dispositivos e 2 000 cabos ou tubos, e cada chunk 16 e 256. Extratores, insersores, nós, ligações, pontes e indexadores contam à parte: 300 por jogador e 64 por chunk. Mude em {limits} de {config}; -1 é sem limite.",
+  limitCfg: "De fábrica cada jogador pode ter 50 dispositivos e 2 000 cabos ou tubos, e cada chunk 16 e 256. Extratores, insersores, nós, ligações, pontes e indexadores contam à parte: 300 por jogador e 64 por chunk. As peças de armazém também: 500 e 128. Mude em {limits} de {config}; -1 é sem limite.",
 
   limitsTitle: "Limites conhecidos",
   limits: [
@@ -780,7 +899,8 @@ const pt: Copy = {
   thLook: "O que verificar",
   troubles: [
     ["Os blocos aparecem como uma grade de cobre", "Falta o SackResourcePack, falta o /srp publish ou o jogador recusou o pacote."],
-    ["O Machines ou o Transport se desativa ao iniciar", "O RPGRoll-Utilities não está ou não conseguiu iniciar: veja o erro dele, mais acima no console. O Transport pede a 1.1.0."],
+    ["O Machines, o Transport ou o Storage se desativa ao iniciar", "O RPGRoll-Utilities não está ou não conseguiu iniciar: veja o erro dele, mais acima no console. O Transport pede a 1.1.0, e o Storage, a 1.3.0 e o Transport."],
+    ["Um pedido não avança", "O menu do processador diz o que ele espera: energia, um material, uma máquina ocupada ou espaço no armazém."],
     ["Um tubo não move nada", "Um baú precisa de um extrator ou de um insersor virado para ele. O menu diz por que está parado, e o medidor de fluxo descreve a rede."],
     ["O indexador não mostra um baú", "Ele tem que encostar em um tubo, e você, poder quebrá-lo. Trancado, ou de saque sem abrir, não aparece."],
     ["Uma máquina não trabalha", "O menu diz por quê: sem energia, saída cheia, sem fluido ou dono desconectado."],

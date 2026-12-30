@@ -77,7 +77,7 @@ export const addons: AddonMeta[] = [
   { slug: "furniture", icon: ArmchairIcon, blurb: "Muebles con modelo 3D: asientos, almacén, luz, carpintero y versiones por madera y color.", tone: "amber" },
   { slug: "recipes", icon: BookIcon, blurb: "Recetario al estilo JEI: cómo se hace y para qué sirve todo, de cualquier plugin.", tone: "violet" },
   { slug: "machines", icon: FactoryIcon, blurb: "Hornos por niveles, spawners con mejoras y pila, y canteras que excavan solas.", tone: "neutral" },
-  { slug: "utilities", icon: FactoryIcon, blurb: "Energía, cables, tanques, mesas, 41 máquinas, tuberías e indexador de cofres, sin mods en el cliente.", tone: "blue" },
+  { slug: "utilities", icon: FactoryIcon, blurb: "Energía, cables, tanques, mesas, 41 máquinas, tuberías y almacén en red con pedidos, sin mods en el cliente.", tone: "blue" },
   { slug: "vehicles", icon: FactoryIcon, blurb: "64 vehículos que se conducen: excavadoras, grúas, taladoras, plantas móviles y coches, con módulos y carreteras.", tone: "amber" },
   { slug: "cooking", icon: LeafIcon, blurb: "Cocina por pasos: 76 platos, 37 cultivos, cocinas conectadas, nutrición, restaurantes y concursos.", tone: "green" },
   { slug: "structures", icon: HardHatIcon, blurb: "Mesa de construcción de tres niveles (Constructor, Ingeniero, Arquitecto): se fabrica, se mejora en el sitio y se comparte con jugadores de confianza.", tone: "amber" },
