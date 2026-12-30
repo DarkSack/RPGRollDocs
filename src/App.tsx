@@ -35,6 +35,7 @@ import { Traders } from "./pages/Traders";
 import { Combat } from "./pages/Combat";
 import { Utilities } from "./pages/Utilities";
 import { Vehicles } from "./pages/Vehicles";
+import { Cooking } from "./pages/Cooking";
 import { Disasters } from "./pages/Disasters";
 import { Emotes } from "./pages/Emotes";
 import { Machines } from "./pages/Machines";
@@ -173,6 +174,8 @@ function Page({ route, onNavigate }: { route: string; onNavigate: (slug: string)
       return <Utilities onNavigate={onNavigate} />;
     case "vehicles":
       return <Vehicles onNavigate={onNavigate} />;
+    case "cooking":
+      return <Cooking onNavigate={onNavigate} />;
     case "worldforge":
       return <WorldForge onNavigate={onNavigate} />;
     case "machines":

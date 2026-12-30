@@ -30,6 +30,7 @@ export const PAGE_FILES: Record<string, string> = {
   "machines": "Machines.tsx",
   "utilities": "Utilities.tsx",
   "vehicles": "Vehicles.tsx",
+  "cooking": "Cooking.tsx",
   "structures": "Structures.tsx",
   "traders": "Traders.tsx",
   "combat": "Combat.tsx",

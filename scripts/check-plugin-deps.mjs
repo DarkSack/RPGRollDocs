@@ -67,6 +67,7 @@ const MODULES = {
   machines: "machines",
   utilities: "utilities",
   vehicles: "machines-vehicles",
+  cooking: "cooking",
   structures: "structures",
   traders: "traders",
   combat: "combat",

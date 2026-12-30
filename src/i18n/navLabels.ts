@@ -45,6 +45,7 @@ export const PAGE_LABELS: Record<string, PartialLabels> = {
   machines: { en: "Machines", pt: "Máquinas" },
   utilities: { en: "Utilities", pt: "Utilities" },
   vehicles: { en: "Vehicles", pt: "Veículos" },
+  cooking: { en: "Cooking", pt: "Cozinha" },
   structures: { en: "Structures", pt: "Estruturas" },
   traders: { en: "Traders", pt: "Comerciantes" },
   combat: { en: "Combat", pt: "Combate" },

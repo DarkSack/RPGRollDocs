@@ -224,11 +224,12 @@ export const addonDependencies: AddonDependencies[] = [
   { slug: "machines", hard: ["RPGRoll-Lib"], soft: ["Vault", "GriefPrevention", "RPGRoll-Items", "RPGRoll-Crates", "SackResourcePack"] },
   { slug: "utilities", hard: ["RPGRoll-Lib"], soft: ["SackResourcePack", "WorldGuard", "GriefPrevention", "RPGRoll-Recipes"] },
   { slug: "vehicles", hard: ["RPGRoll-Lib", "RPGRoll-Utilities"], soft: ["SackResourcePack", "RPGRoll-Workers"] },
+  { slug: "cooking", hard: ["RPGRoll-Lib"], soft: ["SackResourcePack", "RPGRoll-Recipes", "RPGRoll-Extras", "RPGRoll-Effects", "RPGRoll-Seasons", "Vault", "WorldGuard", "Nexo", "ItemsAdder", "Oraxen"] },
   { slug: "structures", hard: ["RPGRoll-Lib"], soft: ["SackResourcePack", "WorldEdit", "FastAsyncWorldEdit", "WorldGuard", "GriefPrevention", "Vault", "floodgate", "RPGRoll-Items", "RPGRoll-Furniture", "MythicMobs"] },
   {
     slug: "traders",
     hard: ["RPGRoll-Lib"],
-    soft: ["SackResourcePack", "RPGRoll-Economy", "Vault", "RPGRoll-Items", "RPGRoll-NPCs", "RPGRoll-Mobs", "RPGRoll-Ascension", "RPGRoll-Quests", "RPGRoll-Crafting", "RPGRoll-Seasons", "RPGRoll-Dungeons", "RPGRoll-Structures", "FreeMinecraftModels", "PlaceholderAPI", "ItemsAdder", "Oraxen", "Nexo"],
+    soft: ["SackResourcePack", "RPGRoll-Economy", "Vault", "RPGRoll-Items", "RPGRoll-NPCs", "RPGRoll-Mobs", "RPGRoll-Ascension", "RPGRoll-Quests", "RPGRoll-Crafting", "RPGRoll-Seasons", "RPGRoll-Dungeons", "RPGRoll-Structures", "RPGRoll-Cooking", "FreeMinecraftModels", "PlaceholderAPI", "ItemsAdder", "Oraxen", "Nexo"],
   },
   { slug: "combat", hard: ["RPGRoll-Lib"], soft: ["SackResourcePack", "RPGRoll-Items", "RPGRoll-Extras", "RPGRoll-Effects", "RPGRoll-Guilds", "RPGRoll-Magic", "PlaceholderAPI"] },
   { slug: "worldforge", hard: [], soft: [] },
